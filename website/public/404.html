@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Resilience Dojo — off the mat</title>
+    <meta name="robots" content="noindex" />
+    <script>
+      // Hash-routed SPA: fold any clean URL into the hash route and let the app render.
+      (function () {
+        var path = location.pathname.replace(/^[^#]*\/(website\/)?/, '');
+        if (path && path !== 'index.html' && path !== '404.html') {
+          location.replace(location.href.slice(0, location.href.length - location.pathname.length) + '/#/' + path.replace(/^\/+/, ''));
+        } else {
+          location.replace('./#/');
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <p>Redirecting into the dojo… <a href="./">continue</a>.</p>
+  </body>
+</html>

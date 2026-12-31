@@ -1,14 +1,117 @@
-@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&display=swap');
-@tailwind base;@tailwind components;@tailwind utilities;
-body{@apply bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100}
-.md h1{@apply text-3xl font-extrabold mb-4}.md h2{@apply text-2xl font-bold mt-10 mb-3}.md h3{@apply text-lg font-semibold mt-6}
-.md p,.md ul,.md ol{@apply my-3 leading-7}.md ul{@apply list-disc pl-6}.md ol{@apply list-decimal pl-6}.md a{@apply text-indigo-500 underline}
-.md table{@apply block overflow-x-auto my-4}.md td,.md th{@apply border border-slate-300 dark:border-slate-700 px-3 py-1}
-.md pre{@apply overflow-x-auto rounded-lg bg-slate-100 dark:bg-slate-800 p-4}.md blockquote{@apply border-l-4 border-indigo-500 pl-4}
-.md .deep{display:none}.md.all .deep{display:block;@apply rounded-xl border border-dashed border-indigo-500 px-4 my-4}
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 
-h1,h2,h3{font-family:'Bricolage Grotesque',system-ui,sans-serif}
-.hero{background:radial-gradient(circle at 85% 10%,#4338ca,transparent 55%),#14163a}
-button[aria-pressed="true"]{@apply bg-indigo-600 text-white border-indigo-600}
-button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}
-.md h2{@apply border-b-2 border-indigo-500/30 pb-1}.md th{@apply bg-indigo-50 dark:bg-slate-800 text-left}
+/*
+ * Resilience Dojo design tokens.
+ * Dark is the default dojo mood; `html:not(.dark)` flips to day mode.
+ * All pairings are tuned to WCAG AA (contrast >= 4.5:1 for body text).
+ */
+:root {
+  --rd-bg: #14163a;          /* dojo night */
+  --rd-bg-soft: #1b1e4b;
+  --rd-panel: #1d2054;
+  --rd-panel-2: #262a66;
+  --rd-line: #3a3f85;
+  --rd-ink: #eceefc;
+  --rd-muted: #b3b9dd;
+  --rd-accent: #8f9bff;
+  --rd-accent-deep: #4f46e5;
+  --rd-gold: #fbbf24;
+  --rd-ok: #34d399;
+  --rd-warn: #fbbf24;
+  --rd-bad: #fb7185;
+  --rd-school-resilience: #8f9bff;
+  --rd-school-dfir: #7dd3fc;
+}
+html:not(.dark) {
+  --rd-bg: #f4f5fb;
+  --rd-bg-soft: #eceefb;
+  --rd-panel: #ffffff;
+  --rd-panel-2: #eef0fb;
+  --rd-line: #cbd0ea;
+  --rd-ink: #1e2147;
+  --rd-muted: #4c5178;
+  --rd-accent: #4338ca;
+  --rd-accent-deep: #4338ca;
+  --rd-gold: #b45309;
+  --rd-ok: #047857;
+  --rd-warn: #b45309;
+  --rd-bad: #be123c;
+  --rd-school-resilience: #4338ca;
+  --rd-school-dfir: #0369a1;
+}
+
+html { color-scheme: dark; }
+html:not(.dark) { color-scheme: light; }
+body { @apply bg-[color:var(--rd-bg)] text-[color:var(--rd-ink)]; }
+h1, h2, h3, .font-display { font-family: 'Bricolage Grotesque', system-ui, sans-serif; }
+
+/* ---------- reusable component classes ---------- */
+.rd-panel { @apply rounded-2xl border bg-[color:var(--rd-panel)]; border-color: var(--rd-line); }
+.rd-muted { color: var(--rd-muted); }
+/* Banners keep a fixed dark palette in both themes so their white text stays AA. */
+.hero {
+  background:
+    radial-gradient(60% 120% at 85% 0%, rgba(79, 70, 229, .55), transparent 60%),
+    radial-gradient(50% 100% at 10% 100%, rgba(251, 191, 36, .18), transparent 55%),
+    #191c46;
+}
+.hero-dfir {
+  background:
+    radial-gradient(60% 120% at 85% 0%, rgba(2, 132, 199, .5), transparent 60%),
+    radial-gradient(50% 100% at 10% 100%, rgba(124, 58, 237, .22), transparent 55%),
+    #12203a;
+}
+button[aria-pressed='true'] { @apply bg-indigo-600 text-white border-indigo-600; }
+html:not(.dark) button[aria-pressed='true'] { @apply bg-indigo-700; }
+button:focus-visible, a:focus-visible, summary:focus-visible, input:focus-visible, select:focus-visible {
+  outline: 3px solid var(--rd-gold);
+  outline-offset: 2px;
+}
+main:focus, main:focus-visible { outline: none; }
+
+/* ---------- markdown reader typography ---------- */
+.md { line-height: 1.7; }
+.md h1 { @apply text-3xl font-extrabold mb-4 mt-2; }
+.md h2 { @apply text-2xl font-bold mt-10 mb-3 pb-1 border-b-2; border-color: color-mix(in srgb, var(--rd-accent) 35%, transparent); }
+.md h3 { @apply text-lg font-semibold mt-6 mb-2; }
+.md p, .md ul, .md ol { @apply my-3; }
+.md ul { @apply list-disc pl-6; }
+.md ol { @apply list-decimal pl-6; }
+.md li { @apply my-1; }
+.md a { @apply underline underline-offset-2; color: var(--rd-accent); }
+.md strong { color: var(--rd-ink); font-weight: 700; }
+.md table { @apply block overflow-x-auto my-4 border-collapse; }
+.md th, .md td { @apply border px-3 py-1.5 text-sm; border-color: var(--rd-line); }
+.md th { @apply text-left font-semibold bg-[color:var(--rd-panel-2)]; }
+.md pre { @apply overflow-x-auto rounded-lg p-4 text-sm bg-[color:var(--rd-panel-2)]; border: 1px solid var(--rd-line); }
+.md code { @apply text-sm rounded px-1 py-0.5 bg-[color:var(--rd-panel-2)]; border: 1px solid var(--rd-line); }
+.md pre code { @apply border-0 bg-transparent p-0; }
+.md blockquote { @apply border-l-4 pl-4 my-4 rounded-r-lg; border-color: var(--rd-accent); background: var(--rd-panel-2); }
+.md blockquote p { @apply my-2; }
+.md hr { @apply my-8; border-color: var(--rd-line); }
+.md img { @apply max-w-full rounded-lg; }
+
+/* Deep-dive blocks: visible only when the rigour toggle is on. */
+.md .deep { display: none; }
+.md.rigor .deep {
+  display: block;
+  @apply rounded-xl border border-dashed px-4 py-2 my-4;
+  border-color: var(--rd-accent);
+}
+.md.rigor .deep > :first-child { margin-top: 0.5rem; }
+
+/* ---------- progress + belt visuals ---------- */
+.belt-stripe { height: 8px; border-radius: 9999px; }
+
+/* ---------- misc ---------- */
+.no-print { @apply print:hidden; }
+@media print {
+  body { background: #fff !important; color: #000 !important; }
+}
+.skip-link {
+  @apply absolute left-4 top-[-48px] z-50 rounded-lg bg-indigo-600 px-4 py-2 font-semibold text-white transition-all;
+}
+.skip-link:focus { top: 12px; }

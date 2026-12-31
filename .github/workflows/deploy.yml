@@ -7,20 +7,18 @@ concurrency:
   group: pages
   cancel-in-progress: false
 jobs:
-  # Upload and deploy must be in separate jobs: deploy-pages lists this run's
-  # artifacts the moment it starts, and in a single job that listing can still be
-  # empty ~0.3s after the upload finalized ("Found 0 artifact(s)").
+  # Upload and deploy must be separate jobs: deploy-pages lists this run's
+  # artifacts the moment it starts, and in a single job that listing can still
+  # be empty ~0.3s after the upload finalized ("Found 0 artifact(s)").
   # See https://github.com/actions/deploy-pages/issues/451
   build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
-        with: {node-version: 22, cache: npm, cache-dependency-path: website/package-lock.json}
-      - run: npm ci && npm test && npm run build
+        with: {node-version: 24, cache: npm, cache-dependency-path: website/package-lock.json}
+      - run: npm ci && npm run build && npm test
         working-directory: website
-        env:
-          VITE_BASE: /${{ github.event.repository.name }}/
       - uses: actions/upload-pages-artifact@v3
         with: {path: website/dist}
 

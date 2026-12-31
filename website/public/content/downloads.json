@@ -1,0 +1,86 @@
+[
+ {
+  "file": "handbook.docx",
+  "label": "Resilience handbook (editable DOCX)",
+  "kind": "resilience",
+  "format": "DOCX",
+  "bytes": 15448
+ },
+ {
+  "file": "templates.docx",
+  "label": "Resilience template pack (DOCX)",
+  "kind": "resilience",
+  "format": "DOCX",
+  "bytes": 10224
+ },
+ {
+  "file": "main-book.pdf",
+  "label": "Main Book — Digital Forensics & Incident Response (PDF)",
+  "kind": "book",
+  "format": "PDF",
+  "bytes": 953038
+ },
+ {
+  "file": "main-book.docx",
+  "label": "Main Book (editable DOCX)",
+  "kind": "book",
+  "format": "DOCX",
+  "bytes": 111464
+ },
+ {
+  "file": "companion-workbook.pdf",
+  "label": "Companion Workbook — labs & answer keys (PDF)",
+  "kind": "book",
+  "format": "PDF",
+  "bytes": 912674
+ },
+ {
+  "file": "companion-workbook.docx",
+  "label": "Companion Workbook (editable DOCX)",
+  "kind": "book",
+  "format": "DOCX",
+  "bytes": 71960
+ },
+ {
+  "file": "slide-deck.pdf",
+  "label": "Training slide deck (PDF)",
+  "kind": "training",
+  "format": "PDF",
+  "bytes": 167283
+ },
+ {
+  "file": "slide-deck.pptx",
+  "label": "Training slide deck with speaker notes (PPTX)",
+  "kind": "training",
+  "format": "PPTX",
+  "bytes": 90123
+ },
+ {
+  "file": "trainer-guide.pdf",
+  "label": "Trainer guide (PDF)",
+  "kind": "training",
+  "format": "PDF",
+  "bytes": 438772
+ },
+ {
+  "file": "trainer-guide.docx",
+  "label": "Trainer guide (editable DOCX)",
+  "kind": "training",
+  "format": "DOCX",
+  "bytes": 32171
+ },
+ {
+  "file": "student-guide.pdf",
+  "label": "Student guide (PDF)",
+  "kind": "training",
+  "format": "PDF",
+  "bytes": 295751
+ },
+ {
+  "file": "student-guide.docx",
+  "label": "Student guide (editable DOCX)",
+  "kind": "training",
+  "format": "DOCX",
+  "bytes": 27103
+ }
+]

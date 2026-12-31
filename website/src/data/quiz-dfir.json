@@ -1,0 +1,510 @@
+{
+ "version": 1,
+ "title": "DFIR problem bank",
+ "items": [
+  {
+   "id": "q-m01-1",
+   "track": "dfir",
+   "topic": "Module 01",
+   "question": "A manager asks why your team runs both a forensics process and an incident-response process. What is the clearest distinction?",
+   "options": [
+    "Forensics finds and preserves admissible evidence; incident response contains and recovers the business",
+    "Forensics only applies to criminal cases, incident response only to malware",
+    "They are identical functions performed by different vendors",
+    "Forensics happens before alerts fire; incident response happens after court"
+   ],
+   "answerIndex": 0,
+   "rationale": "Forensics is about disciplined evidence handling and analysis; IR is about detecting, containing, eradicating and recovering - complementary, not interchangeable."
+  },
+  {
+   "id": "q-m01-2",
+   "track": "dfir",
+   "topic": "Module 01",
+   "question": "Evidence showing the suspect may be innocent is called:",
+   "options": [
+    "Inculpatory evidence",
+    "Exculpatory evidence",
+    "Objective evidence",
+    "Hearsay evidence"
+   ],
+   "answerIndex": 1,
+   "rationale": "Exculpatory evidence points away from the suspect; inculpatory evidence points toward them. A credible investigation collects both."
+  },
+  {
+   "id": "q-m01-3",
+   "track": "dfir",
+   "topic": "Module 01",
+   "question": "In a DFIR team, why does the lead investigator assign physical collection, data collection and analysis to different people?",
+   "options": [
+    "To bill more hours",
+    "Separation of duties protects evidence integrity and creates accountability at each stage",
+    "Because courts forbid one person doing two tasks",
+    "To let juniors do the skilled work"
+   ],
+   "answerIndex": 1,
+   "rationale": "Separation of duties means every stage has a responsible, documented owner - contamination by one person cannot be hidden by another."
+  },
+  {
+   "id": "q-m02-1",
+   "track": "dfir",
+   "topic": "Module 02",
+   "question": "A 1 KB file is stored in a 4 KB cluster. What is the space after the file's data within that cluster called?",
+   "options": [
+    "Partition gap",
+    "File slack",
+    "Journal space",
+    "Metadata block"
+   ],
+   "answerIndex": 1,
+   "rationale": "Slack space (drive slack plus RAM slack) is the unused remainder of the last allocated cluster - a classic place where fragments of older files survive."
+  },
+  {
+   "id": "q-m02-2",
+   "track": "dfir",
+   "topic": "Module 02",
+   "question": "Which pairing correctly matches a file system to its forensically important structure?",
+   "options": [
+    "NTFS - $MFT record per file; ext4 - inode tables",
+    "NTFS - inode tables; ext4 - $MFT records",
+    "FAT - $LogFile journaling; NTFS - FAT chain only",
+    "APFS - boot sectors only; ext4 - registry hives"
+   ],
+   "answerIndex": 0,
+   "rationale": "NTFS tracks every file in $MFT records (with $LogFile journaling); ext4 uses inode tables - knowing which structure holds timestamps and ownership is core DFIR knowledge."
+  },
+  {
+   "id": "q-m02-3",
+   "track": "dfir",
+   "topic": "Module 02",
+   "question": "Why do forensic investigators use hardware write blockers instead of just mounting the disk read-only in the OS?",
+   "options": [
+    "It is cheaper",
+    "A write blocker physically blocks write signals, so no OS or driver bug can alter the evidence",
+    "Read-only mounting is illegal",
+    "Write blockers compress the image"
+   ],
+   "answerIndex": 1,
+   "rationale": "Software read-only modes have failed in the field (drivers, auto-mount, indexing); a hardware blocker enforces the guarantee electrically."
+  },
+  {
+   "id": "q-m03-1",
+   "track": "dfir",
+   "topic": "Module 03",
+   "question": "Which list correctly orders artifacts from most volatile to least volatile?",
+   "options": [
+    "CPU state and RAM, network state, temp files, disk, backups, archives",
+    "Backups, disk, RAM, network, archives",
+    "RAM, disk, backups, CPU, network",
+    "Archives, backups, disk, temp files, RAM"
+   ],
+   "answerIndex": 0,
+   "rationale": "The order of volatility tells you what to capture first: data that disappears when power or processes stop is captured before durable media."
+  },
+  {
+   "id": "q-m03-2",
+   "track": "dfir",
+   "topic": "Module 03",
+   "question": "You image a suspect drive and note the SHA-256 of the source and of the image. Why both?",
+   "options": [
+    "To double the storage",
+    "Matching digests prove the copy is bit-for-bit faithful; the record supports the integrity claim in court",
+    "SHA-256 is needed to open E01 files",
+    "Only images need hashes, never sources"
+   ],
+   "answerIndex": 1,
+   "rationale": "Hashing source and image at acquisition (and re-verifying later) is the standard integrity proof for the chain of custody."
+  },
+  {
+   "id": "q-m03-3",
+   "track": "dfir",
+   "topic": "Module 03",
+   "question": "A warrant covers a device used for narcotics records. Child-abuse material is found. What is the correct action?",
+   "options": [
+    "Analyze it under the existing warrant - devices are covered entirely",
+    "Stop and obtain a separate warrant covering the newly suspected material",
+    "Delete it to avoid privacy issues",
+    "Post about it internally for awareness"
+   ],
+   "answerIndex": 1,
+   "rationale": "Search authority is scoped; evidence outside the scope requires a new warrant. Handling it correctly protects the whole case."
+  },
+  {
+   "id": "q-m04-1",
+   "track": "dfir",
+   "topic": "Module 04",
+   "question": "In NTFS timestamps, what does the 'C' in MACB stand for?",
+   "options": [
+    "Created",
+    "Changed (the $MFT entry metadata)",
+    "Copied",
+    "Checked"
+   ],
+   "answerIndex": 1,
+   "rationale": "M=Modified (content), A=Accessed, C=Changed ($MFT record metadata changed), B=Born/created - distinguishing C from B catches timestomping."
+  },
+  {
+   "id": "q-m04-2",
+   "track": "dfir",
+   "topic": "Module 04",
+   "question": "Which Windows artifact gives you 'program ran, how many times, and last run time'?",
+   "options": [
+    "Prefetch",
+    "SAM hive",
+    "Recycle Bin",
+    "Pagefile"
+   ],
+   "answerIndex": 0,
+   "rationale": "Windows Prefetch records execution counts and last-run times for executables - execution evidence even after deletion (subject to its file-count cap and settings)."
+  },
+  {
+   "id": "q-m04-3",
+   "track": "dfir",
+   "topic": "Module 04",
+   "question": "Windows Security event 1102 indicates:",
+   "options": [
+    "A successful logon",
+    "The audit log was cleared",
+    "A service crashed",
+    "A USB device was attached"
+   ],
+   "answerIndex": 1,
+   "rationale": "Event 1102 ('The audit log was cleared') is a classic anti-forensics indicator; correlate it with who was logged in at that second."
+  },
+  {
+   "id": "q-m05-1",
+   "track": "dfir",
+   "topic": "Module 05",
+   "question": "File carving recovers files by:",
+   "options": [
+    "Re-encrypting deleted files",
+    "Scanning raw bytes for header/footer signatures and extracting ranges between them",
+    "Asking the file system for the recycle bin",
+    "Reading the MFT only"
+   ],
+   "answerIndex": 1,
+   "rationale": "Carving ignores file-system metadata entirely - it finds JPEG/PNG/etc. signatures in unallocated space, which is why it works on wiped allocations."
+  },
+  {
+   "id": "q-m05-2",
+   "track": "dfir",
+   "topic": "Module 05",
+   "question": "Which activity is an anti-forensic technique?",
+   "options": [
+    "Timestomping files and clearing audit logs",
+    "Taking a forensic image",
+    "Hashing evidence",
+    "Writing the case report"
+   ],
+   "answerIndex": 0,
+   "rationale": "Anti-forensics aims to reduce or corrupt available evidence: hiding, encrypting, wiping artifacts, tampering with logs, or forging timestamps."
+  },
+  {
+   "id": "q-m05-3",
+   "track": "dfir",
+   "topic": "Module 05",
+   "question": "A carved JPEG has a valid start marker but no end marker. What does that tell you?",
+   "options": [
+    "The file is encrypted",
+    "The segment is truncated - part of it was overwritten or wiped, so report it as incomplete",
+    "It is a PNG in disguise",
+    "Carving failed and must be redone with a paid tool"
+   ],
+   "answerIndex": 1,
+   "rationale": "Missing footer signatures usually mean overwriting or wiping (anti-forensics) - the finding itself is evidence, not a tool failure."
+  },
+  {
+   "id": "q-m06-1",
+   "track": "dfir",
+   "topic": "Module 06",
+   "question": "In Autopsy, ingest modules are best described as:",
+   "options": [
+    "Plug-in analyzers (hash sets, keyword search, picture analyzer, recent activity) run against the data source",
+    "Disk imaging drivers",
+    "Report templates only",
+    "License tiers"
+   ],
+   "answerIndex": 0,
+   "rationale": "Autopsy automates analysis through configurable ingest modules; you enable, tune, and then review their results in the tree and results viewers."
+  },
+  {
+   "id": "q-m06-2",
+   "track": "dfir",
+   "topic": "Module 06",
+   "question": "Before loading a USB stick image into Autopsy, what must you have documented?",
+   "options": [
+    "The stick's retail price",
+    "Where and when you acquired it, its acquisition hash, and chain-of-custody entries",
+    "The vendor warranty",
+    "Nothing - Autopsy generates custody records itself"
+   ],
+   "answerIndex": 1,
+   "rationale": "Tool output is only as credible as the acquisition record behind it; Autopsy documents analysis, not custody."
+  },
+  {
+   "id": "q-m06-3",
+   "track": "dfir",
+   "topic": "Module 06",
+   "question": "Keyword searching separates signal from noise. Which strategy reduces false positives the most?",
+   "options": [
+    "Searching every word in the dictionary",
+    "Start from case keywords (names, case numbers, domains), review hits in context, then iterate",
+    "Only searching image files",
+    "Avoiding keyword search entirely"
+   ],
+   "answerIndex": 1,
+   "rationale": "Case-driven keyword sets reviewed in context keep hit lists manageable and defensible."
+  },
+  {
+   "id": "q-m07-1",
+   "track": "dfir",
+   "topic": "Module 07",
+   "question": "What does memory forensics give you that disk-only analysis cannot?",
+   "options": [
+    "Larger file sizes",
+    "Running processes, injected code, decrypted content, and live network connections",
+    "The BIOS version",
+    "The sticker serial number"
+   ],
+   "answerIndex": 1,
+   "rationale": "RAM holds volatile execution state - malware that never touches disk (fileless) and credentials in use are visible there first."
+  },
+  {
+   "id": "q-m07-2",
+   "track": "dfir",
+   "topic": "Module 07",
+   "question": "In Volatility workflows, which plugin is the classic first stop for finding code injected into processes?",
+   "options": [
+    "malfind",
+    "pslist",
+    "dumpfiles",
+    "hivelist"
+   ],
+   "answerIndex": 0,
+   "rationale": "malfind flags process memory regions with unusual protections (e.g. RWX) and no file backing - the signature of injection; pslist just lists processes."
+  },
+  {
+   "id": "q-m07-3",
+   "track": "dfir",
+   "topic": "Module 07",
+   "question": "You need a memory capture from a running Windows host. Which source is NOT a memory capture?",
+   "options": [
+    "A tool capture to a raw dump file",
+    "hiberfil.sys (hibernation file)",
+    "pagefile.sys",
+    "A crash-dump captured from live RAM"
+   ],
+   "answerIndex": 2,
+   "rationale": "pagefile.sys is virtual memory backing store on disk, not a RAM image; hiberfil.sys and live capture tools both snapshot physical memory."
+  },
+  {
+   "id": "q-m08-1",
+   "track": "dfir",
+   "topic": "Module 08",
+   "question": "NetFlow records are most useful because they:",
+   "options": [
+    "Contain full packet payloads",
+    "Summarize who talked to whom, when, how much - at scale, where full capture is impossible",
+    "Decrypt TLS automatically",
+    "Replace host logs entirely"
+   ],
+   "answerIndex": 1,
+   "rationale": "Flow metadata (src/dst, ports, bytes, timestamps) scales to whole networks; payloads need full PCAP, which few sites retain."
+  },
+  {
+   "id": "q-m08-2",
+   "track": "dfir",
+   "topic": "Module 08",
+   "question": "You see repeated small outbound TLS connections to one domain every 60 seconds from one host. This pattern most suggests:",
+   "options": [
+    "Routine OS update from Microsoft",
+    "C2 beaconing",
+    "DNS misconfiguration",
+    "Backup job"
+   ],
+   "answerIndex": 1,
+   "rationale": "Regular, fixed-interval, low-volume sessions to a single external domain is the textbook beacon pattern; verify against proxy/TLS metadata before concluding."
+  },
+  {
+   "id": "q-m08-3",
+   "track": "dfir",
+   "topic": "Module 08",
+   "question": "Syslog timestamps lack year and timezone. What is the correct handling during correlation?",
+   "options": [
+    "Assume UTC always",
+    "Document the clock assumption per host and normalize using each host's known timezone",
+    "Ignore timestamps entirely",
+    "Convert everything to local laptop time without noting it"
+   ],
+   "answerIndex": 1,
+   "rationale": "Timeline correctness depends on documented clock sources; silent assumptions create hour-off timelines that fall apart under scrutiny."
+  },
+  {
+   "id": "q-m09-1",
+   "track": "dfir",
+   "topic": "Module 09",
+   "question": "In MITRE ATT&CK, 'T1059 Command and Scripting Interpreter' is an example of a:",
+   "options": [
+    "Tactic",
+    "Technique",
+    "Group",
+    "Mitigation"
+   ],
+   "answerIndex": 1,
+   "rationale": "Tactics are the adversarial goals (columns); techniques/sub-techniques are the 'how' (cells); groups and software are attributed entities."
+  },
+  {
+   "id": "q-m09-2",
+   "track": "dfir",
+   "topic": "Module 09",
+   "question": "The Cyber Kill Chain stage 'Exploitation' differs from 'Installation' how?",
+   "options": [
+    "They are the same stage",
+    "Exploitation is executing code by abusing a flaw; Installation is persisting attacker tooling afterward",
+    "Installation comes before delivery",
+    "Exploitation is only for phishing"
+   ],
+   "answerIndex": 1,
+   "rationale": "Separating the stages maps artifacts to intent: the exploit document versus the dropped implant appear at different moments."
+  },
+  {
+   "id": "q-m09-3",
+   "track": "dfir",
+   "topic": "Module 09",
+   "question": "An IOC should be described with:",
+   "options": [
+    "A feeling about the file",
+    "Verifiable attributes - hash, domain, IP, registry key - plus context and confidence",
+    "Only the file name",
+    "A screenshot"
+   ],
+   "answerIndex": 1,
+   "rationale": "IOCs must be machine-checkable and contextualized; file names alone change too easily to be reliable indicators."
+  },
+  {
+   "id": "q-m10-1",
+   "track": "dfir",
+   "topic": "Module 10",
+   "question": "Which email header pair is most valuable for detecting spoofed senders?",
+   "options": [
+    "From versus Return-Path / authentication-results (SPF, DKIM, DMARC)",
+    "Subject versus Date",
+    "X-Mailer versus Content-Type",
+    "Message-ID versus MIME-Version"
+   ],
+   "answerIndex": 0,
+   "rationale": "The visible From is trivially forged; Return-Path and authentication-results expose whether the sending infrastructure actually matched the claimed domain."
+  },
+  {
+   "id": "q-m10-2",
+   "track": "dfir",
+   "topic": "Module 10",
+   "question": "For an Android device you cannot unlock, which evidence source is still typically available to investigators?",
+   "options": [
+    "App sandbox databases on the device",
+    "Cloud backups and provider-side artifacts (with legal authority)",
+    "Deleted SQLite rows in RAM",
+    "The device's secure enclave keys"
+   ],
+   "answerIndex": 1,
+   "rationale": "Locked devices block local extraction; lawful access to provider/cloud backups is often the viable route - always with proper authority."
+  },
+  {
+   "id": "q-m10-3",
+   "track": "dfir",
+   "topic": "Module 10",
+   "question": "iOS backups on a computer are most useful because they contain:",
+   "options": [
+    "Only firmware images",
+    "SQLite databases and plists of app data, messages, and locations",
+    "The Secure Enclave keys",
+    "Just photos"
+   ],
+   "answerIndex": 1,
+   "rationale": "Computer-made backups bundle app databases (SQLite) and property lists - rich structured evidence extractable without the handset."
+  },
+  {
+   "id": "q-m11-1",
+   "track": "dfir",
+   "topic": "Module 11",
+   "question": "Sysmon Event ID 1 records:",
+   "options": [
+    "Process creation with command line and hashes",
+    "Network connection",
+    "Registry set",
+    "Clipboard change"
+   ],
+   "answerIndex": 0,
+   "rationale": "Sysmon ID 1 is process creation enriched with command line, parent process, and hashes - the backbone of endpoint hunt stories (ID 3 = network, 13 = registry)."
+  },
+  {
+   "id": "q-m11-2",
+   "track": "dfir",
+   "topic": "Module 11",
+   "question": "A Wazuh custom rule lets your SOC:",
+   "options": [
+    "Change log timestamps",
+    "Encode local threat knowledge - trigger alerts on specific patterns the vendor does not ship",
+    "Replace the need for EDR",
+    "Encrypt agent traffic differently"
+   ],
+   "answerIndex": 1,
+   "rationale": "Custom rules turn your environment's specifics (that staging server, that admin account) into detection logic - the difference between generic and tuned monitoring."
+  },
+  {
+   "id": "q-m11-3",
+   "track": "dfir",
+   "topic": "Module 11",
+   "question": "During EDR-assisted triage, containment should be:",
+   "options": [
+    "Always network-isolate the host first",
+    "Proportionate and documented - isolation choices weigh evidence preservation against business impact",
+    "Never done before management approval in writing",
+    "Skipped if logs exist"
+   ],
+   "answerIndex": 1,
+   "rationale": "Containment is a judgment call: isolate volatile-but-infected hosts, but document the decision and preserve what isolation would destroy."
+  },
+  {
+   "id": "q-m12-1",
+   "track": "dfir",
+   "topic": "Module 12",
+   "question": "A defensible digital evidence report must include:",
+   "options": [
+    "Only conclusions",
+    "Preparation, evidence assessment, analysis steps with tools, and conclusions - enough for a third party to verify",
+    "Screenshots without captions",
+    "The analyst's opinions about the suspect's character"
+   ],
+   "answerIndex": 1,
+   "rationale": "Reproducibility is the standard: documented preparation, custody, methods, tools, and objective findings let reviewers re-walk your path."
+  },
+  {
+   "id": "q-m12-2",
+   "track": "dfir",
+   "topic": "Module 12",
+   "question": "Which statement about cloud evidence is correct?",
+   "options": [
+    "Cloud data is never volatile",
+    "Provider-side data spans jurisdictions and control boundaries - warrants, provider logs, and cryptographic checksums matter",
+    "Timestamps in the cloud always reflect user actions",
+    "You can image a cloud region like a disk"
+   ],
+   "answerIndex": 1,
+   "rationale": "Cloud acquisition replaces imaging with provider APIs/logs under legal authority; volatility, migration, and jurisdiction change the workflow (Module 4 notes and Chapter 12)."
+  },
+  {
+   "id": "q-m12-3",
+   "track": "dfir",
+   "topic": "Module 12",
+   "question": "Which certification path best matches the course's roadmap advice for an early-career DFIR practitioner?",
+   "options": [
+    "Start with foundations (e.g. Security+), then forensic certs (e.g. CHFI or GCFE/For500), then specialize",
+    "Begin with the most advanced SANS course available",
+    "Skip certifications entirely",
+    "Collect unrelated certifications for volume"
+   ],
+   "answerIndex": 0,
+   "rationale": "The roadmap's guidance is progressive: foundations, then core forensics, then a chosen specialization (memory, mobile, cloud)."
+  }
+ ]
+}

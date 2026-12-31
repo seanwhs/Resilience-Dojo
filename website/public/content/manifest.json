@@ -1,0 +1,247 @@
+{
+ "generatedAt": "2026-12-31T08:01:10.750Z",
+ "tracks": {
+  "resilience": [
+   {
+    "slug": "bia",
+    "title": "Business impact analysis",
+    "words": 578,
+    "minutes": 3
+   },
+   {
+    "slug": "cases",
+    "title": "Case studies",
+    "words": 634,
+    "minutes": 3
+   },
+   {
+    "slug": "cloud",
+    "title": "Cloud resilience patterns",
+    "words": 551,
+    "minutes": 3
+   },
+   {
+    "slug": "continuity",
+    "title": "Business continuity and workarounds",
+    "words": 591,
+    "minutes": 3
+   },
+   {
+    "slug": "cyber",
+    "title": "Cyber resilience and ransomware",
+    "words": 594,
+    "minutes": 3
+   },
+   {
+    "slug": "foundations",
+    "title": "Foundations — BC, DR and the metrics that make it fundable",
+    "words": 679,
+    "minutes": 3
+   },
+   {
+    "slug": "leadership",
+    "title": "Crisis leadership and communication",
+    "words": 612,
+    "minutes": 3
+   },
+   {
+    "slug": "metrics",
+    "title": "Metrics and maturity",
+    "words": 540,
+    "minutes": 3
+   },
+   {
+    "slug": "modern",
+    "title": "Modern operational resilience",
+    "words": 591,
+    "minutes": 3
+   },
+   {
+    "slug": "playbooks",
+    "title": "Crisis playbooks",
+    "words": 575,
+    "minutes": 3
+   },
+   {
+    "slug": "recovery",
+    "title": "Disaster recovery patterns",
+    "words": 629,
+    "minutes": 3
+   },
+   {
+    "slug": "regulations",
+    "title": "Standards and regulation",
+    "words": 624,
+    "minutes": 3
+   },
+   {
+    "slug": "supplychain",
+    "title": "Supply chain and third parties",
+    "words": 567,
+    "minutes": 3
+   },
+   {
+    "slug": "templates",
+    "title": "Templates and canvases",
+    "words": 415,
+    "minutes": 2
+   },
+   {
+    "slug": "testing",
+    "title": "Testing and governance",
+    "words": 561,
+    "minutes": 3
+   },
+   {
+    "slug": "year",
+    "title": "The exercise year",
+    "words": 583,
+    "minutes": 3
+   }
+  ],
+  "dfir": [
+   {
+    "slug": "ch01",
+    "title": "Chapter 1: The DFIR Landscape",
+    "words": 2398,
+    "minutes": 12
+   },
+   {
+    "slug": "ch02",
+    "title": "Chapter 2: Storage Fundamentals & File Systems",
+    "words": 2824,
+    "minutes": 14
+   },
+   {
+    "slug": "ch03",
+    "title": "Chapter 3: Acquisition & Evidence Integrity",
+    "words": 2338,
+    "minutes": 12
+   },
+   {
+    "slug": "ch04",
+    "title": "Chapter 4: Windows Forensic Artifacts",
+    "words": 2497,
+    "minutes": 12
+   },
+   {
+    "slug": "ch05",
+    "title": "Chapter 5: File Carving, Signatures & Anti-Forensics",
+    "words": 2594,
+    "minutes": 13
+   },
+   {
+    "slug": "ch06",
+    "title": "Chapter 6: Autopsy & Open-Source Disk Forensics",
+    "words": 2413,
+    "minutes": 12
+   },
+   {
+    "slug": "ch07",
+    "title": "Chapter 7: Memory Forensics with Volatility",
+    "words": 2498,
+    "minutes": 12
+   },
+   {
+    "slug": "ch08",
+    "title": "Chapter 8: Network Forensics",
+    "words": 2573,
+    "minutes": 13
+   },
+   {
+    "slug": "ch09",
+    "title": "Chapter 9: Malware Triage & Attack Frameworks",
+    "words": 2625,
+    "minutes": 13
+   },
+   {
+    "slug": "ch10",
+    "title": "Chapter 10: Email, Phishing & Mobile Forensics",
+    "words": 2538,
+    "minutes": 13
+   },
+   {
+    "slug": "ch11",
+    "title": "Chapter 11: EDR, XDR & the Modern SOC",
+    "words": 2879,
+    "minutes": 14
+   },
+   {
+    "slug": "ch12",
+    "title": "Chapter 12: Reporting, Law & the Road Ahead",
+    "words": 3040,
+    "minutes": 15
+   }
+  ],
+  "tutorials": [
+   {
+    "slug": "tutorials/part-00-introduction",
+    "title": "Part 0 — Introduction & Setup",
+    "words": 472,
+    "minutes": 2
+   },
+   {
+    "slug": "tutorials/part-01-scaffold-project",
+    "title": "Part 1 — Scaffolding the Project",
+    "words": 294,
+    "minutes": 2
+   },
+   {
+    "slug": "tutorials/part-02-hash-verify",
+    "title": "Part 2 — Hash & Verify (Evidence Integrity)",
+    "words": 336,
+    "minutes": 2
+   },
+   {
+    "slug": "tutorials/part-03-log-parsing",
+    "title": "Part 3 — Log Parsing (auth.log → structured events)",
+    "words": 405,
+    "minutes": 2
+   },
+   {
+    "slug": "tutorials/part-04-timeline",
+    "title": "Part 4 — Super Timeline (correlate & export)",
+    "words": 350,
+    "minutes": 2
+   },
+   {
+    "slug": "tutorials/part-05-file-carving",
+    "title": "Part 5 — File Carving (signatures from raw bytes)",
+    "words": 367,
+    "minutes": 2
+   },
+   {
+    "slug": "tutorials/part-06-ioc-scanner",
+    "title": "Part 6 — IOC Scanner (indicators & watchlists)",
+    "words": 342,
+    "minutes": 2
+   },
+   {
+    "slug": "tutorials/part-07-ui-assembly",
+    "title": "Part 7 — UI Assembly (the DFIR Lab console)",
+    "words": 415,
+    "minutes": 2
+   },
+   {
+    "slug": "tutorials/part-08-build-embed-ci",
+    "title": "Part 8 — Build, Embed & Ship (GitHub Pages)",
+    "words": 358,
+    "minutes": 2
+   }
+  ],
+  "guides": [
+   {
+    "slug": "guides/guide-student",
+    "title": "Student Guide — DFIR Academy: The Complete Practitioner's Course",
+    "words": 4997,
+    "minutes": 25
+   },
+   {
+    "slug": "guides/guide-trainer",
+    "title": "Trainer Guide — DFIR Academy: The Complete Practitioner's Course",
+    "words": 6430,
+    "minutes": 32
+   }
+  ]
+ }
+}
