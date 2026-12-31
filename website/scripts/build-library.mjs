@@ -69,6 +69,7 @@ const toolsDefs = [
   { id: 'cost', title: 'DR cost ladder', blurb: 'cost downtime pilot light warm standby active-active', track: 'resilience', path: '/tools/cost' },
   { id: 'backup', title: '3-2-1-1-0 backup audit', blurb: 'backup immutable offsite ransomware audit posture', track: 'resilience', path: '/tools/backup' },
   { id: 'severity', title: 'Incident severity triage', blurb: 'severity SEV triage first hour incident checklist', track: 'dfir', path: '/tools/severity' },
+  { id: 'deadlines', title: 'Reporting deadline planner', blurb: 'notification deadline GDPR NIS2 DORA CRA SEC 8-K MAS PDPA Cybersecurity Act', track: 'both', path: '/tools/deadlines' },
   { id: 'tabletop', title: 'Tabletop simulator', blurb: 'tabletop drill crisis scenario injects ransomware region flood', track: 'both', path: '/tools/tabletop' },
   { id: 'readiness', title: 'Readiness check', blurb: 'readiness score gaps actions governance', track: 'resilience', path: '/tools/readiness' },
 ];

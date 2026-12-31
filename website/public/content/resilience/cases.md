@@ -34,6 +34,30 @@ A DNS automation fault in the region that underpins much of the internet cascade
 
 <div class="deep">
 
+## Change Healthcare (2024)
+
+Attackers used stolen credentials on a remote access portal without multi-factor authentication, then deployed ransomware. Claims and pharmacy processing across much of US healthcare stalled for weeks, and paying a ransom did not end the exposure.
+
+**Drill:** name the one supplier whose outage would stop your cash flow. What do you do on day 10?
+
+## Iberian blackout (2025)
+
+On 28 April, Spain and Portugal lost power almost entirely after a cascade linked to voltage control. Mobile networks, payments and transport degraded with it.
+
+**Drill:** which of your workarounds still work with no mains power, mobile data or card payments?
+
+## Marks & Spencer (2025)
+
+Social engineering through a third party led to ransomware. Online clothing orders stopped for about seven weeks.
+
+**Drill:** how does your help desk verify a caller before resetting a privileged account?
+
+## Cloudflare (2025)
+
+On 18 November, a database permissions change made an automatically generated configuration file grow past a size limit, and core traffic failed worldwide. It first looked like an attack.
+
+**Drill:** can you roll back generated configuration as quickly as code?
+
 ### Deeper: the pattern behind the patterns
 
 Every case above is a failure of a *backup for the backup*: identity with no offline root, restores never verified, distance measured wrong, content channels treated as safe, recovery tools sharing a fate with what they recover. The extractable rule: **for each critical capability, name the thing that would survive the same event that kills the primary.** If the answer is "nothing survived, we got lucky", you have a finding, not a story.

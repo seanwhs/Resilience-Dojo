@@ -15,6 +15,7 @@ export const TOOLS: ToolDef[] = [
   { id: 'cost', title: 'DR cost ladder', blurb: 'Compare running cost against expected outage loss across four strategies.', track: 'resilience', path: '/tools/cost', minutes: '3 min' },
   { id: 'backup', title: '3-2-1-1-0 backup audit', blurb: 'Check your backup posture against the ransomware-proof pattern; get concrete gaps.', track: 'resilience', path: '/tools/backup', minutes: '4 min' },
   { id: 'severity', title: 'Incident severity triage', blurb: 'Six inputs, one verdict: SEV 1-4 with the first-hour checklist.', track: 'dfir', path: '/tools/severity', minutes: '3 min' },
+  { id: 'deadlines', title: 'Reporting deadline planner', blurb: 'Stack GDPR, NIS2, DORA, SEC and Singapore clocks for one incident.', track: 'both', path: '/tools/deadlines', minutes: '3 min' },
   { id: 'tabletop', title: 'Tabletop simulator', blurb: 'Seven crisis drills with injects, scoring and after-action reviews.', track: 'both', path: '/tools/tabletop', minutes: '10 min' },
   { id: 'readiness', title: 'Readiness check', blurb: 'Twelve honest questions; a score, a verdict and your next three actions.', track: 'resilience', path: '/tools/readiness', minutes: '5 min' },
 ];

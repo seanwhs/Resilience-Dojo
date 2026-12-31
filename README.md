@@ -46,7 +46,7 @@ npm run dev     # local dev server
 
 ## Practice everywhere
 
-- **7 tools** — recovery timeline, mini BIA, DR cost ladder, 3-2-1-1-0 backup audit, incident severity triage, tabletop simulator (7 scenarios), readiness check. All engines are pure functions with pinned unit tests.
+- **8 tools** — reporting deadline planner, recovery timeline, mini BIA, DR cost ladder, 3-2-1-1-0 backup audit, incident severity triage, tabletop simulator (7 scenarios), readiness check. All engines are pure functions with pinned unit tests.
 - **Quiz** — 97 questions (61 resilience + 36 DFIR), every item with answer + rationale; weak-topic practice, per-topic mastery.
 - **Flashcards** — the merged 50+ term glossary with known/again tracking.
 - **Belts & XP** — White → Black ladder (+ Sensei), idempotent awards, unified dashboard with JSON/CSV export.

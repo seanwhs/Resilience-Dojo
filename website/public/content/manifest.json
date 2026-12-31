@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-31T08:01:10.750Z",
+ "generatedAt": "2026-12-31T08:41:06.325Z",
  "tracks": {
   "resilience": [
    {
@@ -11,8 +11,8 @@
    {
     "slug": "cases",
     "title": "Case studies",
-    "words": 634,
-    "minutes": 3
+    "words": 817,
+    "minutes": 4
    },
    {
     "slug": "cloud",

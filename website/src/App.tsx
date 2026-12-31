@@ -20,6 +20,7 @@ import { BackupTool } from './tools/Backup';
 import { SeverityTool } from './tools/Severity';
 import { TabletopTool } from './tools/Tabletop';
 import { ReadinessTool } from './tools/Readiness';
+import { DeadlinesTool } from './tools/Deadlines';
 
 export default function App() {
   return (
@@ -38,6 +39,7 @@ export default function App() {
           <Route path="/tools/severity" element={<SeverityTool />} />
           <Route path="/tools/tabletop" element={<TabletopTool />} />
           <Route path="/tools/readiness" element={<ReadinessTool />} />
+          <Route path="/tools/deadlines" element={<DeadlinesTool />} />
           {/* Legacy routes from the pre-merge site keep working. */}
           <Route path="/timeline" element={<TimelineTool />} />
           <Route path="/bia-tool" element={<BiaTool />} />
