@@ -102,6 +102,54 @@ export const SCENARIOS: Scenario[] = [
       { inject: 'Staff ask about pay and safety.', good: 'HR leads a clear, regular staff comms channel', bad: 'Leave it to team leads ad hoc', why: 'Consistent messages prevent rumour-driven second crises.' },
     ],
   },
+  {
+    id: "clearing-house",
+    name: "The clearing house goes dark",
+    track: "resilience",
+    blurb: "A critical supplier is hit by ransomware. Your own systems are fine; your cash flow is not.",
+    steps: [
+      { inject: "Your payments processor says it has disconnected its systems.", good: "Sever your connections to it and invoke the supplier playbook", bad: "Keep the links open until it confirms a breach", why: "You cannot see how far the intrusion reaches, and reconnecting later is cheaper than cleaning up." },
+      { inject: "The supplier cannot give a restore date.", good: "Plan for weeks: switch to the alternate route and manual submission", bad: "Tell staff to wait a day or two", why: "Recovery from ransomware often outlasts first estimates, so plan against your tolerance, not their optimism." },
+      { inject: "The alternate processor offers to onboard you today.", good: "Test with a small batch and reconcile before moving volume", bad: "Send the whole backlog at once", why: "An untested route can duplicate or lose transactions while you are least able to notice." },
+      { inject: "The supplier says it is safe to reconnect.", good: "Ask for independent assurance and reconnect in stages", bad: "Reconnect everything immediately", why: "A supplier\u2019s own word is not evidence that the attacker is gone." },
+    ],
+  },
+  {
+    id: "grid-down",
+    name: "National grid failure",
+    track: "resilience",
+    blurb: "Mains power is gone, mobile networks are fading and nobody knows for how long.",
+    steps: [
+      { inject: "Power fails across the whole country at midday.", good: "Declare early, start the generator log and shed non-essential load", bad: "Wait an hour to see whether it returns", why: "Fuel and battery time are limited, so decisions made early buy the most." },
+      { inject: "Mobile data is failing and chat tools are unreachable.", good: "Use the pre-agreed fallback channel and meeting point", bad: "Improvise a new chat group", why: "People can only use a fallback they already know about." },
+      { inject: "Card payments stop working.", good: "Apply the pre-approved manual trading rule with limits", bad: "Let each branch decide for itself", why: "Limits set in advance keep losses bounded and treat customers consistently." },
+      { inject: "Power returns.", good: "Restart in dependency order and check data integrity", bad: "Switch everything on together", why: "Identity, network and storage must be healthy before the applications that need them." },
+    ],
+  },
+  {
+    id: "helpdesk-caller",
+    name: "The convincing caller",
+    track: "dfir",
+    blurb: "Someone who sounds like a senior colleague needs their access reset, urgently.",
+    steps: [
+      { inject: "A caller asks the help desk to reset an administrator\u2019s MFA.", good: "Verify through a separate, known channel before any change", bad: "Reset it: the caller knows the employee number", why: "Personal details can be researched or stolen, so they do not prove identity." },
+      { inject: "Logs show the account was already reset this morning.", good: "Disable the account, revoke its sessions and escalate", bad: "Email the account owner to ask about it", why: "An attacker holding the account may be reading that mail." },
+      { inject: "The intruder appears to be in the virtualisation console.", good: "Isolate management access and protect backups first", bad: "Start rebuilding the affected servers", why: "Whoever controls the console can encrypt every guest and reach the backups." },
+      { inject: "Leadership wants online orders kept open.", good: "Show the risk and recommend pausing until access is clean", bad: "Keep trading and monitor closely", why: "Trading through an active intrusion risks a far longer outage." },
+    ],
+  },
+  {
+    id: "bad-config",
+    name: "The config that broke everything",
+    track: "resilience",
+    blurb: "Errors spike worldwide minutes after nothing obvious changed. It looks like an attack.",
+    steps: [
+      { inject: "Traffic is failing everywhere and someone says it is a DDoS.", good: "Check recent changes, including generated files, alongside attack signs", bad: "Commit the whole team to the attack theory", why: "Automated changes often go unannounced, and an early theory can hide the real cause." },
+      { inject: "A generated file doubled in size before the failures.", good: "Stop the generator and restore the last known good file", bad: "Raise the size limit live and hope", why: "Returning to a known state is safer than testing a new one during an outage." },
+      { inject: "Your status page is also down.", good: "Publish on an independently hosted channel", bad: "Stay silent until service returns", why: "Communications must not share a failure domain with the service." },
+      { inject: "Service recovers.", good: "Run a blameless review and add validation and staged rollout", bad: "Find the person who made the change", why: "The system let one change reach everywhere; fix that." },
+    ],
+  },
 ];
 
 /** Dojo scoring: poor calls cost clock, trust, budget and data integrity. */
