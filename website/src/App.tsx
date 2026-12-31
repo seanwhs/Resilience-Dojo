@@ -22,6 +22,12 @@ import { SeverityTool } from './tools/Severity';
 import { TabletopTool } from './tools/Tabletop';
 import { ReadinessTool } from './tools/Readiness';
 import { DeadlinesTool } from './tools/Deadlines';
+import { RiskTool } from './tools/Risk';
+import { DepsTool } from './tools/Deps';
+import { StrategyTool } from './tools/Strategy';
+import { IocTool } from './tools/Ioc';
+import { CustodyTool } from './tools/Custody';
+import SimPage from './pages/Sim';
 
 export default function App() {
   return (
@@ -32,6 +38,7 @@ export default function App() {
           <Route path="/school/resilience" element={<Track track="resilience" />} />
           <Route path="/school/dfir" element={<Track track="dfir" />} />
           <Route path="/learn/:track/*" element={<Lesson />} />
+          <Route path="/sim" element={<SimPage />} />
           <Route path="/tools" element={<Tools />} />
           <Route path="/tools/timeline" element={<TimelineTool />} />
           <Route path="/tools/bia-tool" element={<BiaTool />} />
@@ -41,6 +48,11 @@ export default function App() {
           <Route path="/tools/tabletop" element={<TabletopTool />} />
           <Route path="/tools/readiness" element={<ReadinessTool />} />
           <Route path="/tools/deadlines" element={<DeadlinesTool />} />
+          <Route path="/tools/risk" element={<RiskTool />} />
+          <Route path="/tools/dependencies" element={<DepsTool />} />
+          <Route path="/tools/strategy" element={<StrategyTool />} />
+          <Route path="/tools/ioc" element={<IocTool />} />
+          <Route path="/tools/custody" element={<CustodyTool />} />
           <Route path="/advanced" element={<Advanced />} />
           {/* Legacy routes from the pre-merge site keep working. */}
           <Route path="/timeline" element={<TimelineTool />} />

@@ -51,10 +51,12 @@ const resilience = scan(path.join(contentDir, 'resilience'), null);
 const dfir = scan(path.join(contentDir, 'dfir'), null);
 const tutorials = scan(path.join(contentDir, 'tutorials'), 'tutorials');
 const guides = scan(path.join(contentDir, 'guides'), 'guides');
+const resDeep = scan(path.join(contentDir, 'resilience-deep'), 'resilience-deep');
+const dfirDeep = scan(path.join(contentDir, 'dfir-deep'), 'dfir-deep');
 
 const manifest = {
   generatedAt: new Date().toISOString(),
-  tracks: { resilience, dfir, tutorials, guides },
+  tracks: { resilience, dfir, tutorials, guides, resilienceDeep: resDeep, dfirDeep },
 };
 fs.writeFileSync(path.join(contentDir, 'manifest.json'), JSON.stringify(manifest, null, 1) + '\n');
 
@@ -70,8 +72,13 @@ const toolsDefs = [
   { id: 'backup', title: '3-2-1-1-0 backup audit', blurb: 'backup immutable offsite ransomware audit posture', track: 'resilience', path: '/tools/backup' },
   { id: 'severity', title: 'Incident severity triage', blurb: 'severity SEV triage first hour incident checklist', track: 'dfir', path: '/tools/severity' },
   { id: 'deadlines', title: 'Reporting deadline planner', blurb: 'notification deadline GDPR NIS2 DORA CRA SEC 8-K MAS PDPA Cybersecurity Act', track: 'both', path: '/tools/deadlines' },
-  { id: 'tabletop', title: 'Tabletop simulator', blurb: 'tabletop drill crisis scenario injects ransomware region flood', track: 'both', path: '/tools/tabletop' },
+  { id: 'tabletop', title: 'Tabletop simulator', blurb: 'tabletop drill crisis scenario injects ransomware region flood dns ddos generator mfa supply chain', track: 'both', path: '/tools/tabletop' },
   { id: 'readiness', title: 'Readiness check', blurb: 'readiness score gaps actions governance', track: 'resilience', path: '/tools/readiness' },
+  { id: 'risk', title: 'Risk & ALE quantifier', blurb: 'risk ALE SLE ARO residual control ROI payback register quantification', track: 'resilience', path: '/tools/risk' },
+  { id: 'dependencies', title: 'Dependency mapper', blurb: 'dependency concentration single point of failure supplier cycle depth blast radius', track: 'resilience', path: '/tools/dependencies' },
+  { id: 'strategy', title: 'Recovery strategy selector', blurb: 'DR posture backup restore pilot light warm standby active-active budget capability', track: 'resilience', path: '/tools/strategy' },
+  { id: 'ioc', title: 'IOC validator', blurb: 'indicator IOC hash domain IP CVE MITRE watchlist triage classification', track: 'dfir', path: '/tools/ioc' },
+  { id: 'custody', title: 'Chain-of-custody builder', blurb: 'chain of custody evidence hash seal transfer acquisition audit', track: 'dfir', path: '/tools/custody' },
 ];
 
 const search = [];
@@ -84,9 +91,19 @@ for (const [track, list] of [['resilience', resilience], ['dfir', dfir]]) {
     addEntry('lesson', track, e.slug, `/learn/${track}/${e.slug}`, e.title, md.slice(0, 4000));
   }
 }
-for (const e of [...tutorials, ...guides]) {
+for (const e of [...tutorials, ...guides, ...resDeep, ...dfirDeep]) {
   const md = readMd(path.join(contentDir, `${e.slug}.md`));
-  addEntry('lesson', 'dfir', e.slug, `/learn/dfir/${e.slug}`, e.title, md.slice(0, 4000));
+  const track = e.slug.startsWith('dfir') || e.slug.startsWith('tutorials') || e.slug.startsWith('guides') ? 'dfir' : 'resilience';
+  addEntry('lesson', track, e.slug, `/learn/${track}/${e.slug}`, e.title, md.slice(0, 4000));
+}
+// Crisis Command simulations as searchable entries.
+try {
+  const { SIMS } = await import(new URL('../src/data/sims.ts', import.meta.url));
+  for (const s of SIMS) {
+    addEntry('sim', s.track, s.id, '/sim', s.name, `${s.blurb} playable crisis simulation phases decisions after-action debrief`);
+  }
+} catch (e) {
+  console.warn('  (sims not indexed:', e.message, ')');
 }
 for (const t of glossary.terms) addEntry('glossary', t.track, t.term, '/glossary', t.term, t.def);
 addEntry('tool', 'both', 'advanced', '/advanced', 'Advanced katas', 'advanced expert correlated failure identity recovery impact tolerance integrity forensics incident command');
@@ -116,6 +133,6 @@ const downloads = downloadDefs
 fs.writeFileSync(path.join(contentDir, 'downloads.json'), JSON.stringify(downloads, null, 1) + '\n');
 
 console.log(
-  `library: ${resilience.length} resilience + ${dfir.length} dfir + ${tutorials.length} tutorials + ${guides.length} guides; ` +
+  `library: ${resilience.length} resilience + ${dfir.length} dfir + ${tutorials.length} tutorials + ${guides.length} guides + ${resDeep.length} resilience deep-dives + ${dfirDeep.length} dfir deep-dives; ` +
     `search index ${search.length} entries; downloads ${downloads.length} files.`,
 );

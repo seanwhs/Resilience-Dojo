@@ -26,6 +26,17 @@ test('dfir extras (tutorials + guides) exist', () => {
   }
 });
 
+test('resilience extras (deep dives) exist with substance', () => {
+  for (const e of TRACKS.resilience.extras ?? []) {
+    const file = content(`${e.slug}.md`);
+    assert.ok(fs.existsSync(file), `missing ${e.slug}`);
+    const md = fs.readFileSync(file, 'utf8');
+    assert.match(md, /^#\s+\S/, `${e.slug} needs an H1 title`);
+    assert.ok(md.length > 2000, `${e.slug} deep dive looks too thin (${md.length} chars)`);
+    assert.ok(/## Sources/.test(md), `${e.slug} deep dive must cite sources`);
+  }
+});
+
 test('every scenario has unique steps and distinct good/bad calls', () => {
   const ids = new Set();
   for (const s of SCENARIOS) {
@@ -37,7 +48,7 @@ test('every scenario has unique steps and distinct good/bad calls', () => {
       assert.ok(st.why && st.why.length > 20, `${s.id} step "${st.inject}" needs a real rationale`);
     }
   }
-  assert.ok(SCENARIOS.length >= 7, 'at least 7 drills expected');
+  assert.ok(SCENARIOS.length >= 14, 'at least 14 drills expected');
 });
 
 test('glossary covers both schools with no duplicates', () => {

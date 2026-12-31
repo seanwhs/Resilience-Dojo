@@ -64,6 +64,14 @@ export const TRACKS: Record<TrackId, Track> = {
         ],
       },
     ],
+    extras: [
+      { slug: 'resilience-deep/dora', title: 'Deep dive — DORA in depth', blurb: 'The five pillars, the register of information, TLPT and the January 2025 reality check for financial entities.', part: 'Deep dives' },
+      { slug: 'resilience-deep/ransomware-economics', title: 'Deep dive — Ransomware economics', blurb: 'What attackers actually received in 2024-2025, why median ransoms exploded, and what it means for your pay decision.', part: 'Deep dives' },
+      { slug: 'resilience-deep/concentration', title: 'Deep dive — Concentration risk', blurb: 'CrowdStrike, JLR and the arithmetic of one failure reaching thousands — mapping your own blast radius.', part: 'Deep dives' },
+      { slug: 'resilience-deep/regulation-wave', title: 'Deep dive — The regulation wave', blurb: 'NIS2, DORA, CPS 230, the UK CSRB and SEC rules: one compliance map instead of six binders.', part: 'Deep dives' },
+      { slug: 'resilience-deep/restore-reality', title: 'Deep dive — The restore gap', blurb: 'Most organisations cannot fully recover from backup. Build the restore assurance programme that closes the gap.', part: 'Deep dives' },
+      { slug: 'resilience-deep/ai-resilience', blurb: 'What happens when the AI you depend on goes down — and what AI changes about responding to outages.', title: 'Deep dive — AI & operational resilience', part: 'Deep dives' },
+    ],
   },
   dfir: {
     id: 'dfir',
@@ -128,6 +136,9 @@ export const TRACKS: Record<TrackId, Track> = {
       { slug: 'tutorials/part-08-build-embed-ci', title: 'Part 8 — Build, Embed & Ship', blurb: 'Relative-base bundles, sandboxed iframes, GitHub Pages CI.', part: 'Build-along tutorials' },
       { slug: 'guides/guide-student', title: 'Student Guide', blurb: 'The full course companion: schedule, labs, checklists, glossary drills.', part: 'Deep dives' },
       { slug: 'guides/guide-trainer', title: 'Trainer Guide', blurb: 'Running the course as a 6-week cohort or a 2-day workshop.', part: 'Deep dives' },
+      { slug: 'dfir-deep/cloud-forensics', title: 'Deep dive — Cloud & container forensics', blurb: 'Evidence volatility, data scale and provider trust: the three challenges that reshape forensics in the cloud.', part: 'Deep dives' },
+      { slug: 'dfir-deep/memory-forensics', title: 'Deep dive — Memory forensics in practice', blurb: 'Volatility 3 workflows: capture, process analysis, injection hunts and the artefacts RAM alone holds.', part: 'Deep dives' },
+      { slug: 'dfir-deep/scattered-spider', title: 'Deep dive — Anatomy of a help-desk intrusion', blurb: 'The Scattered Spider playbook from the 2025 retail attacks, and the defences that actually stop it.', part: 'Deep dives' },
     ],
   },
 };

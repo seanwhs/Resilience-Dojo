@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-31T09:20:05.645Z",
+ "generatedAt": "2026-12-31T10:10:47.396Z",
  "tracks": {
   "resilience": [
    {
@@ -241,6 +241,64 @@
     "title": "Trainer Guide — DFIR Academy: The Complete Practitioner's Course",
     "words": 6430,
     "minutes": 32
+   }
+  ],
+  "resilienceDeep": [
+   {
+    "slug": "resilience-deep/ai-resilience",
+    "title": "Deep dive — AI & operational resilience",
+    "words": 726,
+    "minutes": 4
+   },
+   {
+    "slug": "resilience-deep/concentration",
+    "title": "Deep dive — Concentration risk",
+    "words": 637,
+    "minutes": 3
+   },
+   {
+    "slug": "resilience-deep/dora",
+    "title": "Deep dive — DORA in depth",
+    "words": 782,
+    "minutes": 4
+   },
+   {
+    "slug": "resilience-deep/ransomware-economics",
+    "title": "Deep dive — Ransomware economics",
+    "words": 712,
+    "minutes": 4
+   },
+   {
+    "slug": "resilience-deep/regulation-wave",
+    "title": "Deep dive — The regulation wave",
+    "words": 641,
+    "minutes": 3
+   },
+   {
+    "slug": "resilience-deep/restore-reality",
+    "title": "Deep dive — The restore gap",
+    "words": 647,
+    "minutes": 3
+   }
+  ],
+  "dfirDeep": [
+   {
+    "slug": "dfir-deep/cloud-forensics",
+    "title": "Deep dive — Cloud & container forensics",
+    "words": 668,
+    "minutes": 3
+   },
+   {
+    "slug": "dfir-deep/memory-forensics",
+    "title": "Deep dive — Memory forensics in practice",
+    "words": 497,
+    "minutes": 2
+   },
+   {
+    "slug": "dfir-deep/scattered-spider",
+    "title": "Deep dive — Anatomy of a help-desk intrusion",
+    "words": 725,
+    "minutes": 4
    }
   ]
  }

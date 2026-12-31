@@ -1,73 +1,1577 @@
 {
-  "version": 1,
-  "title": "Resilience problem bank",
-  "items": [
-    { "id": "rz-found-01", "track": "resilience", "topic": "Foundations", "question": "RTO 6h and WRT 4h with MTPD 8h is", "options": ["acceptable", "too slow", "only an RPO issue"], "answerIndex": 1, "rationale": "6 + 4 exceeds 8." },
-    { "id": "rz-found-02", "track": "resilience", "topic": "Foundations", "question": "RPO measures", "options": ["tolerable data loss", "downtime", "staffing"], "answerIndex": 0, "rationale": "It is measured in time." },
-    { "id": "rz-found-03", "track": "resilience", "topic": "Foundations", "question": "Business continuity keeps the business serving. Disaster recovery is best described as", "options": ["a synonym for BC", "the part of BC that restores systems and data", "an insurance product"], "answerIndex": 1, "rationale": "DR is the technology recovery slice of the wider BC discipline." },
-    { "id": "rz-found-04", "track": "resilience", "topic": "Foundations", "question": "Who signs off RTO and RPO targets?", "options": ["The backup administrator", "The business owner, funded and in writing", "The cloud provider's SLA"], "answerIndex": 1, "rationale": "Targets are business risk decisions; IT proposes, the owner approves and funds." },
-    { "id": "rz-found-05", "track": "resilience", "topic": "Foundations", "question": "The first priority in almost any incident is", "options": ["revenue", "life safety", "the media statement"], "answerIndex": 1, "rationale": "People come first, always." },
-    { "id": "rz-found-06", "track": "resilience", "topic": "Foundations", "question": "MBCO answers", "options": ["what minimum service must continue during disruption", "how fast disks restore", "who pays for the outage"], "answerIndex": 0, "rationale": "Minimum Business Capability/Objective is the floor of service while disrupted." },
-    { "id": "rz-bia-01", "track": "resilience", "topic": "BIA", "question": "A Tier 1 app depends on Tier 3 sign-in. Then", "options": ["it is fine", "the dependency breaks the target", "lower the app RPO"], "answerIndex": 1, "rationale": "Dependencies bound recovery; the chain is as weak as its weakest tier." },
-    { "id": "rz-bia-02", "track": "resilience", "topic": "BIA", "question": "The best BIA question for a claimed 'critical' process is", "options": ["who owns the budget", "what exactly is lost at 4 hours, and at 48", "how many servers it uses"], "answerIndex": 1, "rationale": "Concrete loss over time separates real criticality from noise." },
-    { "id": "rz-bia-03", "track": "resilience", "topic": "BIA", "question": "Peak trading multiplies impact. A BIA should therefore weight", "options": ["only annual averages", "impact during peak windows", "weekend quiet hours"], "answerIndex": 1, "rationale": "An outage on Black Friday costs far more than the same outage in July." },
-    { "id": "rz-bia-04", "track": "resilience", "topic": "BIA", "question": "Impact scoring in a BIA typically covers", "options": ["financial loss only", "financial, operational, legal/regulatory and human impact", "server CPU and disk"], "answerIndex": 1, "rationale": "Harm has more dimensions than money." },
-    { "id": "rz-bia-05", "track": "resilience", "topic": "BIA", "question": "A checkout service cannot recover faster than", "options": ["its slowest dependency (DNS, identity, payment API)", "its own RTO stated in the plan", "the network team's on-call rota"], "answerIndex": 0, "rationale": "End-to-end recovery is bounded by dependencies." },
-    { "id": "rz-cont-01", "track": "resilience", "topic": "Continuity", "question": "A good activation trigger is", "options": ["'when things feel bad'", "'ERP down 45 minutes with no vendor estimate'", "'when the CEO calls'"], "answerIndex": 1, "rationale": "Triggers must be objective, observable and pre-agreed." },
-    { "id": "rz-cont-02", "track": "resilience", "topic": "Continuity", "question": "Crisis messages should always include", "options": ["blame for the vendor", "what we know, what we don't, what we're doing, and when we update next", "a technical root cause"], "answerIndex": 1, "rationale": "Honesty plus a next-update time keeps trust; early root causes are often wrong." },
-    { "id": "rz-cont-03", "track": "resilience", "topic": "Continuity", "question": "Plans and contact lists must be reachable", "options": ["on the company SSO portal", "without company sign-in (printed or out-of-band)", "only in the head office"], "answerIndex": 1, "rationale": "If SSO is down, so is your plan — the classic trap." },
-    { "id": "rz-cont-04", "track": "resilience", "topic": "Continuity", "question": "Manual workarounds (paper orders, phone approvals) only work if", "options": ["staff improvise on the day", "they are designed, stocked and practised in advance, with re-entry into systems planned", "the supplier sends forms"], "answerIndex": 1, "rationale": "Undesigned workarounds collapse; re-entry reconciliation is where data is won or lost." },
-    { "id": "rz-cont-05", "track": "resilience", "topic": "Continuity", "question": "Alternate sites come in cold, warm and hot. A 'hot' site is", "options": ["fully equipped and near-real-time current", "an empty room with power", "the same building"], "answerIndex": 0, "rationale": "Hot = ready to run almost immediately; cold = infrastructure only." },
-    { "id": "rz-rec-01", "track": "resilience", "topic": "Recovery", "question": "Which guards against ransomware deleting backups?", "options": ["Synchronous replica", "Immutable or offline copy", "Bigger disk"], "answerIndex": 1, "rationale": "Replication copies the deletion too; immutability cannot be altered in the window." },
-    { "id": "rz-rec-02", "track": "resilience", "topic": "Recovery", "question": "Data core replicated, app servers started at failover — that pattern is", "options": ["Pilot light", "Active-active", "Backup only"], "answerIndex": 0, "rationale": "Only essentials run warm; the rest is ignited on demand." },
-    { "id": "rz-rec-03", "track": "resilience", "topic": "Recovery", "question": "The riskiest moment after a successful failover is often", "options": ["failback", "the status page", "lunch"], "answerIndex": 0, "rationale": "Data direction reverses and two writers can corrupt the primary." },
-    { "id": "rz-rec-04", "track": "resilience", "topic": "Recovery", "question": "3-2-1-1-0 means", "options": ["3 copies, 2 media, 1 offsite, 1 immutable/air-gapped, 0 unverified restores", "3 servers, 2 sites, 1 team", "3 RPOs, 2 RTOs, 1 plan"], "answerIndex": 0, "rationale": "It extends classic 3-2-1 with immutability and verified restores." },
-    { "id": "rz-rec-05", "track": "resilience", "topic": "Recovery", "question": "DNS TTL 24 hours during failover means", "options": ["users switch instantly", "cached records can point at the dead site for up to a day — use traffic-manager/edge controls and set low TTLs in advance", "DNS does not matter"], "answerIndex": 1, "rationale": "Lower TTLs before you need them; failover at the edge, not in cached DNS." },
-    { "id": "rz-rec-06", "track": "resilience", "topic": "Recovery", "question": "Under shared responsibility in SaaS, protecting your data is", "options": ["the vendor's job entirely", "yours — exports, restores and access reviews included", "not needed"], "answerIndex": 1, "rationale": "The provider runs the service; your data and configuration are yours to protect." },
-    { "id": "rz-rec-07", "track": "resilience", "topic": "Recovery", "question": "A 'restore succeeded' claim is only real when", "options": ["the backup job shows green", "a full restore was completed, timed and the application verified against it", "storage is redundant"], "answerIndex": 1, "rationale": "Green jobs are not restores; verification makes them real." },
-    { "id": "rz-cyber-01", "track": "resilience", "topic": "Cyber", "question": "During active ransomware encryption you should", "options": ["power off infected hosts immediately", "isolate them but keep them powered for evidence", "reboot into safe mode"], "answerIndex": 1, "rationale": "Isolation stops spread; RAM and disk hold evidence the investigation needs." },
-    { "id": "rz-cyber-02", "track": "resilience", "topic": "Cyber", "question": "Before restoring after an intrusion you must", "options": ["patch everything", "find the point of compromise and restore into a clean, scanned environment", "change the wallpaper"], "answerIndex": 1, "rationale": "Restoring into a compromised estate re-encrypts your week." },
-    { "id": "rz-cyber-03", "track": "resilience", "topic": "Cyber", "question": "First call in a suspected ransomware incident", "options": ["the attacker's negotiation portal", "incident response, counsel and the insurer — before negotiating alone", "the press"], "answerIndex": 1, "rationale": "Early calls protect legal position, insurance cover and evidence." },
-    { "id": "rz-cyber-04", "track": "resilience", "topic": "Cyber", "question": "GDPR generally allows", "options": ["72 hours to notify the regulator of a reportable personal data breach", "30 days of silence", "no notification if ransomware is 'internal'"], "answerIndex": 0, "rationale": "72 hours from awareness; confirm specifics with counsel." },
-    { "id": "rz-cyber-05", "track": "resilience", "topic": "Cyber", "question": "Cyber resilience splits work between", "options": ["security only", "IR contains, BC sustains the business, DR rebuilds", "marketing only"], "answerIndex": 1, "rationale": "Three functions, one incident — they must rehearse together." },
-    { "id": "rz-cloud-01", "track": "resilience", "topic": "Cloud", "question": "Availability zones protect against", "options": ["a whole region failing", "one data centre failing", "deleting a database"], "answerIndex": 1, "rationale": "Regions cover wider failures; zones cover facility-level failure." },
-    { "id": "rz-cloud-02", "track": "resilience", "topic": "Cloud", "question": "Multi-region replicas protect against DROP TABLE because", "options": ["they don't — the change replicates; you need point-in-time backup", "other regions refuse writes", "SQL is immutable"], "answerIndex": 0, "rationale": "Replication is not backup for logical corruption." },
-    { "id": "rz-cloud-03", "track": "resilience", "topic": "Cloud", "question": "A single-region SaaS dependency is", "options": ["always fine", "a hidden single point of failure to record in the BIA", "the vendor's problem only"], "answerIndex": 1, "rationale": "If it fails, your service fails — map it and plan the workaround." },
-    { "id": "rz-cloud-04", "track": "resilience", "topic": "Cloud", "question": "Chaos experiments exist to", "options": ["break production for fun", "verify graceful degradation and recovery paths before a real outage does", "replace testing"], "answerIndex": 1, "rationale": "Deliberate, bounded failure proves the design actually fails gracefully." },
-    { "id": "rz-sup-01", "track": "resilience", "topic": "Supply chain", "question": "Supplier resilience is best evidenced by", "options": ["an SLA credit clause", "demonstrated recovery tests, architecture and a usable exit plan", "a logo on their website"], "answerIndex": 1, "rationale": "Credits refund money, not service." },
-    { "id": "rz-sup-02", "track": "resilience", "topic": "Supply chain", "question": "A fourth party is", "options": ["your supplier's supplier", "a consulting firm", "a regulator"], "answerIndex": 0, "rationale": "Concentration risk hides in your suppliers' dependencies." },
-    { "id": "rz-sup-03", "track": "resilience", "topic": "Supply chain", "question": "CrowdStrike 2024 taught that content updates can", "options": ["never break anything", "crash fleets worldwide and need staged rollout + manual recovery plans", "only affect Linux"], "answerIndex": 1, "rationale": "Many machines had to be fixed by hand; staging and canaries matter." },
-    { "id": "rz-test-01", "track": "resilience", "topic": "Testing", "question": "A discussion-based scenario with injects is a", "options": ["Parallel test", "Tabletop", "Full interruption"], "answerIndex": 1, "rationale": "No systems are touched; decisions and plans are exercised." },
-    { "id": "rz-test-02", "track": "resilience", "topic": "Testing", "question": "The correct order from safest to most realistic is", "options": ["full interruption → parallel → walkthrough", "walkthrough → tabletop → component restore → parallel → full interruption", "tabletop → walkthrough → chaos"], "answerIndex": 1, "rationale": "Escalate realism only as the previous level passes." },
-    { "id": "rz-test-03", "track": "resilience", "topic": "Testing", "question": "After every exercise you should", "options": ["celebrate and move on", "run a blameless review: actual vs target RTO/RPO, decision timeline, causes, actions with owners and dates", "only archive the sign-off"], "answerIndex": 1, "rationale": "The review is where exercises turn into improvements." },
-    { "id": "rz-test-04", "track": "resilience", "topic": "Testing", "question": "A sensible default exercise cadence is", "options": ["never — plans age like wine", "quarterly plan checks, annual BIA refresh, failover tests twice a year (or as your regulator requires)", "daily full failover"], "answerIndex": 1, "rationale": "Regular, escalating rhythm beats heroic one-offs." },
-    { "id": "rz-people-01", "track": "resilience", "topic": "People", "question": "Cross-training matters because", "options": ["it fills quiet afternoons", "critical knowledge must not live in one head or one shift", "HR requires it"], "answerIndex": 1, "rationale": "Key-person risk is a continuity risk like any SPOF." },
-    { "id": "rz-people-02", "track": "resilience", "topic": "People", "question": "Out-of-band communication means", "options": ["the same Slack workspace", "a channel that works when corporate systems are down", "shouting"], "answerIndex": 1, "rationale": "If the attacker owns your email, you need another path — tested in advance." },
-    { "id": "rz-people-03", "track": "resilience", "topic": "People", "question": "War-room rosters should include a scribe because", "options": ["writing is fun", "the decision log feeds the after-action review, insurers and regulators", "meetings need minutes"], "answerIndex": 1, "rationale": "Decision timelines are the currency of reviews and claims." },
-    { "id": "rz-reg-01", "track": "resilience", "topic": "Regulation", "question": "In the MAS guidelines, SRTO applies to", "options": ["a business service", "one server", "a backup tape"], "answerIndex": 0, "rationale": "It is service-centric, not device-centric." },
-    { "id": "rz-reg-02", "track": "resilience", "topic": "Regulation", "question": "Who is ultimately responsible for continuity at a financial institution?", "options": ["The IT helpdesk", "The board and senior management", "The cloud provider"], "answerIndex": 1, "rationale": "Accountability sits at the top in every major regime." },
-    { "id": "rz-reg-03", "track": "resilience", "topic": "Regulation", "question": "EU DORA became applicable to financial entities on", "options": ["17 January 2025", "31 March 2022", "1 January 2030"], "answerIndex": 0, "rationale": "Regulation (EU) 2022/2554 applies from 17 January 2025." },
-    { "id": "rz-reg-04", "track": "resilience", "topic": "Regulation", "question": "UK operational resilience rules (FCA/PRA) required firms to be able to stay within impact tolerances for important business services by", "options": ["31 March 2025", "never", "17 January 2025"], "answerIndex": 0, "rationale": "The PS21/3 transition period ended 31 March 2025." },
-    { "id": "rz-reg-05", "track": "resilience", "topic": "Regulation", "question": "DORA's register of information primarily maps", "options": ["all ICT third-party contractual arrangements", "employee holidays", "server room keys"], "answerIndex": 0, "rationale": "Third-party concentration is a core DORA concern." },
-    { "id": "rz-reg-06", "track": "resilience", "topic": "Regulation", "question": "ISO 22301 is best described as", "options": ["a certifiable BC management-system standard", "a cloud SLA template", "an incident taxonomy"], "answerIndex": 0, "rationale": "Organisations certify their BC management system against it." },
-    { "id": "rz-case-01", "track": "resilience", "topic": "Cases", "question": "Maersk/NotPetya recovery leaned on a surviving domain controller. The lesson is", "options": ["identity infrastructure must be recoverable offline (and one survivor saved the company)", "malware respects boundaries", "budgets don't matter"], "answerIndex": 0, "rationale": "A single isolated DC in Ghana became the recovery root — by accident, not design." },
-    { "id": "rz-case-02", "track": "resilience", "topic": "Cases", "question": "GitLab 2017 lost data when several backup and replication mechanisms failed. Ask yourself", "options": ["when did a restore last actually succeed", "who to blame publicly", "whether to delete the wiki"], "answerIndex": 0, "rationale": "Every mechanism had quietly failed; only tested restores tell the truth." },
-    { "id": "rz-case-03", "track": "resilience", "topic": "Cases", "question": "The OVHcloud fire destroyed servers and some nearby backups. The lesson is", "options": ["backups in the same building are not offsite", "fires only happen elsewhere", "clouds cannot burn"], "answerIndex": 0, "rationale": "Separation distance applies to cloud regions too." },
-    { "id": "rz-case-04", "track": "resilience", "topic": "Cases", "question": "AWS us-east-1 2025 cascaded via a DNS automation fault. Ask yourself", "options": ["what secretly depends on one region or one control plane", "whether to avoid cloud", "who wrote the post-mortem"], "answerIndex": 0, "rationale": "Hidden concentration in 'obviously distributed' systems is the real risk." },
-    { "id": "rz-metrics-01", "track": "resilience", "topic": "Metrics", "question": "A resilience metric that changes behaviour is", "options": ["number of pages in the plan", "restore time achieved in the last test vs the target RTO", "colour of the folder"], "answerIndex": 1, "rationale": "Measured reality against target drives funding and fixes." },
-    { "id": "rz-metrics-02", "track": "resilience", "topic": "Metrics", "question": "ALE = SLE × annual rate of occurrence. If an outage costs $50k and happens twice a year, ALE is", "options": ["$25k", "$100k", "$50k"], "answerIndex": 1, "rationale": "50k × 2 = 100k — the ceiling for cost-justified controls." },
-    { "id": "rz-metrics-03", "track": "resilience", "topic": "Metrics", "question": "A maturity model is most useful when", "options": ["it ranks teams for punishment", "it shows the next concrete improvement and its evidence", "it produces a five-colour heatmap for the board"], "answerIndex": 1, "rationale": "Maturity is a to-do list, not a badge." },
-    { "id": "rz-metrics-04", "track": "resilience", "topic": "Metrics", "question": "Reporting resilience to the board works best as", "options": ["a 40-page risk register", "a few honest indicators: tested restore times, exercise results, open gaps with owners and dates", "a traffic light with no commentary"], "answerIndex": 1, "rationale": "Boards act on evidence and named owners, not decoration." },
-    { "id": "rz-lead-01", "track": "resilience", "topic": "People", "question": "In the first hour of a crisis, the incident commander should", "options": ["personally fix the server", "set roles, cadence and the next update time — and keep hands off the fix", "wait for the vendor"], "answerIndex": 1, "rationale": "Coordination beats heroics; the commander who debugs stops commanding." },
-    { "id": "rz-lead-02", "track": "resilience", "topic": "People", "question": "A blameless after-action review exists to", "options": ["find someone to fire", "surface system causes and turn them into owned actions", "protect the guilty"], "answerIndex": 1, "rationale": "Blame silences the truth you need to fix systems." },
-    { "id": "rz-lead-03", "track": "resilience", "topic": "People", "question": "Decision rights during an incident should be", "options": ["decided live by whoever shouts loudest", "pre-agreed: who declares, who spends, who speaks, who pulls the plug", "reserved for legal only"], "answerIndex": 1, "rationale": "Pre-agreed authority removes the slowest step in a crisis." },
-    { "id": "rz-drill-01", "track": "resilience", "topic": "Testing", "question": "Tabletop injects work best when they", "options": ["follow the plan perfectly", "force choices the plan didn't cover — missing contacts, failed failover, curious press", "trick the team"], "answerIndex": 1, "rationale": "The gaps found are the point of the exercise." },
-    { "id": "rz-drill-02", "track": "resilience", "topic": "Testing", "question": "You should rehearse failback because", "options": ["it is the same as failover reversed", "it has different risks — data reversal, two writers, reconciliation", "auditors love it"], "answerIndex": 1, "rationale": "Failback is where successful failovers go to die; treat it as its own exercise." },
-    {"id": "rz-report-01", "track": "resilience", "topic": "Incident reporting", "question": "Under GDPR, the 72-hour clock to notify the supervisory authority starts when the organisation", "options": ["finishes its investigation", "becomes aware of the breach", "restores service"], "answerIndex": 1, "rationale": "It runs from awareness, so report what you know and add detail later."},
-    {"id": "rz-report-02", "track": "resilience", "topic": "Incident reporting", "question": "NIS2 expects an early warning for a significant incident within", "options": ["72 hours", "one month", "24 hours"], "answerIndex": 2, "rationale": "The 72-hour notification and the final report follow the early warning."},
-    {"id": "rz-report-03", "track": "resilience", "topic": "Incident reporting", "question": "A DORA initial notification for a major incident is due within", "options": ["4 hours of classification, and 24 hours of awareness", "72 hours of classification", "4 business days of awareness"], "answerIndex": 0, "rationale": "The 24-hour cap stops slow classification from delaying the report."},
-    {"id": "rz-report-04", "track": "resilience", "topic": "Incident reporting", "question": "The four business days for SEC Form 8-K Item 1.05 run from", "options": ["first detecting the incident", "determining the incident is material", "completing remediation"], "answerIndex": 1, "rationale": "The materiality decision starts the clock and must not be unreasonably delayed."},
-    {"id": "rz-report-05", "track": "resilience", "topic": "Incident reporting", "question": "Singapore’s PDPA requires notifying the PDPC of a notifiable breach within", "options": ["3 business days of discovery", "30 days of discovery", "3 calendar days of that assessment"], "answerIndex": 2, "rationale": "The days are calendar days, counted from assessing the breach as notifiable."},
-    {"id": "rz-report-06", "track": "resilience", "topic": "Incident reporting", "question": "A Singapore CII owner’s first notification of a prescribed incident is due within", "options": ["2 hours of awareness", "24 hours of awareness", "72 hours of awareness"], "answerIndex": 0, "rationale": "Further details and a final report follow."}
-  ]
+ "version": 1,
+ "title": "Resilience problem bank",
+ "items": [
+  {
+   "id": "rz-found-01",
+   "track": "resilience",
+   "topic": "Foundations",
+   "question": "RTO 6h and WRT 4h with MTPD 8h is",
+   "options": [
+    "too slow",
+    "only an RPO issue",
+    "acceptable"
+   ],
+   "answerIndex": 0,
+   "rationale": "6 + 4 exceeds 8."
+  },
+  {
+   "id": "rz-found-02",
+   "track": "resilience",
+   "topic": "Foundations",
+   "question": "RPO measures",
+   "options": [
+    "staffing",
+    "tolerable data loss",
+    "downtime"
+   ],
+   "answerIndex": 1,
+   "rationale": "It is measured in time."
+  },
+  {
+   "id": "rz-found-03",
+   "track": "resilience",
+   "topic": "Foundations",
+   "question": "Business continuity keeps the business serving. Disaster recovery is best described as",
+   "options": [
+    "an insurance product",
+    "a synonym for BC",
+    "the part of BC that restores systems and data"
+   ],
+   "answerIndex": 2,
+   "rationale": "DR is the technology recovery slice of the wider BC discipline."
+  },
+  {
+   "id": "rz-found-04",
+   "track": "resilience",
+   "topic": "Foundations",
+   "question": "Who signs off RTO and RPO targets?",
+   "options": [
+    "The business owner, funded and in writing",
+    "The cloud provider's SLA",
+    "The backup administrator"
+   ],
+   "answerIndex": 0,
+   "rationale": "Targets are business risk decisions; IT proposes, the owner approves and funds."
+  },
+  {
+   "id": "rz-found-05",
+   "track": "resilience",
+   "topic": "Foundations",
+   "question": "The first priority in almost any incident is",
+   "options": [
+    "revenue",
+    "life safety",
+    "the media statement"
+   ],
+   "answerIndex": 1,
+   "rationale": "People come first, always."
+  },
+  {
+   "id": "rz-found-06",
+   "track": "resilience",
+   "topic": "Foundations",
+   "question": "MBCO answers",
+   "options": [
+    "how fast disks restore",
+    "who pays for the outage",
+    "what minimum service must continue during disruption"
+   ],
+   "answerIndex": 2,
+   "rationale": "Minimum Business Capability/Objective is the floor of service while disrupted."
+  },
+  {
+   "id": "rz-bia-01",
+   "track": "resilience",
+   "topic": "BIA",
+   "question": "A Tier 1 app depends on Tier 3 sign-in. Then",
+   "options": [
+    "the dependency breaks the target",
+    "lower the app RPO",
+    "it is fine"
+   ],
+   "answerIndex": 0,
+   "rationale": "Dependencies bound recovery; the chain is as weak as its weakest tier."
+  },
+  {
+   "id": "rz-bia-02",
+   "track": "resilience",
+   "topic": "BIA",
+   "question": "The best BIA question for a claimed 'critical' process is",
+   "options": [
+    "who owns the budget",
+    "what exactly is lost at 4 hours, and at 48",
+    "how many servers it uses"
+   ],
+   "answerIndex": 1,
+   "rationale": "Concrete loss over time separates real criticality from noise."
+  },
+  {
+   "id": "rz-bia-03",
+   "track": "resilience",
+   "topic": "BIA",
+   "question": "Peak trading multiplies impact. A BIA should therefore weight",
+   "options": [
+    "weekend quiet hours",
+    "only annual averages",
+    "impact during peak windows"
+   ],
+   "answerIndex": 2,
+   "rationale": "An outage on Black Friday costs far more than the same outage in July."
+  },
+  {
+   "id": "rz-bia-04",
+   "track": "resilience",
+   "topic": "BIA",
+   "question": "Impact scoring in a BIA typically covers",
+   "options": [
+    "financial, operational, legal/regulatory and human impact",
+    "server CPU and disk",
+    "financial loss only"
+   ],
+   "answerIndex": 0,
+   "rationale": "Harm has more dimensions than money."
+  },
+  {
+   "id": "rz-bia-05",
+   "track": "resilience",
+   "topic": "BIA",
+   "question": "A checkout service cannot recover faster than",
+   "options": [
+    "the network team's on-call rota",
+    "its slowest dependency (DNS, identity, payment API)",
+    "its own RTO stated in the plan"
+   ],
+   "answerIndex": 1,
+   "rationale": "End-to-end recovery is bounded by dependencies."
+  },
+  {
+   "id": "rz-cont-01",
+   "track": "resilience",
+   "topic": "Continuity",
+   "question": "A good activation trigger is",
+   "options": [
+    "'when the CEO calls'",
+    "'when things feel bad'",
+    "'ERP down 45 minutes with no vendor estimate'"
+   ],
+   "answerIndex": 2,
+   "rationale": "Triggers must be objective, observable and pre-agreed."
+  },
+  {
+   "id": "rz-cont-02",
+   "track": "resilience",
+   "topic": "Continuity",
+   "question": "Crisis messages should always include",
+   "options": [
+    "what we know, what we don't, what we're doing, and when we update next",
+    "a technical root cause",
+    "blame for the vendor"
+   ],
+   "answerIndex": 0,
+   "rationale": "Honesty plus a next-update time keeps trust; early root causes are often wrong."
+  },
+  {
+   "id": "rz-cont-03",
+   "track": "resilience",
+   "topic": "Continuity",
+   "question": "Plans and contact lists must be reachable",
+   "options": [
+    "on the company SSO portal",
+    "without company sign-in (printed or out-of-band)",
+    "only in the head office"
+   ],
+   "answerIndex": 1,
+   "rationale": "If SSO is down, so is your plan — the classic trap."
+  },
+  {
+   "id": "rz-cont-04",
+   "track": "resilience",
+   "topic": "Continuity",
+   "question": "Manual workarounds (paper orders, phone approvals) only work if",
+   "options": [
+    "the supplier sends forms",
+    "staff improvise on the day",
+    "they are designed, stocked and practised in advance, with re-entry into systems planned"
+   ],
+   "answerIndex": 2,
+   "rationale": "Undesigned workarounds collapse; re-entry reconciliation is where data is won or lost."
+  },
+  {
+   "id": "rz-cont-05",
+   "track": "resilience",
+   "topic": "Continuity",
+   "question": "Alternate sites come in cold, warm and hot. A 'hot' site is",
+   "options": [
+    "fully equipped and near-real-time current",
+    "an empty room with power",
+    "the same building"
+   ],
+   "answerIndex": 0,
+   "rationale": "Hot = ready to run almost immediately; cold = infrastructure only."
+  },
+  {
+   "id": "rz-rec-01",
+   "track": "resilience",
+   "topic": "Recovery",
+   "question": "Which guards against ransomware deleting backups?",
+   "options": [
+    "Synchronous replica",
+    "Immutable or offline copy",
+    "Bigger disk"
+   ],
+   "answerIndex": 1,
+   "rationale": "Replication copies the deletion too; immutability cannot be altered in the window."
+  },
+  {
+   "id": "rz-rec-02",
+   "track": "resilience",
+   "topic": "Recovery",
+   "question": "Data core replicated, app servers started at failover — that pattern is",
+   "options": [
+    "Active-active",
+    "Backup only",
+    "Pilot light"
+   ],
+   "answerIndex": 2,
+   "rationale": "Only essentials run warm; the rest is ignited on demand."
+  },
+  {
+   "id": "rz-rec-03",
+   "track": "resilience",
+   "topic": "Recovery",
+   "question": "The riskiest moment after a successful failover is often",
+   "options": [
+    "failback",
+    "the status page",
+    "lunch"
+   ],
+   "answerIndex": 0,
+   "rationale": "Data direction reverses and two writers can corrupt the primary."
+  },
+  {
+   "id": "rz-rec-04",
+   "track": "resilience",
+   "topic": "Recovery",
+   "question": "3-2-1-1-0 means",
+   "options": [
+    "3 RPOs, 2 RTOs, 1 plan",
+    "3 copies, 2 media, 1 offsite, 1 immutable/air-gapped, 0 unverified restores",
+    "3 servers, 2 sites, 1 team"
+   ],
+   "answerIndex": 1,
+   "rationale": "It extends classic 3-2-1 with immutability and verified restores."
+  },
+  {
+   "id": "rz-rec-05",
+   "track": "resilience",
+   "topic": "Recovery",
+   "question": "DNS TTL 24 hours during failover means",
+   "options": [
+    "DNS does not matter",
+    "users switch instantly",
+    "cached records can point at the dead site for up to a day — use traffic-manager/edge controls and set low TTLs in advance"
+   ],
+   "answerIndex": 2,
+   "rationale": "Lower TTLs before you need them; failover at the edge, not in cached DNS."
+  },
+  {
+   "id": "rz-rec-06",
+   "track": "resilience",
+   "topic": "Recovery",
+   "question": "Under shared responsibility in SaaS, protecting your data is",
+   "options": [
+    "yours — exports, restores and access reviews included",
+    "not needed",
+    "the vendor's job entirely"
+   ],
+   "answerIndex": 0,
+   "rationale": "The provider runs the service; your data and configuration are yours to protect."
+  },
+  {
+   "id": "rz-rec-07",
+   "track": "resilience",
+   "topic": "Recovery",
+   "question": "A 'restore succeeded' claim is only real when",
+   "options": [
+    "the backup job shows green",
+    "a full restore was completed, timed and the application verified against it",
+    "storage is redundant"
+   ],
+   "answerIndex": 1,
+   "rationale": "Green jobs are not restores; verification makes them real."
+  },
+  {
+   "id": "rz-cyber-01",
+   "track": "resilience",
+   "topic": "Cyber",
+   "question": "During active ransomware encryption you should",
+   "options": [
+    "reboot into safe mode",
+    "power off infected hosts immediately",
+    "isolate them but keep them powered for evidence"
+   ],
+   "answerIndex": 2,
+   "rationale": "Isolation stops spread; RAM and disk hold evidence the investigation needs."
+  },
+  {
+   "id": "rz-cyber-02",
+   "track": "resilience",
+   "topic": "Cyber",
+   "question": "Before restoring after an intrusion you must",
+   "options": [
+    "find the point of compromise and restore into a clean, scanned environment",
+    "change the wallpaper",
+    "patch everything"
+   ],
+   "answerIndex": 0,
+   "rationale": "Restoring into a compromised estate re-encrypts your week."
+  },
+  {
+   "id": "rz-cyber-03",
+   "track": "resilience",
+   "topic": "Cyber",
+   "question": "First call in a suspected ransomware incident",
+   "options": [
+    "the attacker's negotiation portal",
+    "incident response, counsel and the insurer — before negotiating alone",
+    "the press"
+   ],
+   "answerIndex": 1,
+   "rationale": "Early calls protect legal position, insurance cover and evidence."
+  },
+  {
+   "id": "rz-cyber-04",
+   "track": "resilience",
+   "topic": "Cyber",
+   "question": "GDPR generally allows",
+   "options": [
+    "30 days of silence",
+    "no notification if ransomware is 'internal'",
+    "72 hours to notify the regulator of a reportable personal data breach"
+   ],
+   "answerIndex": 2,
+   "rationale": "72 hours from awareness; confirm specifics with counsel."
+  },
+  {
+   "id": "rz-cyber-05",
+   "track": "resilience",
+   "topic": "Cyber",
+   "question": "Cyber resilience splits work between",
+   "options": [
+    "IR contains, BC sustains the business, DR rebuilds",
+    "marketing only",
+    "security only"
+   ],
+   "answerIndex": 0,
+   "rationale": "Three functions, one incident — they must rehearse together."
+  },
+  {
+   "id": "rz-cloud-01",
+   "track": "resilience",
+   "topic": "Cloud",
+   "question": "Availability zones protect against",
+   "options": [
+    "a whole region failing",
+    "one data centre failing",
+    "deleting a database"
+   ],
+   "answerIndex": 1,
+   "rationale": "Regions cover wider failures; zones cover facility-level failure."
+  },
+  {
+   "id": "rz-cloud-02",
+   "track": "resilience",
+   "topic": "Cloud",
+   "question": "Multi-region replicas protect against DROP TABLE because",
+   "options": [
+    "other regions refuse writes",
+    "SQL is immutable",
+    "they don't — the change replicates; you need point-in-time backup"
+   ],
+   "answerIndex": 2,
+   "rationale": "Replication is not backup for logical corruption."
+  },
+  {
+   "id": "rz-cloud-03",
+   "track": "resilience",
+   "topic": "Cloud",
+   "question": "A single-region SaaS dependency is",
+   "options": [
+    "a hidden single point of failure to record in the BIA",
+    "the vendor's problem only",
+    "always fine"
+   ],
+   "answerIndex": 0,
+   "rationale": "If it fails, your service fails — map it and plan the workaround."
+  },
+  {
+   "id": "rz-cloud-04",
+   "track": "resilience",
+   "topic": "Cloud",
+   "question": "Chaos experiments exist to",
+   "options": [
+    "break production for fun",
+    "verify graceful degradation and recovery paths before a real outage does",
+    "replace testing"
+   ],
+   "answerIndex": 1,
+   "rationale": "Deliberate, bounded failure proves the design actually fails gracefully."
+  },
+  {
+   "id": "rz-sup-01",
+   "track": "resilience",
+   "topic": "Supply chain",
+   "question": "Supplier resilience is best evidenced by",
+   "options": [
+    "a logo on their website",
+    "an SLA credit clause",
+    "demonstrated recovery tests, architecture and a usable exit plan"
+   ],
+   "answerIndex": 2,
+   "rationale": "Credits refund money, not service."
+  },
+  {
+   "id": "rz-sup-02",
+   "track": "resilience",
+   "topic": "Supply chain",
+   "question": "A fourth party is",
+   "options": [
+    "your supplier's supplier",
+    "a consulting firm",
+    "a regulator"
+   ],
+   "answerIndex": 0,
+   "rationale": "Concentration risk hides in your suppliers' dependencies."
+  },
+  {
+   "id": "rz-sup-03",
+   "track": "resilience",
+   "topic": "Supply chain",
+   "question": "CrowdStrike 2024 taught that content updates can",
+   "options": [
+    "never break anything",
+    "crash fleets worldwide and need staged rollout + manual recovery plans",
+    "only affect Linux"
+   ],
+   "answerIndex": 1,
+   "rationale": "Many machines had to be fixed by hand; staging and canaries matter."
+  },
+  {
+   "id": "rz-test-01",
+   "track": "resilience",
+   "topic": "Testing",
+   "question": "A discussion-based scenario with injects is a",
+   "options": [
+    "Full interruption",
+    "Parallel test",
+    "Tabletop"
+   ],
+   "answerIndex": 2,
+   "rationale": "No systems are touched; decisions and plans are exercised."
+  },
+  {
+   "id": "rz-test-02",
+   "track": "resilience",
+   "topic": "Testing",
+   "question": "The correct order from safest to most realistic is",
+   "options": [
+    "walkthrough → tabletop → component restore → parallel → full interruption",
+    "tabletop → walkthrough → chaos",
+    "full interruption → parallel → walkthrough"
+   ],
+   "answerIndex": 0,
+   "rationale": "Escalate realism only as the previous level passes."
+  },
+  {
+   "id": "rz-test-03",
+   "track": "resilience",
+   "topic": "Testing",
+   "question": "After every exercise you should",
+   "options": [
+    "celebrate and move on",
+    "run a blameless review: actual vs target RTO/RPO, decision timeline, causes, actions with owners and dates",
+    "only archive the sign-off"
+   ],
+   "answerIndex": 1,
+   "rationale": "The review is where exercises turn into improvements."
+  },
+  {
+   "id": "rz-test-04",
+   "track": "resilience",
+   "topic": "Testing",
+   "question": "A sensible default exercise cadence is",
+   "options": [
+    "daily full failover",
+    "never — plans age like wine",
+    "quarterly plan checks, annual BIA refresh, failover tests twice a year (or as your regulator requires)"
+   ],
+   "answerIndex": 2,
+   "rationale": "Regular, escalating rhythm beats heroic one-offs."
+  },
+  {
+   "id": "rz-people-01",
+   "track": "resilience",
+   "topic": "People",
+   "question": "Cross-training matters because",
+   "options": [
+    "critical knowledge must not live in one head or one shift",
+    "HR requires it",
+    "it fills quiet afternoons"
+   ],
+   "answerIndex": 0,
+   "rationale": "Key-person risk is a continuity risk like any SPOF."
+  },
+  {
+   "id": "rz-people-02",
+   "track": "resilience",
+   "topic": "People",
+   "question": "Out-of-band communication means",
+   "options": [
+    "the same Slack workspace",
+    "a channel that works when corporate systems are down",
+    "shouting"
+   ],
+   "answerIndex": 1,
+   "rationale": "If the attacker owns your email, you need another path — tested in advance."
+  },
+  {
+   "id": "rz-people-03",
+   "track": "resilience",
+   "topic": "People",
+   "question": "War-room rosters should include a scribe because",
+   "options": [
+    "meetings need minutes",
+    "writing is fun",
+    "the decision log feeds the after-action review, insurers and regulators"
+   ],
+   "answerIndex": 2,
+   "rationale": "Decision timelines are the currency of reviews and claims."
+  },
+  {
+   "id": "rz-reg-01",
+   "track": "resilience",
+   "topic": "Regulation",
+   "question": "In the MAS guidelines, SRTO applies to",
+   "options": [
+    "a business service",
+    "one server",
+    "a backup tape"
+   ],
+   "answerIndex": 0,
+   "rationale": "It is service-centric, not device-centric."
+  },
+  {
+   "id": "rz-reg-02",
+   "track": "resilience",
+   "topic": "Regulation",
+   "question": "Who is ultimately responsible for continuity at a financial institution?",
+   "options": [
+    "The IT helpdesk",
+    "The board and senior management",
+    "The cloud provider"
+   ],
+   "answerIndex": 1,
+   "rationale": "Accountability sits at the top in every major regime."
+  },
+  {
+   "id": "rz-reg-03",
+   "track": "resilience",
+   "topic": "Regulation",
+   "question": "EU DORA became applicable to financial entities on",
+   "options": [
+    "31 March 2022",
+    "1 January 2030",
+    "17 January 2025"
+   ],
+   "answerIndex": 2,
+   "rationale": "Regulation (EU) 2022/2554 applies from 17 January 2025."
+  },
+  {
+   "id": "rz-reg-04",
+   "track": "resilience",
+   "topic": "Regulation",
+   "question": "UK operational resilience rules (FCA/PRA) required firms to be able to stay within impact tolerances for important business services by",
+   "options": [
+    "31 March 2025",
+    "never",
+    "17 January 2025"
+   ],
+   "answerIndex": 0,
+   "rationale": "The PS21/3 transition period ended 31 March 2025."
+  },
+  {
+   "id": "rz-reg-05",
+   "track": "resilience",
+   "topic": "Regulation",
+   "question": "DORA's register of information primarily maps",
+   "options": [
+    "server room keys",
+    "all ICT third-party contractual arrangements",
+    "employee holidays"
+   ],
+   "answerIndex": 1,
+   "rationale": "Third-party concentration is a core DORA concern."
+  },
+  {
+   "id": "rz-reg-06",
+   "track": "resilience",
+   "topic": "Regulation",
+   "question": "ISO 22301 is best described as",
+   "options": [
+    "a cloud SLA template",
+    "an incident taxonomy",
+    "a certifiable BC management-system standard"
+   ],
+   "answerIndex": 2,
+   "rationale": "Organisations certify their BC management system against it."
+  },
+  {
+   "id": "rz-case-01",
+   "track": "resilience",
+   "topic": "Cases",
+   "question": "Maersk/NotPetya recovery leaned on a surviving domain controller. The lesson is",
+   "options": [
+    "identity infrastructure must be recoverable offline (and one survivor saved the company)",
+    "malware respects boundaries",
+    "budgets don't matter"
+   ],
+   "answerIndex": 0,
+   "rationale": "A single isolated DC in Ghana became the recovery root — by accident, not design."
+  },
+  {
+   "id": "rz-case-02",
+   "track": "resilience",
+   "topic": "Cases",
+   "question": "GitLab 2017 lost data when several backup and replication mechanisms failed. Ask yourself",
+   "options": [
+    "whether to delete the wiki",
+    "when did a restore last actually succeed",
+    "who to blame publicly"
+   ],
+   "answerIndex": 1,
+   "rationale": "Every mechanism had quietly failed; only tested restores tell the truth."
+  },
+  {
+   "id": "rz-case-03",
+   "track": "resilience",
+   "topic": "Cases",
+   "question": "The OVHcloud fire destroyed servers and some nearby backups. The lesson is",
+   "options": [
+    "fires only happen elsewhere",
+    "clouds cannot burn",
+    "backups in the same building are not offsite"
+   ],
+   "answerIndex": 2,
+   "rationale": "Separation distance applies to cloud regions too."
+  },
+  {
+   "id": "rz-case-04",
+   "track": "resilience",
+   "topic": "Cases",
+   "question": "AWS us-east-1 2025 cascaded via a DNS automation fault. Ask yourself",
+   "options": [
+    "what secretly depends on one region or one control plane",
+    "whether to avoid cloud",
+    "who wrote the post-mortem"
+   ],
+   "answerIndex": 0,
+   "rationale": "Hidden concentration in 'obviously distributed' systems is the real risk."
+  },
+  {
+   "id": "rz-metrics-01",
+   "track": "resilience",
+   "topic": "Metrics",
+   "question": "A resilience metric that changes behaviour is",
+   "options": [
+    "number of pages in the plan",
+    "restore time achieved in the last test vs the target RTO",
+    "colour of the folder"
+   ],
+   "answerIndex": 1,
+   "rationale": "Measured reality against target drives funding and fixes."
+  },
+  {
+   "id": "rz-metrics-02",
+   "track": "resilience",
+   "topic": "Metrics",
+   "question": "ALE = SLE × annual rate of occurrence. If an outage costs $50k and happens twice a year, ALE is",
+   "options": [
+    "$50k",
+    "$25k",
+    "$100k"
+   ],
+   "answerIndex": 2,
+   "rationale": "50k × 2 = 100k — the ceiling for cost-justified controls."
+  },
+  {
+   "id": "rz-metrics-03",
+   "track": "resilience",
+   "topic": "Metrics",
+   "question": "A maturity model is most useful when",
+   "options": [
+    "it shows the next concrete improvement and its evidence",
+    "it produces a five-colour heatmap for the board",
+    "it ranks teams for punishment"
+   ],
+   "answerIndex": 0,
+   "rationale": "Maturity is a to-do list, not a badge."
+  },
+  {
+   "id": "rz-metrics-04",
+   "track": "resilience",
+   "topic": "Metrics",
+   "question": "Reporting resilience to the board works best as",
+   "options": [
+    "a 40-page risk register",
+    "a few honest indicators: tested restore times, exercise results, open gaps with owners and dates",
+    "a traffic light with no commentary"
+   ],
+   "answerIndex": 1,
+   "rationale": "Boards act on evidence and named owners, not decoration."
+  },
+  {
+   "id": "rz-lead-01",
+   "track": "resilience",
+   "topic": "People",
+   "question": "In the first hour of a crisis, the incident commander should",
+   "options": [
+    "wait for the vendor",
+    "personally fix the server",
+    "set roles, cadence and the next update time — and keep hands off the fix"
+   ],
+   "answerIndex": 2,
+   "rationale": "Coordination beats heroics; the commander who debugs stops commanding."
+  },
+  {
+   "id": "rz-lead-02",
+   "track": "resilience",
+   "topic": "People",
+   "question": "A blameless after-action review exists to",
+   "options": [
+    "surface system causes and turn them into owned actions",
+    "protect the guilty",
+    "find someone to fire"
+   ],
+   "answerIndex": 0,
+   "rationale": "Blame silences the truth you need to fix systems."
+  },
+  {
+   "id": "rz-lead-03",
+   "track": "resilience",
+   "topic": "People",
+   "question": "Decision rights during an incident should be",
+   "options": [
+    "decided live by whoever shouts loudest",
+    "pre-agreed: who declares, who spends, who speaks, who pulls the plug",
+    "reserved for legal only"
+   ],
+   "answerIndex": 1,
+   "rationale": "Pre-agreed authority removes the slowest step in a crisis."
+  },
+  {
+   "id": "rz-drill-01",
+   "track": "resilience",
+   "topic": "Testing",
+   "question": "Tabletop injects work best when they",
+   "options": [
+    "trick the team",
+    "follow the plan perfectly",
+    "force choices the plan didn't cover — missing contacts, failed failover, curious press"
+   ],
+   "answerIndex": 2,
+   "rationale": "The gaps found are the point of the exercise."
+  },
+  {
+   "id": "rz-drill-02",
+   "track": "resilience",
+   "topic": "Testing",
+   "question": "You should rehearse failback because",
+   "options": [
+    "it has different risks — data reversal, two writers, reconciliation",
+    "auditors love it",
+    "it is the same as failover reversed"
+   ],
+   "answerIndex": 0,
+   "rationale": "Failback is where successful failovers go to die; treat it as its own exercise."
+  },
+  {
+   "id": "rz-report-01",
+   "track": "resilience",
+   "topic": "Incident reporting",
+   "question": "Under GDPR, the 72-hour clock to notify the supervisory authority starts when the organisation",
+   "options": [
+    "finishes its investigation",
+    "becomes aware of the breach",
+    "restores service"
+   ],
+   "answerIndex": 1,
+   "rationale": "It runs from awareness, so report what you know and add detail later."
+  },
+  {
+   "id": "rz-report-02",
+   "track": "resilience",
+   "topic": "Incident reporting",
+   "question": "NIS2 expects an early warning for a significant incident within",
+   "options": [
+    "72 hours",
+    "one month",
+    "24 hours"
+   ],
+   "answerIndex": 2,
+   "rationale": "The 72-hour notification and the final report follow the early warning."
+  },
+  {
+   "id": "rz-report-03",
+   "track": "resilience",
+   "topic": "Incident reporting",
+   "question": "A DORA initial notification for a major incident is due within",
+   "options": [
+    "4 hours of classification, and 24 hours of awareness",
+    "72 hours of classification",
+    "4 business days of awareness"
+   ],
+   "answerIndex": 0,
+   "rationale": "The 24-hour cap stops slow classification from delaying the report."
+  },
+  {
+   "id": "rz-report-04",
+   "track": "resilience",
+   "topic": "Incident reporting",
+   "question": "The four business days for SEC Form 8-K Item 1.05 run from",
+   "options": [
+    "first detecting the incident",
+    "determining the incident is material",
+    "completing remediation"
+   ],
+   "answerIndex": 1,
+   "rationale": "The materiality decision starts the clock and must not be unreasonably delayed."
+  },
+  {
+   "id": "rz-report-05",
+   "track": "resilience",
+   "topic": "Incident reporting",
+   "question": "Singapore’s PDPA requires notifying the PDPC of a notifiable breach within",
+   "options": [
+    "3 business days of discovery",
+    "30 days of discovery",
+    "3 calendar days of that assessment"
+   ],
+   "answerIndex": 2,
+   "rationale": "The days are calendar days, counted from assessing the breach as notifiable."
+  },
+  {
+   "id": "rz-report-06",
+   "track": "resilience",
+   "topic": "Incident reporting",
+   "question": "A Singapore CII owner’s first notification of a prescribed incident is due within",
+   "options": [
+    "2 hours of awareness",
+    "24 hours of awareness",
+    "72 hours of awareness"
+   ],
+   "answerIndex": 0,
+   "rationale": "Further details and a final report follow."
+  },
+  {
+   "id": "rz-deep-01",
+   "track": "resilience",
+   "topic": "DORA",
+   "question": "When did DORA start applying directly to EU financial entities?",
+   "options": [
+    "1 July 2025",
+    "January 2027",
+    "12 November 2025",
+    "17 January 2025"
+   ],
+   "answerIndex": 3,
+   "rationale": "DORA is a regulation, not a directive: it applied directly and uniformly from 17 January 2025."
+  },
+  {
+   "id": "rz-deep-02",
+   "track": "resilience",
+   "topic": "DORA",
+   "question": "What is DORA's 'register of information' for?",
+   "options": [
+    "Registering all ICT third-party contractual arrangements, including subcontracting chains",
+    "Listing approved penetration testers",
+    "Registering domain names used for incident comms",
+    "Recording staff training completion"
+   ],
+   "answerIndex": 0,
+   "rationale": "It is the dependency register behind DORA's third-party pillar — supervisors use it to see system-wide ICT concentration."
+  },
+  {
+   "id": "rz-deep-03",
+   "track": "resilience",
+   "topic": "DORA",
+   "question": "How often must entities designated for DORA's Threat-Led Penetration Testing run a TLPT?",
+   "options": [
+    "Every two years",
+    "At least every three years",
+    "Once, before go-live",
+    "Every year"
+   ],
+   "answerIndex": 1,
+   "rationale": "Articles 26-27 and the RTS in Delegated Regulation (EU) 2025/1190 set TLPT at least every three years for designated entities."
+  },
+  {
+   "id": "rz-deep-04",
+   "track": "resilience",
+   "topic": "DORA",
+   "question": "Which pillar do TLPT exercises belong to?",
+   "options": [
+    "Information sharing",
+    "Incident management",
+    "Digital operational resilience testing",
+    "ICT risk management"
+   ],
+   "answerIndex": 2,
+   "rationale": "Testing pillar, Articles 24-27: resilience testing including threat-led penetration testing."
+  },
+  {
+   "id": "rz-deep-05",
+   "track": "resilience",
+   "topic": "DORA",
+   "question": "Your cloud provider is not a financial institution. Does DORA affect it?",
+   "options": [
+    "Only if it stores personal data",
+    "Only EU-domiciled providers are affected",
+    "No — DORA only binds banks",
+    "Yes — third-party ICT providers serving EU financial entities are pulled in via contract and possible oversight"
+   ],
+   "answerIndex": 3,
+   "rationale": "DORA's third-party articles reach ICT providers serving EU financial entities wherever they sit, including possible EU-level oversight for critical ones."
+  },
+  {
+   "id": "rz-deep-06",
+   "track": "resilience",
+   "topic": "DORA",
+   "question": "The most common first-year DORA failure supervisors flagged was:",
+   "options": [
+    "Registers and testing programmes that could not be reconciled with reality",
+    "Using non-EU cloud providers",
+    "Too few staff with security training",
+    "Missed filing deadlines"
+   ],
+   "answerIndex": 0,
+   "rationale": "Enforcement focused on evidence: stale registers, unexercised classification criteria, exit plans without owners."
+  },
+  {
+   "id": "rz-deep-07",
+   "track": "resilience",
+   "topic": "Ransomware economics",
+   "question": "What did on-chain ransomware payments total in 2025, per Chainalysis?",
+   "options": [
+    "~$2.1 billion",
+    "~$820 million — down ~8% even as claimed attacks rose ~50%",
+    "~$1.25 billion",
+    "~$450 million"
+   ],
+   "answerIndex": 1,
+   "rationale": "Chainalysis' 2026 Crypto Crime Report: ~$820M in 2025, a further decline, while claimed attacks rose ~50% — attacks up, revenue down."
+  },
+  {
+   "id": "rz-deep-08",
+   "track": "resilience",
+   "topic": "Ransomware economics",
+   "question": "The median ransom payment in 2025 rose ~368% year over year. What does that signal?",
+   "options": [
+    "Regulators raised maximum fines",
+    "Insurance now covers full demands",
+    "Attackers shifted to fewer, bigger, successfully-negotiated demands plus higher-volume mid-market attacks",
+    "Cryptocurrency became more expensive"
+   ],
+   "answerIndex": 2,
+   "rationale": "Median up, total down: big-game hunting consolidated where it still pays, while more victims overall refuse to pay."
+  },
+  {
+   "id": "rz-deep-09",
+   "track": "resilience",
+   "topic": "Ransomware economics",
+   "question": "By 2025, roughly what share of victims paid ransoms?",
+   "options": [
+    "Payment rates are unknowable",
+    "About 90%",
+    "About 70%",
+    "A record-low share — under a third by most estimates"
+   ],
+   "answerIndex": 3,
+   "rationale": "Chainalysis X-Forcible data shows payment rates at record lows — under 79% in 2022 falling toward and below a third by 2025."
+  },
+  {
+   "id": "rz-deep-10",
+   "track": "resilience",
+   "topic": "Ransomware economics",
+   "question": "IBM's 2025 report put the global average data breach cost at:",
+   "options": [
+    "$4.44 million",
+    "$10.22 million",
+    "$9.36 million",
+    "$2.45 million"
+   ],
+   "answerIndex": 0,
+   "rationale": "IBM Cost of a Data Breach 2025: global average $4.44M (down 9%); $10.22M is the US average."
+  },
+  {
+   "id": "rz-deep-11",
+   "track": "resilience",
+   "topic": "Ransomware economics",
+   "question": "IBM's 2025 breach lifecycle was 241 days — 158 to identify, 83 to contain. The lesson:",
+   "options": [
+    "Containment speed barely affects cost",
+    "Faster detection and containment cut costs materially — breaches under 200 days cost less",
+    "Lifecycle length is fixed by regulation",
+    "Only ransomware incidents have lifecycles"
+   ],
+   "answerIndex": 1,
+   "rationale": "Shorter lifecycles correlated with lower costs in the 2025 report — detection engineering is cost engineering."
+  },
+  {
+   "id": "rz-deep-12",
+   "track": "resilience",
+   "topic": "Ransomware economics",
+   "question": "M&S's 2025 intrusion (help-desk social engineering) reportedly cost about:",
+   "options": [
+    "£12 million",
+    "£57 million",
+    "£300 million",
+    "£1.1 billion"
+   ],
+   "answerIndex": 2,
+   "rationale": "M&S reported a hit of roughly £300 million to operating profit, with online orders paused for weeks."
+  },
+  {
+   "id": "rz-deep-13",
+   "track": "resilience",
+   "topic": "Concentration risk",
+   "question": "The July 2024 CrowdStrike outage disabled ~8.5M Windows machines because:",
+   "options": [
+    "Windows Update conflicted with the agent",
+    "A certificate expired simultaneously",
+    "Attackers exploited the agent",
+    "A malformed content configuration update reached hosts with no staged rollout"
+   ],
+   "answerIndex": 3,
+   "rationale": "A logic error in a vendor content update blue-screened hosts worldwide — the failure mode of unvalidated, un-staged trusted updates."
+  },
+  {
+   "id": "rz-deep-14",
+   "track": "resilience",
+   "topic": "Concentration risk",
+   "question": "How many US hospitals were disrupted during the CrowdStrike outage, per the 2025 study?",
+   "options": [
+    "750 or more — 200+ lost clinical technology entirely",
+    "Nobody studied it",
+    "About 40",
+    "About 120"
+   ],
+   "answerIndex": 0,
+   "rationale": "The JAMA-reported study found at least 750 hospitals disrupted, over 200 apparently losing clinical technology."
+  },
+  {
+   "id": "rz-deep-15",
+   "track": "resilience",
+   "topic": "Concentration risk",
+   "question": "In the JLR 2025 attack, the blast radius reached roughly 5,000+ UK organisations through:",
+   "options": [
+    "A shared cloud region outage",
+    "The supply chain of suppliers and logistics firms dependent on JLR",
+    "A shared email provider",
+    "A national DNS hijack"
+   ],
+   "answerIndex": 1,
+   "rationale": "JLR's five-week shutdown propagated through its supplier network; the Bank of England cited the drag in its Nov 2025 MPR."
+  },
+  {
+   "id": "rz-deep-16",
+   "track": "resilience",
+   "topic": "Concentration risk",
+   "question": "Which dependency type is most often missing from concentration maps?",
+   "options": [
+    "Email gateways",
+    "Database servers",
+    "The invisible ones: endpoint agents, identity providers, DNS registrars, certificate authorities",
+    "Payment processors"
+   ],
+   "answerIndex": 2,
+   "rationale": "Security and platform plumbing is trusted automatically, so it is never drawn — until it fails everything at once."
+  },
+  {
+   "id": "rz-deep-17",
+   "track": "resilience",
+   "topic": "Concentration risk",
+   "question": "The cheapest effective control against a 'trusted update' outage is:",
+   "options": [
+    "Doubling the SIEM budget",
+    "Requiring every user to approve updates",
+    "Dropping the vendor",
+    "Staged rollout rings with a canary fleet and change-freeze windows"
+   ],
+   "answerIndex": 3,
+   "rationale": "Staged rings contain any bad update to a small cohort; the CrowdStrike review showed the missing control was rollout discipline."
+  },
+  {
+   "id": "rz-deep-18",
+   "track": "resilience",
+   "topic": "Regulation",
+   "question": "APRA CPS 230 commenced on:",
+   "options": [
+    "1 July 2025",
+    "12 November 2025",
+    "1 October 2024",
+    "17 January 2025"
+   ],
+   "answerIndex": 0,
+   "rationale": "CPS 230 (operational risk, critical operations, material service providers) commenced 1 July 2025."
+  },
+  {
+   "id": "rz-deep-19",
+   "track": "resilience",
+   "topic": "Regulation",
+   "question": "CPS 230's central requirement for critical operations is:",
+   "options": [
+    "Quarterly penetration tests",
+    "Maintaining them within stated tolerance levels through disruptions",
+    "Cyber insurance for all suppliers",
+    "Onshore-only hosting"
+   ],
+   "answerIndex": 1,
+   "rationale": "CPS 230 requires entities to set tolerance levels for critical operations and remain within them under severe-but-plausible disruption."
+  },
+  {
+   "id": "rz-deep-20",
+   "track": "resilience",
+   "topic": "Regulation",
+   "question": "The UK Cyber Security and Resilience Bill (draft, 12 Nov 2025) notably expands regulation to:",
+   "options": [
+    "Financial services only",
+    "Only central government",
+    "Managed service providers and a wider set of essential/digital services, with a 24h/72h reporting model",
+    "All companies over 10 employees"
+   ],
+   "answerIndex": 2,
+   "rationale": "The CSRB modernises the NIS Regulations: broader scope, MSPs brought in, faster incident reporting duties."
+  },
+  {
+   "id": "rz-deep-21",
+   "track": "resilience",
+   "topic": "Regulation",
+   "question": "NIS2's incident notification requires an early warning within:",
+   "options": [
+    "One week",
+    "4 business days",
+    "72 hours",
+    "24 hours"
+   ],
+   "answerIndex": 3,
+   "rationale": "NIS2: early warning within 24 hours, incident notification within 72, final report within a month."
+  },
+  {
+   "id": "rz-deep-22",
+   "track": "resilience",
+   "topic": "Regulation",
+   "question": "One cross-border incident triggers multiple clocks. The sound operational answer is:",
+   "options": [
+    "One notification runbook parameterised per regime, driven by one assessed fact base",
+    "Wait for legal to resolve conflicts before any filing",
+    "Notify all regimes immediately with raw logs",
+    "Notify the strictest regime only"
+   ],
+   "answerIndex": 0,
+   "rationale": "Each entity files under its own regime on shared facts — the deadline planner models exactly this stack."
+  },
+  {
+   "id": "rz-deep-23",
+   "track": "resilience",
+   "topic": "Regulation",
+   "question": "Under the SEC's cyber rules, a material incident must be disclosed on Form 8-K within:",
+   "options": [
+    "72 hours",
+    "4 business days of the materiality determination",
+    "The next annual report",
+    "24 hours"
+   ],
+   "answerIndex": 1,
+   "rationale": "Item 1.05: four business days from determining materiality — which is why classification criteria and their timing are logged."
+  },
+  {
+   "id": "rz-deep-24",
+   "track": "resilience",
+   "topic": "Restore assurance",
+   "question": "Per 2025-26 Apricorn research, what share of US organisations could fully recover all data from backups?",
+   "options": [
+    "73%",
+    "58%",
+    "41%",
+    "12%"
+   ],
+   "answerIndex": 2,
+   "rationale": "Only 41% could fully recover — down sharply from 73% a year earlier; 54% recovered only some data."
+  },
+  {
+   "id": "rz-deep-25",
+   "track": "resilience",
+   "topic": "Restore assurance",
+   "question": "Unitrends' 2025 survey found what share of organisations test backups daily?",
+   "options": [
+    "~38%",
+    "~52%",
+    "~75%",
+    "~15%"
+   ],
+   "answerIndex": 3,
+   "rationale": "15% daily, ~25% weekly, ~24% monthly — most test rarely or never, and an unrestored backup is a hypothesis."
+  },
+  {
+   "id": "rz-deep-26",
+   "track": "resilience",
+   "topic": "Restore assurance",
+   "question": "The most common reason full restores fail is:",
+   "options": [
+    "Scope and sequence: apps/config/identity left out of scope, or restored in the wrong order",
+    "Cloud provider outages",
+    "Tapes decaying",
+    "Corrupt backup files"
+   ],
+   "answerIndex": 0,
+   "rationale": "Completeness (SaaS, code, certs, identity) and dependency-ordered restore discipline decide outcomes more than media health."
+  },
+  {
+   "id": "rz-deep-27",
+   "track": "resilience",
+   "topic": "Restore assurance",
+   "question": "A 'restore verified' claim is strongest when:",
+   "options": [
+    "The backup job shows green",
+    "An application-verified restore was timed and recorded against the RTO",
+    "The vendor dashboard says healthy",
+    "The data was checksummed"
+   ],
+   "answerIndex": 1,
+   "rationale": "Restore assurance = timed, application-verified, users signing in, achieved time compared with the RTO."
+  },
+  {
+   "id": "rz-deep-28",
+   "track": "resilience",
+   "topic": "Restore assurance",
+   "question": "Why does credential isolation decide real recoveries?",
+   "options": [
+    "It is a compliance checkbox",
+    "It speeds up restore jobs",
+    "Ransomware most often kills backups with stolen domain/SSO credentials, and recovery needs sign-in that survives production loss",
+    "It reduces storage costs"
+   ],
+   "answerIndex": 2,
+   "rationale": "Backup credentials inside production identity are the classic kill path; isolated identity also lets you rebuild sign-in without production."
+  },
+  {
+   "id": "rz-deep-29",
+   "track": "resilience",
+   "topic": "Restore assurance",
+   "question": "Sensible minimum cadence for a timed full restore of a Tier-1 service:",
+   "options": [
+    "Every six years",
+    "Only after an incident",
+    "Annually",
+    "Quarterly"
+   ],
+   "answerIndex": 3,
+   "rationale": "Quarterly timed restores are the honest minimum for Tier-1; annually drifts too far from the estate's reality."
+  },
+  {
+   "id": "rz-deep-30",
+   "track": "resilience",
+   "topic": "AI resilience",
+   "question": "IBM's 2025 report found breaches involving shadow AI cost roughly:",
+   "options": [
+    "$670,000 more",
+    "Nothing measurable",
+    "$6.7 million less",
+    "$67,000 more"
+   ],
+   "answerIndex": 0,
+   "rationale": "Shadow AI (unsanctioned AI tooling) appeared in ~20% of breaches and added about $670K to average cost."
+  },
+  {
+   "id": "rz-deep-31",
+   "track": "resilience",
+   "topic": "AI resilience",
+   "question": "The resilience plan for an AI-augmented service is primarily:",
+   "options": [
+    "A faster model API",
+    "The degraded mode: the defined way the service runs without the AI, with owners and drills",
+    "A second identical model",
+    "Longer log retention"
+   ],
+   "answerIndex": 1,
+   "rationale": "Resilience = the plan for running without the dependency. Degraded modes get designed and exercised like any fallback."
+  },
+  {
+   "id": "rz-deep-32",
+   "track": "resilience",
+   "topic": "AI resilience",
+   "question": "When incident data is fed to an AI assistant, the key risk is:",
+   "options": [
+    "Vendor lock-in",
+    "Token cost",
+    "Prompt injection from attacker-controlled artefacts, plus evidence contamination if outputs are treated as records",
+    "Latency"
+   ],
+   "answerIndex": 2,
+   "rationale": "Compromised systems yield untrusted text; treat AI outputs as analysis, never as evidence, and watch injection."
+  },
+  {
+   "id": "rz-deep-33",
+   "track": "resilience",
+   "topic": "AI resilience",
+   "question": "Which MITRE ATT&CK release added 'detection strategies' as a major defensive structure?",
+   "options": [
+    "v9 (2021)",
+    "v22 (2027)",
+    "v13 (2023)",
+    "v18 (October 2025)"
+   ],
+   "answerIndex": 3,
+   "rationale": "ATT&CK v18 (Oct 2025) replaced technique detections with detection strategies; later releases add AI-related coverage."
+  },
+  {
+   "id": "rz-deep-34",
+   "track": "resilience",
+   "topic": "AI resilience",
+   "question": "Where should AI vendors first be registered in a resilience programme?",
+   "options": [
+    "In the ICT dependency register, like any Tier-1 supplier, with concentration and exit plans",
+    "Only in the HR onboarding pack",
+    "In the code repository README",
+    "Nowhere — AI is software"
+   ],
+   "answerIndex": 0,
+   "rationale": "Model APIs are dependencies like any other — map, concentration-check, degraded-mode and exit-plan them."
+  },
+  {
+   "id": "rz-deep-35",
+   "track": "resilience",
+   "topic": "Testing",
+   "question": "The exercise rung above tabletop but below parallel recovery is usually called:",
+   "options": [
+    "Red teaming",
+    "Structured walkthrough / simulation",
+    "Full interruption",
+    "Checklist review"
+   ],
+   "answerIndex": 1,
+   "rationale": "The classic ladder: checklist → structured walkthrough → simulation/tabletop → parallel → full interruption."
+  },
+  {
+   "id": "rz-deep-36",
+   "track": "resilience",
+   "topic": "Testing",
+   "question": "A chaos experiment in production is safe to run when:",
+   "options": [
+    "It only tests non-production",
+    "Nobody is watching",
+    "It is bounded, hypothesis-driven, has a stop condition, and the team knows it is running",
+    "It runs in the busiest hour"
+   ],
+   "answerIndex": 2,
+   "rationale": "Bounded blast radius, explicit abort, and informed operators are the standing rules of chaos practice."
+  },
+  {
+   "id": "rz-deep-37",
+   "track": "resilience",
+   "topic": "Testing",
+   "question": "The best evidence that a supplier exit plan is real:",
+   "options": [
+    "The supplier promised support",
+    "The plan document exists",
+    "The contract has a termination clause",
+    "A staged test switched traffic to the alternate for a bounded period and reconciled results"
+   ],
+   "answerIndex": 3,
+   "rationale": "Exit plans get tested like failovers: a bounded switch, reconciliation, and lessons fed back into the plan."
+  },
+  {
+   "id": "rz-deep-38",
+   "track": "resilience",
+   "topic": "Metrics",
+   "question": "Which pair best captures restore honesty to the board?",
+   "options": [
+    "RTA vs RTO and coverage delta since last review",
+    "Backup job success rate",
+    "Storage cost per TB",
+    "SLA credits claimed"
+   ],
+   "answerIndex": 0,
+   "rationale": "Recovery Time Actual against RTO, plus scope coverage drift, are outcome metrics that change behaviour."
+  },
+  {
+   "id": "rz-deep-39",
+   "track": "resilience",
+   "topic": "Metrics",
+   "question": "ALE is computed as:",
+   "options": [
+    "Impact × likelihood × 100",
+    "SLE × ARO",
+    "SLE ÷ ARO",
+    "ARO × downtime hours"
+   ],
+   "answerIndex": 1,
+   "rationale": "Annualised Loss Expectancy = Single Loss Expectancy × Annual Rate of Occurrence — the quantifier tool's arithmetic."
+  },
+  {
+   "id": "rz-deep-40",
+   "track": "resilience",
+   "topic": "Metrics",
+   "question": "A control costing $220k/yr cuts ALE from $600k to $200k. The board case is:",
+   "options": [
+    "Insufficient data on any grounds",
+    "Reject — controls must eliminate all ALE",
+    "Invest — annual saving $240k exceeds cost with net benefit",
+    "Marginal — only invest if mandated"
+   ],
+   "answerIndex": 2,
+   "rationale": "Saving $240k > $220k cost: positive net benefit — plus intangibles no spreadsheet prices."
+  },
+  {
+   "id": "rz-deep-41",
+   "track": "resilience",
+   "topic": "Incident reporting",
+   "question": "GDPR's 72-hour clock starts:",
+   "options": [
+    "When the regulator asks",
+    "When counsel approves the wording",
+    "When the breach is fully scoped",
+    "At awareness of the breach — even if scope is unknown"
+   ],
+   "answerIndex": 3,
+   "rationale": "Awareness starts the clock; staged updates are accepted, silence is punished. Document the awareness moment."
+  },
+  {
+   "id": "rz-deep-42",
+   "track": "resilience",
+   "topic": "Incident reporting",
+   "question": "You fix a public storage bucket and delete the access logs to save storage. The consequence:",
+   "options": [
+    "You destroyed the basis of the notification assessment and the evidence of who accessed the data",
+    "You improved GDPR posture",
+    "Logs are irrelevant to breaches",
+    "None — the breach is closed"
+   ],
+   "answerIndex": 0,
+   "rationale": "Access logs are the assessment. Containment must preserve evidence — snapshot logs before remediation."
+  },
+  {
+   "id": "rz-deep-43",
+   "track": "resilience",
+   "topic": "Incident reporting",
+   "question": "A partner asks if your notification covers their duty. Correct answer:",
+   "options": [
+    "Yes — one filing covers the chain",
+    "No — each regulated entity notifies under its own regime using shared assessed facts",
+    "They should wait for your final report",
+    "Only the lead authority decides"
+   ],
+   "answerIndex": 1,
+   "rationale": "Your filing does not discharge their duty. Share facts, not conclusions; each clock runs on its owner."
+  },
+  {
+   "id": "rz-deep-44",
+   "track": "resilience",
+   "topic": "Cyber",
+   "question": "The clean-room rule for ransomware restores says:",
+   "options": [
+    "Run restore during daylight hours",
+    "Restore in a spotless data centre",
+    "Sweep and verify the target environment before restoring — backups may carry the intruder",
+    "Clean the tapes before use"
+   ],
+   "answerIndex": 2,
+   "rationale": "Restoring into an unswept estate invites re-encryption; clean rooms verify identity and image before data lands."
+  },
+  {
+   "id": "rz-deep-45",
+   "track": "resilience",
+   "topic": "Cyber",
+   "question": "In the 2025 M&S-style attacks, initial access was:",
+   "options": [
+    "Physical badge cloning",
+    "Supply-chain firmware implant",
+    "A zero-day in the storefront",
+    "A help-desk password/MFA reset obtained by social engineering"
+   ],
+   "answerIndex": 3,
+   "rationale": "Scattered Spider's entry is the convincing reset story — identity process, not exploit code."
+  },
+  {
+   "id": "rz-deep-46",
+   "track": "resilience",
+   "topic": "Cyber",
+   "question": "Phishing-resistant MFA that defeats AiTM session theft is:",
+   "options": [
+    "FIDO2/passkeys with token binding",
+    "Security questions",
+    "SMS OTP",
+    "Push approval"
+   ],
+   "answerIndex": 0,
+   "rationale": "Origin-bound, token-bound FIDO2 credentials cannot be relayed by AiTM proxies or exhausted by push bombing."
+  },
+  {
+   "id": "rz-deep-47",
+   "track": "resilience",
+   "topic": "Supply chain",
+   "question": "The single best contractual ask for critical suppliers during renewal:",
+   "options": [
+    "Longer payment terms",
+    "Incident notification within hours, evidence access, and a tested exit plan",
+    "A loyalty discount",
+    "Marketing co-branding"
+   ],
+   "answerIndex": 1,
+   "rationale": "Notification speed, evidence access and exit-testability are the resilience clauses that matter on the day."
+  },
+  {
+   "id": "rz-deep-48",
+   "track": "resilience",
+   "topic": "Supply chain",
+   "question": "After a supplier says 'safe to reconnect', the credible next step is:",
+   "options": [
+    "Nothing — trust their statement",
+    "Reconnect everything immediately",
+    "Independent assurance evidence and staged reconnection with reconciliation",
+    "A goodwill credit accepted in writing"
+   ],
+   "answerIndex": 2,
+   "rationale": "A supplier's word is not evidence. Staged reconnect with reconciliation is the survivable path."
+  },
+  {
+   "id": "rz-deep-49",
+   "track": "resilience",
+   "topic": "Cloud",
+   "question": "A region outage is contained but 'HA' did not save you. The correct board framing:",
+   "options": [
+    "HA was misconfigured, fire the platform team",
+    "The provider breached its SLA, claim credits and close",
+    "Move everything active-active immediately",
+    "HA covers component loss; DR covers site/region loss — price the gap deliberately"
+   ],
+   "answerIndex": 3,
+   "rationale": "HA is not DR. Naming the distinction honestly is how the next budget decision gets made well."
+  },
+  {
+   "id": "rz-deep-50",
+   "track": "resilience",
+   "topic": "Cloud",
+   "question": "Failback should happen:",
+   "options": [
+    "In a planned window, after reconciliation and dependency re-point audit",
+    "Only after the next scheduled maintenance year",
+    "Never — stay on secondary",
+    "Immediately when the primary returns"
+   ],
+   "answerIndex": 0,
+   "rationale": "Rushed failback risks split-brain writes; planned windows with reconciliation make the second move safe."
+  }
+ ]
 }

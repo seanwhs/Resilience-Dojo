@@ -6,7 +6,7 @@ import units from '../data/advanced.json';
 export default function Advanced() {
   return (
     <div className="space-y-4">
-      <SectionTitle sub="Six katas for people who know the basics. Read, work the drill, then make the call. Open to every rank.">
+      <SectionTitle sub="Ten katas for people who know the basics. Read, work the drill, then make the call. Open to every rank.">
         Advanced katas
       </SectionTitle>
       {units.map((u) => <Kata key={u.title} unit={u} />)}

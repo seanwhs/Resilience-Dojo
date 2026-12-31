@@ -150,6 +150,66 @@ export const SCENARIOS: Scenario[] = [
       { inject: "Service recovers.", good: "Run a blameless review and add validation and staged rollout", bad: "Find the person who made the change", why: "The system let one change reach everywhere; fix that." },
     ],
   },
+  {
+    id: "dns-hijack",
+    name: "The registrar hijack",
+    track: "resilience",
+    blurb: "Your domain's nameservers were changed at the registrar. Traffic is being politely rerouted somewhere else.",
+    steps: [
+      { inject: "Customers report certificate warnings; DNS for your main domain now points at unknown servers.", good: "Call the registrar's emergency line and lock the account; start the domain-recovery runbook", bad: "Try to fix it by editing your own DNS zone", why: "The zone you control is downstream of the record the attacker changed; the registrar is the recovery path." },
+      { inject: "Registrar support asks to verify your identity over email.", good: "Verify through established account contacts and phone; treat email requests as hostile", bad: "Reply with your account details to speed things up", why: "Attackers impersonate owners during hijacks; verification channels must be pre-agreed ones." },
+      { inject: "The attacker's servers are serving a lookalike login page.", good: "Assume credential capture: force sign-out everywhere and rotate secrets tied to the domain", bad: "Assume nobody entered credentials yet", why: "Assume compromise of what the fake page could harvest; rotation is cheaper than a second incident." },
+      { inject: "DNS is restored.", good: "Lower TTLs now and add registrar lock plus registry transfer locks", bad: "Return to normal and review next quarter", why: "Short TTLs and transfer locks are the controls that make the next attempt survivable." },
+    ],
+  },
+  {
+    id: "ddos-launch",
+    name: "DDoS on launch day",
+    track: "resilience",
+    blurb: "Your biggest product launch of the year goes live, and so does somebody's botnet.",
+    steps: [
+      { inject: "Traffic triples and errors spike; it is ambiguous whether it is demand or attack.", good: "Check traffic shape and source distribution; engage the scrubbing provider on the pre-agreed trigger", bad: "Scale up servers to absorb it", why: "Attack and demand look alike in volume but not in shape; scaling also scales your bill for the attack." },
+      { inject: "The scrubbing provider needs a BGP announcement shift.", good: "Execute the rehearsed reroute; hold the launch comms until it lands", bad: "Improvise the routing change live", why: "A rehearsed reroute is minutes; an improvised one is its own outage." },
+      { inject: "Support tickets arrive claiming the checkout is stealing card details.", good: "Publish facts: what works, what does not, and that no payment data is affected (if true)", bad: "Ignore the rumours as noise", why: "Trust decays fast during attacks; a factual statement prevents the second incident." },
+      { inject: "The attack stops after six hours.", good: "Review the runbook gaps and rehearse the reroute quarterly", bad: "Declare the controls adequate because it worked", why: "It worked because people improvised well once; rehearsal makes it a control, not luck." },
+    ],
+  },
+  {
+    id: "generator-fail",
+    name: "The generator that wouldn't",
+    track: "resilience",
+    blurb: "Monthly generator test fails. Utility work is scheduled nearby. The clock is now real.",
+    steps: [
+      { inject: "The monthly generator test fails: transfer switch did not engage. Utility announces overnight maintenance this week.", good: "Declare elevated readiness: fuel check, battery UPS state, and a standby team for the window", bad: "Log the test failure and fix it after the maintenance", why: "A known failure plus a known outage window is a plan, not a coincidence waiting to happen." },
+      { inject: "Power dips during the maintenance night.", good: "Shed non-essential load and run on the rehearsed order; monitor transfer switch manually", bad: "Wait and see whether UPS holds", why: "Battery time is finite and known; shedding load early buys the most runtime." },
+      { inject: "The transfer switch fails again under load.", good: "Invoke the alternate-site plan for critical systems", bad: "Keep retrying the transfer switch", why: "A failed control twice is a broken control; the alternate site exists for this night." },
+      { inject: "Power is stable by morning.", good: "Time the full failback, then fix the transfer switch and re-test under load", bad: "Return to normal operations; the generator held", why: "The generator did not hold; the drill did. Fix and re-test, or the next night is worse." },
+    ],
+  },
+  {
+    id: "mfa-outage",
+    name: "When MFA breaks",
+    track: "resilience",
+    blurb: "Your identity provider's push notifications stop working. Half the company cannot sign in.",
+    steps: [
+      { inject: "The IdP's push service fails globally; staff cannot complete sign-in. Help desk queues explode.", good: "Activate break-glass: hardware keys and TOTP for critical roles per the access runbook", bad: "Temporarily disable MFA for everyone", why: "Break-glass paths were designed for this moment; disabling MFA invites the second incident." },
+      { inject: "Someone proposes SMS fallback for everyone.", good: "Use the pre-approved fallback order; SMS only for verified, low-privilege access with monitoring", bad: "Enable SMS for all accounts to clear the queue", why: "SMS is the weakest factor; enabling it org-wide during an outage is a gift to interception." },
+      { inject: "A 'support agent' calls staff offering to fix sign-in and asking for codes.", good: "Broadcast a warning: support never asks for codes; verify identities through the incident channel", bad: "Let staff handle the calls themselves", why: "Outages are prime time for social engineering; the warning costs one message and prevents the bypass." },
+      { inject: "The IdP recovers.", good: "Review break-glass logs, revoke temporary access, and test hardware-key coverage", bad: "Celebrate and move on", why: "Break-glass access left enabled is the audit finding that follows the outage home." },
+    ],
+  },
+  {
+    id: "build-compromise",
+    name: "Trusting your own updates",
+    track: "dfir",
+    blurb: "A signed, official update is behaving maliciously. Your build pipeline may be the weapon.",
+    steps: [
+      { inject: "A customer reports your latest signed update calling an unknown domain. The binary signature is valid.", good: "Treat the build pipeline as compromised: revoke signing keys' trust, quarantine the release, preserve build logs", bad: "Publish a statement that signed updates are always safe", why: "A valid signature proves the pipeline signed it, not that it is clean; SolarWinds taught this the hard way." },
+      { inject: "The tampered build step was injected three weeks ago.", good: "Bound the exposure: which releases, which customers, what window; notify affected customers with facts", bad: "Fix the build step quietly and hope nobody asks", why: "Silent fixes of supply-chain incidents become cover-up headlines; scoped honesty is the survivable path." },
+      { inject: "Regulators and partners ask for your incident evidence.", good: "Share assessed findings under NDA with the evidence trail intact", bad: "Refuse to share anything pending legal review for months", why: "Partners run their own clocks; assessed facts under NDA keep the ecosystem's trust." },
+      { inject: "Recovery begins.", good: "Rebuild from a clean pipeline, rotate signing, add provenance attestation and pipeline monitoring", bad: "Re-sign from the same pipeline after removing the injection", why: "Without provenance and monitoring, 'clean now' is a claim, not evidence." },
+    ],
+  },
 ];
 
 /** Dojo scoring: poor calls cost clock, trust, budget and data integrity. */

@@ -94,5 +94,73 @@
       "Announce that no data was taken"
     ],
     "why": "Reporting clocks may already be running, and an unsupported denial is hard to retract."
+  },
+  {
+    "title": "Concentration under the surface",
+    "brief": "The dependencies that fail everything at once are the ones nobody wrote down: the endpoint agent, the identity provider, the DNS registrar, the certificate authority. Concentration risk lives in the plumbing, and it only becomes visible when drawn.",
+    "drill": [
+      "List the invisible plumbing every Tier-1 service shares.",
+      "For each, price the switch: how long to an alternate, who owns it.",
+      "Cap the concentration: no more than N critical services on one platform."
+    ],
+    "question": "One vendor content update just took down every Windows endpoint. The first control that should have existed is:",
+    "options": [
+      "A staged rollout ring with a canary fleet for vendor agent updates",
+      "A bigger SOC team",
+      "A second antivirus vendor installed alongside",
+      "Longer log retention"
+    ],
+    "why": "Staged rollout bounds any bad update to a small cohort; everything else reacts after the damage."
+  },
+  {
+    "title": "The restore that lies",
+    "brief": "Only 41% of organisations can fully recover from backup (Apricorn, 2025-26). The gap is rarely the backup job: it is scope (SaaS, code, certs, identity), sequence (dependency-ordered restore), and credentials that died with production.",
+    "drill": [
+      "Restore one Tier-1 service end-to-end, timed, users signing in.",
+      "Record RTA against RTO and the coverage delta since last quarter.",
+      "Rehearse rebuilding sign-in without production identity."
+    ],
+    "question": "Backups verify green every night, yet a full restore has never been timed. The honest status is:",
+    "options": [
+      "Recovery capability is unknown — the restore gap is unmeasured",
+      "Recovery is proven by the green dashboard",
+      "Recovery equals backup success rate",
+      "Recovery is the vendor's SLA"
+    ],
+    "why": "An unrestored backup is a hypothesis. RTA vs RTO is the metric that converts hope into evidence."
+  },
+  {
+    "title": "Identity as the perimeter",
+    "brief": "The 2025 retail intrusions started at the service desk, not the firewall. Identity process is now the perimeter: verification procedure, phishing-resistant credentials, session revocation and reset monitoring decide intrusions more than network topology.",
+    "drill": [
+      "Write the help-desk reset script that cannot be social-engineered; audit it.",
+      "Move admin accounts to FIDO2/passkeys; kill SMS recovery.",
+      "Alert on every privileged reset with out-of-band confirmation."
+    ],
+    "question": "An 'executive' calls: reset my MFA, I'm boarding now. The agent's correct action is:",
+    "options": [
+      "Verify through the scripted procedure on a known channel — or refuse until it passes",
+      "Reset quickly and note it in the ticket",
+      "Ask for the employee number and reset if it matches",
+      "Email the executive a reset link"
+    ],
+    "why": "Urgency plus authority is the intrusion pattern; procedural verification is the only defence that survives it."
+  },
+  {
+    "title": "One incident, many clocks",
+    "brief": "A single cross-border breach now triggers GDPR 72h, NIS2 24h early warning, DORA staged reporting and SEC 8-K materiality — each with different audiences and clocks. The organisations that file well run one notification runbook on one assessed fact base.",
+    "drill": [
+      "Map your regimes to one control matrix; one runbook, parameterised.",
+      "Define materiality criteria before the incident; log the determination time.",
+      "Practise: one incident, five filings, ninety minutes."
+    ],
+    "question": "Hour 60 of a breach: the GDPR assessment is incomplete. The regulator-compatible action is:",
+    "options": [
+      "File the initial notification with assessed facts and stated unknowns; update in stages",
+      "Wait for a complete report before any contact",
+      "File a full report now, filling gaps with assumptions",
+      "Notify only if the assessment later confirms harm"
+    ],
+    "why": "Regulators accept staged updates on shared facts; silence burns the clock and assumptions in filings become findings."
   }
 ]

@@ -16,9 +16,20 @@ export default function About() {
           <li>Run the <Link className="text-indigo-300 underline" to="/tools/bia-tool">Mini BIA</Link> on a process you know.</li>
           <li>Set its targets on the <Link className="text-indigo-300 underline" to="/tools/timeline">Recovery timeline</Link>.</li>
           <li>Run a <Link className="text-indigo-300 underline" to="/tools/tabletop">tabletop drill</Link> with your team.</li>
+          <li>Take command of a full crisis in <Link className="text-indigo-300 underline" to="/sim">Crisis Command</Link>.</li>
           <li>Take the <Link className="text-indigo-300 underline" to="/tools/readiness">readiness check</Link> and pick three actions.</li>
           <li>When you are ready for the incident side, enter the <Link className="text-indigo-300 underline" to="/school/dfir">DFIR school</Link> and open the <Link className="text-indigo-300 underline" to="/lab">Lab</Link>.</li>
         </ol>
+      </Card>
+
+      <Card className="mb-4">
+        <h2 className="text-xl font-bold">What&apos;s new — the Crisis Command expansion</h2>
+        <ul className="mt-2 list-disc pl-6 text-sm">
+          <li><b>Crisis Command</b>: six playable, phase-based incident simulations with a scored after-action review.</li>
+          <li><b>Five new tools</b>: Risk &amp; ALE quantifier, dependency &amp; concentration mapper, recovery strategy selector, IOC validator, chain-of-custody builder.</li>
+          <li><b>Nine researched deep dives</b> (2024-2026 facts, sources cited): DORA &amp; TLPT, ransomware economics, concentration risk (CrowdStrike, JLR), the regulation wave (NIS2, CPS 230, UK CSRB), the restore gap, AI &amp; resilience, cloud forensics, memory forensics, and the help-desk intrusion playbook.</li>
+          <li><b>Sixteen tabletop drills</b> (from eleven), <b>235 quiz questions</b> (from 103), <b>102 glossary terms</b> (from 55), <b>ten advanced katas</b> (from six).</li>
+        </ul>
       </Card>
 
       <Card className="mb-4">

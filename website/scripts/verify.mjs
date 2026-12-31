@@ -56,6 +56,8 @@ const tracks = [
   ['dfir', 'public/content/dfir', false],
   ['dfir-extras', 'public/content/tutorials', true],
   ['dfir-guides', 'public/content/guides', true],
+  ['resilience-deep', 'public/content/resilience-deep', true],
+  ['dfir-deep', 'public/content/dfir-deep', true],
 ];
 let lessonCount = 0;
 for (const [name, dir, skip] of tracks) {
@@ -65,6 +67,27 @@ for (const [name, dir, skip] of tracks) {
   ok(`${name}: ${files.length} markdown files`);
 }
 ok(`total lesson files: ${lessonCount}`);
+
+// Every extra slug declared in the curriculum must resolve to a markdown file.
+const tracksSrc = fs.readFileSync(path.join(root, 'src', 'data', 'tracks.ts'), 'utf8');
+const extraSlugs = [...tracksSrc.matchAll(/slug:\s*'([^']+)'/g)].map((m) => m[1]).filter((s) => s.includes('/'));
+let extrasOk = 0;
+for (const slug of extraSlugs) {
+  const file = path.join(root, 'public', 'content', `${slug}.md`);
+  if (!fs.existsSync(file)) fail(`extra slug missing file: ${slug}`);
+  else extrasOk++;
+}
+ok(`curriculum extras: ${extrasOk}/${extraSlugs.length} markdown files resolved`);
+
+// Crisis Command sims: ids unique, phases present, exactly one best call per step.
+const simsSrc = fs.readFileSync(path.join(root, 'src', 'data', 'sims.ts'), 'utf8');
+const simIds = [...simsSrc.matchAll(/"id":\s*"(sim-[^"]+)"/g)].map((m) => m[1]);
+if (new Set(simIds).size !== simIds.length) fail('sims: duplicate ids');
+if (simIds.length < 4) fail('sims: expected at least 4 simulations');
+const bestMarks = (simsSrc.match(/"best":\s*true/g) ?? []).length;
+const stepCount = (simsSrc.match(/"inject":/g) ?? []).length;
+if (bestMarks !== stepCount) fail(`sims: ${stepCount} steps but ${bestMarks} best-call marks — every step needs exactly one`);
+ok(`sims: ${simIds.length} simulations, ${stepCount} steps, one reference call each`);
 
 // ---------- dist artifacts (only when a build exists) ----------
 section('dist artifacts');

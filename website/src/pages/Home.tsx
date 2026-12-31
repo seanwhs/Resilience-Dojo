@@ -41,8 +41,21 @@ export default function Home() {
         <div className="flex flex-wrap gap-3">
           <Link to="/school/resilience" className="rounded-lg bg-amber-300 px-5 py-3 font-bold text-slate-900 hover:bg-amber-200">Start the Resilience school</Link>
           <Link to="/school/dfir" className="rounded-lg border border-white/70 px-5 py-3 font-bold hover:bg-white/10">Enter the DFIR school</Link>
-          <Link to="/advanced" className="rounded-lg border border-white/70 bg-black px-5 py-3 font-bold text-white hover:bg-slate-900">Advanced katas</Link>
+          <Link to="/sim" className="rounded-lg border border-white/70 bg-black px-5 py-3 font-bold text-white hover:bg-slate-900">Crisis Command</Link>
           <Link to="/tools/tabletop" className="rounded-lg border border-white/70 px-5 py-3 font-bold hover:bg-white/10">Run a crisis drill</Link>
+        </div>
+      </section>
+
+      {/* Crisis Command highlight */}
+      <section className="rd-panel p-6" aria-labelledby="sim-h">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 id="sim-h" className="text-2xl font-bold">Crisis Command — playable incident simulations</h2>
+            <p className="rd-muted mt-1 max-w-3xl text-sm">
+              Six multi-phase crises — ransomware, region loss, the 72-hour breach clock, supplier collapse, a bad update at global scale, and the quiet leaver. Every call moves the clock, trust, budget and data integrity; every run ends with the reference play.
+            </p>
+          </div>
+          <Link to="/sim" className="rounded-lg bg-indigo-600 px-5 py-3 font-bold text-white hover:bg-indigo-500">Take command</Link>
         </div>
       </section>
 
@@ -83,7 +96,7 @@ export default function Home() {
           <Link to="/tools" className="text-sm underline text-indigo-300">All tools</Link>
         </div>
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-          {TOOLS.slice(0, 8).map((t) => (
+          {TOOLS.slice(0, 13).map((t) => (
             <Link key={t.id} to={t.path} className="rd-panel p-4 font-bold hover:border-indigo-400">
               {t.title}
               <span className="rd-muted block mt-1 text-xs font-normal">{t.blurb}</span>

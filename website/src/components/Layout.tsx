@@ -7,7 +7,8 @@ import SearchOverlay, { type SearchEntry } from './SearchOverlay';
 const NAV: { to: string; label: string }[] = [
   { to: '/school/resilience', label: 'Resilience' },
   { to: '/school/dfir', label: 'DFIR' },
-  { to: '/advanced', label: 'Advanced katas' },
+  { to: '/sim', label: 'Crisis Command' },
+  { to: '/advanced', label: 'Katas' },
   { to: '/tools', label: 'Tools' },
   { to: '/quiz', label: 'Quiz' },
   { to: '/flashcards', label: 'Cards' },
