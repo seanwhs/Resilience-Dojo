@@ -41,6 +41,7 @@ export default function Home() {
         <div className="flex flex-wrap gap-3">
           <Link to="/school/resilience" className="rounded-lg bg-amber-300 px-5 py-3 font-bold text-slate-900 hover:bg-amber-200">Start the Resilience school</Link>
           <Link to="/school/dfir" className="rounded-lg border border-white/70 px-5 py-3 font-bold hover:bg-white/10">Enter the DFIR school</Link>
+          <Link to="/advanced" className="rounded-lg border border-white/70 bg-black px-5 py-3 font-bold text-white hover:bg-slate-900">Advanced katas</Link>
           <Link to="/tools/tabletop" className="rounded-lg border border-white/70 px-5 py-3 font-bold hover:bg-white/10">Run a crisis drill</Link>
         </div>
       </section>

@@ -3,12 +3,16 @@ import { Button, Card } from '../components/ui';
 import { useProgress } from '../state/progress';
 import { SCENARIOS, scoreDrill, drillRating, type DrillScore } from '../data/tabletop';
 
+/** A fresh coin flip per step, redrawn on every run. */
+const drawOrder = (n: number) => Array.from({ length: n }, () => Math.random() < 0.5);
+
 /** Tabletop simulator: scenario drills with injects, scoring, after-action. */
 export function TabletopTool() {
   const { awardTool, awardDrill } = useProgress();
   const [id, setId] = useState(SCENARIOS[0].id);
   const [log, setLog] = useState<boolean[]>([]);
   const [recorded, setRecorded] = useState(false);
+  const [flips, setFlips] = useState(() => drawOrder(SCENARIOS[0].steps.length));
   const scenario = SCENARIOS.find((s) => s.id === id)!;
   const step = scenario.steps[log.length];
   const finished = log.length >= scenario.steps.length;
@@ -28,10 +32,11 @@ export function TabletopTool() {
     setId(nid);
     setLog([]);
     setRecorded(false);
+    setFlips(drawOrder(SCENARIOS.find((s) => s.id === nid)!.steps.length));
   };
 
-  // Shuffle option order every step so 'the good call' isn't always first.
-  const opts = step ? (log.length % 2 === 0 ? [[step.good, true], [step.bad, false]] : [[step.bad, false], [step.good, true]]).slice() as [string, boolean][] : [];
+  const calls: [string, boolean][] = step ? [[step.good, true], [step.bad, false]] : [];
+  const opts = flips[log.length] ? calls.reverse() : calls;
 
   return (
     <Card>

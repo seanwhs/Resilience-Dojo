@@ -89,6 +89,7 @@ for (const e of [...tutorials, ...guides]) {
   addEntry('lesson', 'dfir', e.slug, `/learn/dfir/${e.slug}`, e.title, md.slice(0, 4000));
 }
 for (const t of glossary.terms) addEntry('glossary', t.track, t.term, '/glossary', t.term, t.def);
+addEntry('tool', 'both', 'advanced', '/advanced', 'Advanced katas', 'advanced expert correlated failure identity recovery impact tolerance integrity forensics incident command');
 for (const t of toolsDefs) addEntry('tool', t.track, t.id, t.path, t.title, t.blurb);
 for (const q of [...quizRes.items, ...quizDfir.items]) addEntry('quiz', q.track, q.id, '/quiz', q.question.slice(0, 80), q.topic);
 

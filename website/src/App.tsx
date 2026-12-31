@@ -12,6 +12,7 @@ import Lab from './pages/Lab';
 import Downloads from './pages/Downloads';
 import ProgressPage from './pages/Progress';
 import About from './pages/About';
+import Advanced from './pages/Advanced';
 import NotFound from './pages/NotFound';
 import { TimelineTool } from './tools/Timeline';
 import { BiaTool } from './tools/Bia';
@@ -40,6 +41,7 @@ export default function App() {
           <Route path="/tools/tabletop" element={<TabletopTool />} />
           <Route path="/tools/readiness" element={<ReadinessTool />} />
           <Route path="/tools/deadlines" element={<DeadlinesTool />} />
+          <Route path="/advanced" element={<Advanced />} />
           {/* Legacy routes from the pre-merge site keep working. */}
           <Route path="/timeline" element={<TimelineTool />} />
           <Route path="/bia-tool" element={<BiaTool />} />
