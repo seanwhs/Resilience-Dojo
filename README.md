@@ -12,15 +12,15 @@ resilience-dojo/
 ├── .github/workflows/deploy.yml  build → test → verify → GitHub Pages
 └── website/
     ├── src/
-    │   ├── data/       tracks (+ deep-dive extras), belts/XP rules, tools, tabletop scenarios, Crisis Command sims, merged quiz banks + glossary
+    │   ├── data/       tracks (+ deep-dive extras), belts/XP rules, tools, field cards, tabletop scenarios, Crisis Command sims, merged quiz banks + glossary
     │   ├── state/      unified progress store (XP, belts, awards, export, legacy migration)
-    │   ├── lib/        pure engines: sim, risk, deps, strategy, ioc, custody, stats (unit-tested)
+    │   ├── lib/        pure engines: sim, drill (daily sets + streaks), risk, deps, strategy, ioc, custody, stats (unit-tested)
     │   ├── tools/      interactive tools backed by the lib engines
     │   ├── pages/      Home, Crisis Command (/sim), Track, Lesson reader, Quiz, Flashcards, Glossary, Lab, Downloads, Progress, About
     │   └── components/ design system, layout, ⌘K search overlay, markdown/mermaid renderer
     ├── scripts/
     │   ├── build-library.mjs   content → manifest, search index, downloads manifest
-    │   └── verify.mjs          release gate: schema, integrity, artifacts, budget
+    │   └── verify.mjs          release gate: schema, integrity, artifacts, budget (quiz ≥360, glossary ≥170, sims ≥9, field ≥16, katas ≥14)
     ├── test/                   node:test suites (belts, tools logic, sims, quiz schema, content, stats)
     └── public/
         ├── content/            16 resilience units · 12 DFIR modules · 9 tutorials · 2 guides · 6+3 researched deep dives
@@ -47,26 +47,28 @@ npm run dev     # local dev server
 
 ## Practice everywhere
 
-- **Crisis Command** — six playable, phase-based incident simulations (ransomware, region loss, the 72-hour breach clock, supplier collapse, a global bad-update outage, insider exfiltration). Every decision moves the clock, trust, budget and data integrity; every run ends with the reference play and a debrief.
-- **13 tools** — reporting deadline planner, recovery timeline, mini BIA, DR cost ladder, 3-2-1-1-0 backup audit, incident severity triage, tabletop simulator (16 scenarios), readiness check, **risk & ALE quantifier**, **dependency & concentration mapper**, **recovery strategy selector**, **IOC validator**, **chain-of-custody builder**. All engines are pure functions with pinned unit tests.
-- **Quiz** — 235 questions (117 resilience + 118 DFIR) across 20+ topics, every item with answer + rationale; weak-topic practice, per-topic mastery.
-- **Flashcards** — the merged 100+ term glossary with known/again tracking.
+- **Crisis Command** — nine playable, phase-based incident simulations (ransomware, region loss, the 72-hour breach clock, supplier collapse, a global bad-update outage, insider exfiltration, a national blackout, a rogue AI agent, and a destructive wiper). Every decision moves the clock, trust, budget and data integrity; every run ends with the reference play and a debrief.
+- **13 tools** — reporting deadline planner, recovery timeline, mini BIA, DR cost ladder, 3-2-1-1-0 backup audit, incident severity triage, tabletop simulator (24 scenarios), readiness check, **risk & ALE quantifier**, **dependency & concentration mapper**, **recovery strategy selector**, **IOC validator**, **chain-of-custody builder**. All engines are pure functions with pinned unit tests.
+- **Quiz** — 362 questions (182 resilience + 180 DFIR) across 28 topics, every item with answer + rationale; weak-topic practice, per-topic mastery.
+- **Daily drill** — the same five questions worldwide every day, streak-tracked, XP-banked; deterministic so colleagues can compare over coffee.
+- **Field manual** — sixteen printable one-page crisis cards for 3 a.m.: ransomware first hour, breach clock, region failover, holding statements, the exercise-in-90-minutes, and more.
+- **Flashcards** — the merged 174-term glossary with known/again tracking.
 - **Belts & XP** — White → Black ladder (+ Sensei), idempotent awards, unified dashboard with JSON/CSV export.
 - **⌘K search** — lessons, glossary, tools, quiz topics, simulations.
 - **DFIR Lab** — hash, carve, parse, correlate and scan synthetic evidence entirely client-side, embedded in a sandboxed iframe.
 
 ## Deep dives (researched, sourced)
 
-Nine long-form lessons grounded in 2024–2026 evidence, each with a sources section:
+Fourteen long-form lessons grounded in 2024–2026 evidence, each with a sources section:
 
-- **Resilience**: DORA in depth (five pillars, register of information, TLPT under RTS 2025/1190) · ransomware economics (Chainalysis 2025/26, IBM 2025) · concentration risk (CrowdStrike 2024, JLR/M&S 2025) · the regulation wave (NIS2, DORA, CPS 230, UK CSRB, SEC) · the restore gap (Apricorn/Unitrends recovery research) · AI & operational resilience.
-- **DFIR**: cloud & container forensics · memory forensics with Volatility 3 · the Scattered Spider help-desk intrusion playbook.
+- **Resilience**: DORA in depth (five pillars, register of information, TLPT under RTS 2025/1190) · ransomware economics (Chainalysis 2025/26, IBM 2025) · concentration risk (CrowdStrike 2024, JLR/M&S 2025) · the regulation wave (NIS2, DORA, CPS 230, UK CSRB, SEC) · the restore gap (Apricorn/Unitrends recovery research) · AI & operational resilience · **the CrowdStrike outage** (19 July 2024, 8.5M machines, the $5.4B arithmetic) · **OT, ICS & physical process** (Maroochy → TRITON → Colonial) · **cyber insurance & war clauses** (Merck, Mondelez, the Lloyd's mandate) · **chaos engineering** (steady-state hypotheses, GameDays, blast-radius control).
+- **DFIR**: cloud & container forensics · memory forensics with Volatility 3 · the Scattered Spider help-desk intrusion playbook · **anatomy of a ransomware intrusion** (initial access to encryption, told by its artifacts).
 
 ## Progress store
 
 | Key | Purpose |
 | --- | --- |
-| `res.dojo.v2` | unified XP/lesson/quiz/drill/flash/readiness state |
+| `res.dojo.v2` | unified XP/lesson/quiz/drill/daily/flash/readiness state (daily map is shape-validated on load) |
 | `res.dojo.theme` | day/night preference |
 | `res.dojo.rigor` | deep-dive toggle for lesson hidden sections |
 | `res-quiz`, `res-ready` | legacy keys — migrated automatically on first load |

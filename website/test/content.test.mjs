@@ -48,7 +48,7 @@ test('every scenario has unique steps and distinct good/bad calls', () => {
       assert.ok(st.why && st.why.length > 20, `${s.id} step "${st.inject}" needs a real rationale`);
     }
   }
-  assert.ok(SCENARIOS.length >= 14, 'at least 14 drills expected');
+  assert.ok(SCENARIOS.length >= 24, 'at least 24 drills expected — v3.0 gate');
 });
 
 test('glossary covers both schools with no duplicates', () => {
@@ -62,4 +62,26 @@ test('glossary covers both schools with no duplicates', () => {
     assert.ok(t.def.length > 15, `${t.term} definition too short`);
   }
   assert.deepEqual([...tracks].sort(), ['dfir', 'resilience']);
+  assert.ok(glossary.terms.length >= 170, `glossary has ${glossary.terms.length} terms — v3.0 gate is 170`);
+});
+
+test('field manual: 16+ titled cards, every slug resolvable', () => {
+  const dir = path.join(root, 'public', 'content', 'field');
+  const files = fs.readdirSync(dir).filter((f) => f.endsWith('.md'));
+  assert.ok(files.length >= 16, `field manual has ${files.length} cards — v3.0 gate is 16`);
+  for (const f of files) {
+    const md = fs.readFileSync(path.join(dir, f), 'utf8');
+    assert.match(md, /^#\s+Field card/, `${f} needs a "Field card" H1`);
+    assert.ok(md.length > 800, `${f} looks too thin`);
+  }
+});
+
+test('advanced katas: at least 14, first option is the reference call', () => {
+  const units = JSON.parse(fs.readFileSync(path.join(root, 'src', 'data', 'advanced.json'), 'utf8'));
+  assert.ok(units.length >= 14, `katas: ${units.length} — v3.0 gate is 14`);
+  for (const u of units) {
+    assert.ok(Array.isArray(u.options) && u.options.length >= 2, `${u.title}: options`);
+    assert.ok(Array.isArray(u.drill) && u.drill.length >= 3, `${u.title}: drill steps`);
+    assert.ok(u.why && u.why.length > 20, `${u.title}: why`);
+  }
 });

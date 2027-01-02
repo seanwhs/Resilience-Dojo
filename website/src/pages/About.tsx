@@ -23,6 +23,17 @@ export default function About() {
       </Card>
 
       <Card className="mb-4">
+        <h2 className="text-xl font-bold">What&apos;s new — v3.0, the Black Belt curriculum</h2>
+        <ul className="mt-2 list-disc pl-6 text-sm">
+          <li><b>Daily drill</b>: the same five questions worldwide every day, with streak tracking and XP — plus a streak dashboard on the Progress page.</li>
+          <li><b>Field manual</b>: sixteen printable one-page crisis cards — the ransomware first hour, the breach clock, region failover, holding statements, exercise-in-90-minutes and more.</li>
+          <li><b>Crisis Command</b> grew to <b>nine simulations</b>: a national blackout, a rogue AI agent, and a destructive wiper join the original six.</li>
+          <li><b>362 quiz questions</b> (from 235) with six new topics, <b>174 glossary terms</b> (from 102), <b>24 tabletop drills</b> (from 16), <b>14 katas</b> (from 10).</li>
+          <li><b>Six new researched deep dives</b> with sources: the CrowdStrike outage anatomy, OT/ICS resilience, cyber insurance &amp; war clauses, chaos engineering, and the artifact trail of a ransomware intrusion — plus a new curriculum unit, <i>OT, ICS &amp; physical process</i>.</li>
+        </ul>
+      </Card>
+
+      <Card className="mb-4">
         <h2 className="text-xl font-bold">What&apos;s new — the Crisis Command expansion</h2>
         <ul className="mt-2 list-disc pl-6 text-sm">
           <li><b>Crisis Command</b>: six playable, phase-based incident simulations with a scored after-action review.</li>

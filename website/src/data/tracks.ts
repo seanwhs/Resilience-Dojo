@@ -41,6 +41,7 @@ export const TRACKS: Record<TrackId, Track> = {
           { slug: 'recovery', title: 'Disaster recovery patterns', blurb: '3-2-1-1-0, the strategy ladder from backup-restore to active-active, failover and failback.' },
           { slug: 'cloud', title: 'Cloud resilience patterns', blurb: 'Zones, regions, replication vs backup, chaos experiments and shared responsibility.' },
           { slug: 'cyber', title: 'Cyber resilience & ransomware', blurb: 'How IR, BC and DR divide the work of a cyber incident — and the clean-room rule.' },
+          { slug: 'ot-ics', title: 'OT, ICS & physical process', blurb: 'When the critical service is a plant, a grid or a pipeline: safety first, Purdue segmentation, OT recovery.' },
           { slug: 'supplychain', title: 'Supply chain & third parties', blurb: 'Supplier evidence, fourth parties, exit plans and the lessons of concentration risk.' },
         ],
       },
@@ -71,6 +72,10 @@ export const TRACKS: Record<TrackId, Track> = {
       { slug: 'resilience-deep/regulation-wave', title: 'Deep dive — The regulation wave', blurb: 'NIS2, DORA, CPS 230, the UK CSRB and SEC rules: one compliance map instead of six binders.', part: 'Deep dives' },
       { slug: 'resilience-deep/restore-reality', title: 'Deep dive — The restore gap', blurb: 'Most organisations cannot fully recover from backup. Build the restore assurance programme that closes the gap.', part: 'Deep dives' },
       { slug: 'resilience-deep/ai-resilience', blurb: 'What happens when the AI you depend on goes down — and what AI changes about responding to outages.', title: 'Deep dive — AI & operational resilience', part: 'Deep dives' },
+      { slug: 'resilience-deep/crowdstrike-outage', title: 'Deep dive — The CrowdStrike outage', blurb: '19 July 2024, 8.5 million machines: concentration risk, kernel agents, manual recovery and the economics of the day the world rebooted.', part: 'Deep dives' },
+      { slug: 'resilience-deep/ot-ics', title: 'Deep dive — OT, ICS & physical process', blurb: 'Purdue segmentation, safety-first triage and the incidents — Maroochy to TRITON to Colonial — that wrote the OT playbook.', part: 'Deep dives' },
+      { slug: 'resilience-deep/cyber-insurance', title: 'Deep dive — Cyber insurance & war clauses', blurb: 'Merck, Mondelez, the Lloyd’s exclusion mandate and the CrowdStrike stress test: reading a policy like a resilience practitioner.', part: 'Deep dives' },
+      { slug: 'resilience-deep/chaos-engineering', title: 'Deep dive — Chaos engineering', blurb: 'Steady-state hypotheses, GameDays, blast-radius control — and how the SRE discipline complements your exercise year.', part: 'Deep dives' },
     ],
   },
   dfir: {
@@ -139,6 +144,7 @@ export const TRACKS: Record<TrackId, Track> = {
       { slug: 'dfir-deep/cloud-forensics', title: 'Deep dive — Cloud & container forensics', blurb: 'Evidence volatility, data scale and provider trust: the three challenges that reshape forensics in the cloud.', part: 'Deep dives' },
       { slug: 'dfir-deep/memory-forensics', title: 'Deep dive — Memory forensics in practice', blurb: 'Volatility 3 workflows: capture, process analysis, injection hunts and the artefacts RAM alone holds.', part: 'Deep dives' },
       { slug: 'dfir-deep/scattered-spider', title: 'Deep dive — Anatomy of a help-desk intrusion', blurb: 'The Scattered Spider playbook from the 2025 retail attacks, and the defences that actually stop it.', part: 'Deep dives' },
+      { slug: 'dfir-deep/ransomware-anatomy', title: 'Deep dive — Anatomy of a ransomware intrusion', blurb: 'Initial access to encryption, told by the artifacts: event-log choruses, staging archives, shadow-copy deletion and the $MFT receipt.', part: 'Deep dives' },
     ],
   },
 };

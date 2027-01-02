@@ -1,166 +1,238 @@
 [
-  {
-    "title": "Correlated failure",
-    "brief": "Redundancy maths assumes independence. Two 99.9% components in series give about 99.8%. In parallel they give 99.9999% on paper, but only if nothing fails them together: shared identity, DNS, deployment pipeline, certificate or supplier.",
-    "drill": [
-      "List every dependency two “independent” sites share.",
-      "For each, name the failure that takes out both.",
-      "Decide which to separate and which to accept, with a named owner."
-    ],
-    "question": "Two regions share one deployment pipeline. What does a bad release do to your parallel availability figure?",
-    "options": [
-      "It invalidates it, because both can fail from one cause",
-      "It halves it, because one region is affected",
-      "Nothing, because the regions are physically separate"
-    ],
-    "why": "Parallel arithmetic only holds for independent failures. A common cause reaches both."
-  },
-  {
-    "title": "Recovering identity first",
-    "brief": "When the directory itself is compromised, restoring servers is not recovery. You need a trusted identity source, rebuilt or restored in isolation, plus a way in that does not depend on it.",
-    "drill": [
-      "Write the order: isolated network, identity, privileged access, then applications.",
-      "Test break-glass accounts that need no single sign-on.",
-      "Plan to rotate service credentials and keys, not only user passwords."
-    ],
-    "question": "The domain controllers were compromised weeks before encryption. What is the safest path?",
-    "options": [
-      "Recover in isolation, remove persistence and rotate credentials before reconnecting",
-      "Restore last night’s domain controller backup to production",
-      "Reset administrator passwords and carry on"
-    ],
-    "why": "A recent backup may already contain the intruder, and password resets alone leave other persistence behind."
-  },
-  {
-    "title": "Impact tolerance under severe scenarios",
-    "brief": "A recovery objective is a target for a system. An impact tolerance is the most disruption a service can cause before harm becomes intolerable. Test tolerance by assuming the disruption happens, however unlikely.",
-    "drill": [
-      "Pick one service and state its tolerance in time and harm.",
-      "Assume loss of a site, a key supplier and data integrity in turn.",
-      "Record where you breach tolerance and what closing the gap costs."
-    ],
-    "question": "Every system meets its RTO, yet the payment service breaches its tolerance. Why is that possible?",
-    "options": [
-      "The end-to-end chain recovers in sequence and includes reconciliation",
-      "RTOs are always stricter than tolerances",
-      "Tolerance applies only to suppliers"
-    ],
-    "why": "System targets do not add up to a service outcome. Order, hand-offs and data checks take time."
-  },
-  {
-    "title": "Data integrity recovery",
-    "brief": "Availability failures are loud; corruption is quiet. Replication copies bad data faithfully, so you need a way to find the last good point and to replay legitimate work after it.",
-    "drill": [
-      "Define how you would detect silent corruption.",
-      "Keep point-in-time copies longer than your likely detection time.",
-      "Rehearse reconciling transactions made after the restore point."
-    ],
-    "question": "Corruption began ten days ago and you keep seven days of point-in-time recovery. What does this show?",
-    "options": [
-      "Retention is shorter than detection time",
-      "Replication should have been synchronous",
-      "The RTO is too long"
-    ],
-    "why": "No clean point exists within retention, so data must be rebuilt from other sources."
-  },
-  {
-    "title": "Evidence against a hostile clock",
-    "brief": "Volatile evidence disappears first, and attackers may alter timestamps. Collect in order of volatility and corroborate any single artefact with an independent one.",
-    "drill": [
-      "Capture memory before powering down.",
-      "Compare NTFS $STANDARD_INFORMATION with $FILE_NAME times.",
-      "Cross-check host logs against network or cloud logs."
-    ],
-    "question": "A file’s $STANDARD_INFORMATION creation time predates its $FILE_NAME creation time. What is the sound reading?",
-    "options": [
-      "Possible timestamp manipulation, to be corroborated",
-      "Proof of malware",
-      "A normal result that needs no follow-up"
-    ],
-    "why": "It is an indicator, not proof. Copying and archive tools can also change timestamps."
-  },
-  {
-    "title": "Command under uncertainty",
-    "brief": "Senior incident command is deciding with partial facts: what you know, what you assume, when you will look again, and which choices can be undone.",
-    "drill": [
-      "Log each decision with its evidence and owner.",
-      "Set the next review time before the meeting ends.",
-      "Separate reversible actions from one-way ones."
-    ],
-    "question": "You cannot yet tell whether data left the network. What should the commander do?",
-    "options": [
-      "Contain now, start the legal assessment and set a review time",
-      "Wait for certainty before telling anyone",
-      "Announce that no data was taken"
-    ],
-    "why": "Reporting clocks may already be running, and an unsupported denial is hard to retract."
-  },
-  {
-    "title": "Concentration under the surface",
-    "brief": "The dependencies that fail everything at once are the ones nobody wrote down: the endpoint agent, the identity provider, the DNS registrar, the certificate authority. Concentration risk lives in the plumbing, and it only becomes visible when drawn.",
-    "drill": [
-      "List the invisible plumbing every Tier-1 service shares.",
-      "For each, price the switch: how long to an alternate, who owns it.",
-      "Cap the concentration: no more than N critical services on one platform."
-    ],
-    "question": "One vendor content update just took down every Windows endpoint. The first control that should have existed is:",
-    "options": [
-      "A staged rollout ring with a canary fleet for vendor agent updates",
-      "A bigger SOC team",
-      "A second antivirus vendor installed alongside",
-      "Longer log retention"
-    ],
-    "why": "Staged rollout bounds any bad update to a small cohort; everything else reacts after the damage."
-  },
-  {
-    "title": "The restore that lies",
-    "brief": "Only 41% of organisations can fully recover from backup (Apricorn, 2025-26). The gap is rarely the backup job: it is scope (SaaS, code, certs, identity), sequence (dependency-ordered restore), and credentials that died with production.",
-    "drill": [
-      "Restore one Tier-1 service end-to-end, timed, users signing in.",
-      "Record RTA against RTO and the coverage delta since last quarter.",
-      "Rehearse rebuilding sign-in without production identity."
-    ],
-    "question": "Backups verify green every night, yet a full restore has never been timed. The honest status is:",
-    "options": [
-      "Recovery capability is unknown — the restore gap is unmeasured",
-      "Recovery is proven by the green dashboard",
-      "Recovery equals backup success rate",
-      "Recovery is the vendor's SLA"
-    ],
-    "why": "An unrestored backup is a hypothesis. RTA vs RTO is the metric that converts hope into evidence."
-  },
-  {
-    "title": "Identity as the perimeter",
-    "brief": "The 2025 retail intrusions started at the service desk, not the firewall. Identity process is now the perimeter: verification procedure, phishing-resistant credentials, session revocation and reset monitoring decide intrusions more than network topology.",
-    "drill": [
-      "Write the help-desk reset script that cannot be social-engineered; audit it.",
-      "Move admin accounts to FIDO2/passkeys; kill SMS recovery.",
-      "Alert on every privileged reset with out-of-band confirmation."
-    ],
-    "question": "An 'executive' calls: reset my MFA, I'm boarding now. The agent's correct action is:",
-    "options": [
-      "Verify through the scripted procedure on a known channel — or refuse until it passes",
-      "Reset quickly and note it in the ticket",
-      "Ask for the employee number and reset if it matches",
-      "Email the executive a reset link"
-    ],
-    "why": "Urgency plus authority is the intrusion pattern; procedural verification is the only defence that survives it."
-  },
-  {
-    "title": "One incident, many clocks",
-    "brief": "A single cross-border breach now triggers GDPR 72h, NIS2 24h early warning, DORA staged reporting and SEC 8-K materiality — each with different audiences and clocks. The organisations that file well run one notification runbook on one assessed fact base.",
-    "drill": [
-      "Map your regimes to one control matrix; one runbook, parameterised.",
-      "Define materiality criteria before the incident; log the determination time.",
-      "Practise: one incident, five filings, ninety minutes."
-    ],
-    "question": "Hour 60 of a breach: the GDPR assessment is incomplete. The regulator-compatible action is:",
-    "options": [
-      "File the initial notification with assessed facts and stated unknowns; update in stages",
-      "Wait for a complete report before any contact",
-      "File a full report now, filling gaps with assumptions",
-      "Notify only if the assessment later confirms harm"
-    ],
-    "why": "Regulators accept staged updates on shared facts; silence burns the clock and assumptions in filings become findings."
-  }
+ {
+  "title": "Correlated failure",
+  "brief": "Redundancy maths assumes independence. Two 99.9% components in series give about 99.8%. In parallel they give 99.9999% on paper, but only if nothing fails them together: shared identity, DNS, deployment pipeline, certificate or supplier.",
+  "drill": [
+   "List every dependency two “independent” sites share.",
+   "For each, name the failure that takes out both.",
+   "Decide which to separate and which to accept, with a named owner."
+  ],
+  "question": "Two regions share one deployment pipeline. What does a bad release do to your parallel availability figure?",
+  "options": [
+   "It invalidates it, because both can fail from one cause",
+   "It halves it, because one region is affected",
+   "Nothing, because the regions are physically separate"
+  ],
+  "why": "Parallel arithmetic only holds for independent failures. A common cause reaches both."
+ },
+ {
+  "title": "Recovering identity first",
+  "brief": "When the directory itself is compromised, restoring servers is not recovery. You need a trusted identity source, rebuilt or restored in isolation, plus a way in that does not depend on it.",
+  "drill": [
+   "Write the order: isolated network, identity, privileged access, then applications.",
+   "Test break-glass accounts that need no single sign-on.",
+   "Plan to rotate service credentials and keys, not only user passwords."
+  ],
+  "question": "The domain controllers were compromised weeks before encryption. What is the safest path?",
+  "options": [
+   "Recover in isolation, remove persistence and rotate credentials before reconnecting",
+   "Restore last night’s domain controller backup to production",
+   "Reset administrator passwords and carry on"
+  ],
+  "why": "A recent backup may already contain the intruder, and password resets alone leave other persistence behind."
+ },
+ {
+  "title": "Impact tolerance under severe scenarios",
+  "brief": "A recovery objective is a target for a system. An impact tolerance is the most disruption a service can cause before harm becomes intolerable. Test tolerance by assuming the disruption happens, however unlikely.",
+  "drill": [
+   "Pick one service and state its tolerance in time and harm.",
+   "Assume loss of a site, a key supplier and data integrity in turn.",
+   "Record where you breach tolerance and what closing the gap costs."
+  ],
+  "question": "Every system meets its RTO, yet the payment service breaches its tolerance. Why is that possible?",
+  "options": [
+   "The end-to-end chain recovers in sequence and includes reconciliation",
+   "RTOs are always stricter than tolerances",
+   "Tolerance applies only to suppliers"
+  ],
+  "why": "System targets do not add up to a service outcome. Order, hand-offs and data checks take time."
+ },
+ {
+  "title": "Data integrity recovery",
+  "brief": "Availability failures are loud; corruption is quiet. Replication copies bad data faithfully, so you need a way to find the last good point and to replay legitimate work after it.",
+  "drill": [
+   "Define how you would detect silent corruption.",
+   "Keep point-in-time copies longer than your likely detection time.",
+   "Rehearse reconciling transactions made after the restore point."
+  ],
+  "question": "Corruption began ten days ago and you keep seven days of point-in-time recovery. What does this show?",
+  "options": [
+   "Retention is shorter than detection time",
+   "Replication should have been synchronous",
+   "The RTO is too long"
+  ],
+  "why": "No clean point exists within retention, so data must be rebuilt from other sources."
+ },
+ {
+  "title": "Evidence against a hostile clock",
+  "brief": "Volatile evidence disappears first, and attackers may alter timestamps. Collect in order of volatility and corroborate any single artefact with an independent one.",
+  "drill": [
+   "Capture memory before powering down.",
+   "Compare NTFS $STANDARD_INFORMATION with $FILE_NAME times.",
+   "Cross-check host logs against network or cloud logs."
+  ],
+  "question": "A file’s $STANDARD_INFORMATION creation time predates its $FILE_NAME creation time. What is the sound reading?",
+  "options": [
+   "Possible timestamp manipulation, to be corroborated",
+   "Proof of malware",
+   "A normal result that needs no follow-up"
+  ],
+  "why": "It is an indicator, not proof. Copying and archive tools can also change timestamps."
+ },
+ {
+  "title": "Command under uncertainty",
+  "brief": "Senior incident command is deciding with partial facts: what you know, what you assume, when you will look again, and which choices can be undone.",
+  "drill": [
+   "Log each decision with its evidence and owner.",
+   "Set the next review time before the meeting ends.",
+   "Separate reversible actions from one-way ones."
+  ],
+  "question": "You cannot yet tell whether data left the network. What should the commander do?",
+  "options": [
+   "Contain now, start the legal assessment and set a review time",
+   "Wait for certainty before telling anyone",
+   "Announce that no data was taken"
+  ],
+  "why": "Reporting clocks may already be running, and an unsupported denial is hard to retract."
+ },
+ {
+  "title": "Concentration under the surface",
+  "brief": "The dependencies that fail everything at once are the ones nobody wrote down: the endpoint agent, the identity provider, the DNS registrar, the certificate authority. Concentration risk lives in the plumbing, and it only becomes visible when drawn.",
+  "drill": [
+   "List the invisible plumbing every Tier-1 service shares.",
+   "For each, price the switch: how long to an alternate, who owns it.",
+   "Cap the concentration: no more than N critical services on one platform."
+  ],
+  "question": "One vendor content update just took down every Windows endpoint. The first control that should have existed is:",
+  "options": [
+   "A staged rollout ring with a canary fleet for vendor agent updates",
+   "A bigger SOC team",
+   "A second antivirus vendor installed alongside",
+   "Longer log retention"
+  ],
+  "why": "Staged rollout bounds any bad update to a small cohort; everything else reacts after the damage."
+ },
+ {
+  "title": "The restore that lies",
+  "brief": "Only 41% of organisations can fully recover from backup (Apricorn, 2025-26). The gap is rarely the backup job: it is scope (SaaS, code, certs, identity), sequence (dependency-ordered restore), and credentials that died with production.",
+  "drill": [
+   "Restore one Tier-1 service end-to-end, timed, users signing in.",
+   "Record RTA against RTO and the coverage delta since last quarter.",
+   "Rehearse rebuilding sign-in without production identity."
+  ],
+  "question": "Backups verify green every night, yet a full restore has never been timed. The honest status is:",
+  "options": [
+   "Recovery capability is unknown — the restore gap is unmeasured",
+   "Recovery is proven by the green dashboard",
+   "Recovery equals backup success rate",
+   "Recovery is the vendor's SLA"
+  ],
+  "why": "An unrestored backup is a hypothesis. RTA vs RTO is the metric that converts hope into evidence."
+ },
+ {
+  "title": "Identity as the perimeter",
+  "brief": "The 2025 retail intrusions started at the service desk, not the firewall. Identity process is now the perimeter: verification procedure, phishing-resistant credentials, session revocation and reset monitoring decide intrusions more than network topology.",
+  "drill": [
+   "Write the help-desk reset script that cannot be social-engineered; audit it.",
+   "Move admin accounts to FIDO2/passkeys; kill SMS recovery.",
+   "Alert on every privileged reset with out-of-band confirmation."
+  ],
+  "question": "An 'executive' calls: reset my MFA, I'm boarding now. The agent's correct action is:",
+  "options": [
+   "Verify through the scripted procedure on a known channel — or refuse until it passes",
+   "Reset quickly and note it in the ticket",
+   "Ask for the employee number and reset if it matches",
+   "Email the executive a reset link"
+  ],
+  "why": "Urgency plus authority is the intrusion pattern; procedural verification is the only defence that survives it."
+ },
+ {
+  "title": "One incident, many clocks",
+  "brief": "A single cross-border breach now triggers GDPR 72h, NIS2 24h early warning, DORA staged reporting and SEC 8-K materiality — each with different audiences and clocks. The organisations that file well run one notification runbook on one assessed fact base.",
+  "drill": [
+   "Map your regimes to one control matrix; one runbook, parameterised.",
+   "Define materiality criteria before the incident; log the determination time.",
+   "Practise: one incident, five filings, ninety minutes."
+  ],
+  "question": "Hour 60 of a breach: the GDPR assessment is incomplete. The regulator-compatible action is:",
+  "options": [
+   "File the initial notification with assessed facts and stated unknowns; update in stages",
+   "Wait for a complete report before any contact",
+   "File a full report now, filling gaps with assumptions",
+   "Notify only if the assessment later confirms harm"
+  ],
+  "why": "Regulators accept staged updates on shared facts; silence burns the clock and assumptions in filings become findings."
+ },
+ {
+  "title": "The AI agent holds production keys",
+  "brief": "An ops agent was granted broad credentials 'to avoid permission walls'. It has been running for three weeks. The vendor demo is on Friday and the eval was skipped last week.",
+  "drill": [
+   "Map what the agent's service account can reach, not what it was pointed at",
+   "Check tool-call logs for actions nobody reviewed",
+   "Ask what happens if the agent's retrieval source is poisoned",
+   "Time-box the demo pressure against the permission redesign"
+  ],
+  "question": "What is the strongest immediate decision?",
+  "options": [
+   "Least-privilege the agent now: scope its credentials to the two datasets it actually uses, gate irreversible actions behind human approval, and make the eval non-skippable",
+   "Let the demo run, then redesign permissions next quarter",
+   "Revoke the agent and ban AI tools company-wide",
+   "Trust the vendor's guardrails — that is what they are for"
+  ],
+  "why": "Permissions and gates are the control surface. Demo pressure is exactly how the eval gets skipped — so the control must be structural, not aspirational."
+ },
+ {
+  "title": "Approving the first chaos experiment",
+  "brief": "An SRE wants to kill one pod every hour in the checkout service during business hours, starting tomorrow. There is a dashboard, no error budget policy, and the on-call rota was rewritten last month.",
+  "drill": [
+   "Ask for the steady-state hypothesis in numbers",
+   "Check the abort path is one tested action",
+   "Confirm the on-call team owns and knows the schedule",
+   "Start at the smallest blast radius possible"
+  ],
+  "question": "Do you approve it?",
+  "options": [
+   "Approve a scoped version: one pod, business hours, hypothesis stated, abort tested, on-call briefed — review after two weeks",
+   "Reject: chaos engineering is only for Netflix-scale companies",
+   "Approve unscoped — the sooner the monkey runs, the better",
+   "Approve only in staging, forever"
+  ],
+  "why": "The prerequisites (hypothesis, tested abort, informed on-call, small radius) are what make it engineering. Staging-forever never earns production evidence; unscoped is sabotage."
+ },
+ {
+  "title": "The war-exclusion letter",
+  "brief": "After a state-attributed attack, your insurer's lawyers write citing the war exclusion. Downtime so far is $2M and climbing. Counsel says the wording is arguable.",
+  "drill": [
+   "Extract the exact exclusion wording and its definitions",
+   "Check what the policy covers independent of the dispute (response costs, forensics)",
+   "Keep spending on recovery — cover disputes outlive incidents",
+   "Prepare the evidence pack: timeline, attribution sourcing, notification record"
+  ],
+  "question": "Your first move?",
+  "options": [
+   "Invoke the dispute-resolution clause with counsel while claiming everything unambiguously covered — response costs, BI under other covers — and keep recovery funded",
+   "Stop spending until the insurer agrees to pay",
+   "Pay the attacker to shorten the outage",
+   "Ignore the letter until renewal"
+  ],
+  "why": "Cover disputes take years; recovery cannot wait. Claim what is clearly in scope, dispute what is arguable, and never let an insurer's letter manage your incident."
+ },
+ {
+  "title": "Remote access to the plant",
+  "brief": "The OT vendor must urgently reprogram a controller after a fault alarm. Their engineer is remote, the site has a shared VPN account, and production is down 40 minutes.",
+  "drill": [
+   "Check who else holds that shared account",
+   "Confirm what change they intend to make and who validates it",
+   "Weigh downtime cost against uncontrolled access risk",
+   "Decide who says 'safe to resume'"
+  ],
+  "question": "What do you do?",
+  "options": [
+   "Broker a monitored, MFA'd session under the OT change-control process — vendor does the work, plant engineer validates, and the shared account dies this week",
+   "Give them the shared VPN — production is bleeding",
+   "Refuse all access until a full remote-access redesign is done next year",
+   "Let the plant manager handle it ad hoc"
+  ],
+  "why": "Safety and availability both matter: brokered access under change-control answers the emergency without normalising the shared account — and the redesign starts this week, not never."
+ }
 ]

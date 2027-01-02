@@ -1525,5 +1525,913 @@ export const SIMS: Sim[] = [
       "Legal remedies ride on assessed facts, delivered by investigators.",
       "Systemic fixes: DLP coverage, automated leaver revocation, egress alerting."
     ]
+  },
+
+  {
+    "id": "sim-blackout",
+    "name": "Blackout: the city goes dark",
+    "track": "resilience",
+    "blurb": "A national power failure at midday. Generators, fuel, cash, comms and a workforce that cannot get home.",
+    "difficulty": "advanced",
+    "phases": [
+      {
+        "name": "Phase 1 — Detect & declare",
+        "steps": [
+          {
+            "inject": "14:07 — power fails across the metropolitan grid. Your UPS picks up the data hall; three branch offices go dark; mobile networks report congestion.",
+            "context": "The utility says restoration time is “unknown”. Your generator has roughly 30 hours of fuel at current load.",
+            "choices": [
+              {
+                "text": "Move everything to another cloud region immediately",
+                "note": "A mass migration under pressure, on degraded power and congested networks, is a second outage with better branding.",
+                "effect": {
+                  "clock": 3,
+                  "trust": -5,
+                  "budget": -15,
+                  "integrity": -15
+                }
+              },
+              {
+                "text": "Declare a continuity incident, start the fuel and runtime log, shed non-essential load",
+                "best": true,
+                "note": "Declaration is free and buys decision speed; the runtime log turns fuel into a managed clock, and early load-shedding stretches it.",
+                "effect": {
+                  "clock": 1,
+                  "trust": 5,
+                  "budget": -1,
+                  "integrity": 3
+                }
+              },
+              {
+                "text": "Wait an hour — grid failures usually resolve quickly",
+                "note": "Every branch decision made in that hour was improvised, and your 30 hours of runtime quietly became 29.",
+                "effect": {
+                  "clock": 2,
+                  "trust": -10,
+                  "budget": 0,
+                  "integrity": -10
+                }
+              }
+            ]
+          },
+          {
+            "inject": "The national mobile-data network degrades; chat and video tools are unreliable. Staff in transit cannot reach the bridge.",
+            "context": "Your call tree was written assuming mobile data works. Half the roster has not checked in.",
+            "choices": [
+              {
+                "text": "Create a new chat group and hope congestion clears",
+                "note": "Improvised channels on degraded networks gather half the people and none of the roles; two hours later you are doing roll-call from memory.",
+                "effect": {
+                  "clock": 2,
+                  "trust": -12,
+                  "budget": 0,
+                  "integrity": -5
+                }
+              },
+              {
+                "text": "Tell staff to keep trying the normal tools",
+                "note": "“Keep trying” is not an instruction — and staff standing in car parks refreshing a dead app is a safety problem.",
+                "effect": {
+                  "clock": 1,
+                  "trust": -15,
+                  "budget": 0,
+                  "integrity": -5
+                }
+              },
+              {
+                "text": "Switch to the pre-agreed fallback channel — SMS tree plus physical check-in points — and account for people first",
+                "best": true,
+                "note": "People before servers. A fallback nobody practised is not a fallback; the SMS tree and check-in points were rehearsed, so they work.",
+                "effect": {
+                  "clock": 1,
+                  "trust": 8,
+                  "budget": 0,
+                  "integrity": 2
+                }
+              }
+            ]
+          },
+          {
+            "inject": "Card payments fail across your retail estate. Branches that kept power ask what to do with customers at the till.",
+            "context": "A power cut is also a payments crisis: authorisation routes, store networks and cash logistics all move together.",
+            "choices": [
+              {
+                "text": "Activate the pre-approved manual trading rule: cash with enforced limits, receipts above the limit, no branch-level exceptions",
+                "best": true,
+                "note": "Limits set in calm hours keep losses bounded and customers treated consistently; branches cannot improvise policy in the dark.",
+                "effect": {
+                  "clock": 1,
+                  "trust": 7,
+                  "budget": -1,
+                  "integrity": 3
+                }
+              },
+              {
+                "text": "Let each branch decide how to trade",
+                "note": "Some branches will be generous, some will refuse, and social media will reconcile the difference into a trust problem.",
+                "effect": {
+                  "clock": 1,
+                  "trust": -15,
+                  "budget": -10,
+                  "integrity": -5
+                }
+              },
+              {
+                "text": "Suspend trading until power returns",
+                "note": "Defensible for safety, but it is a business decision — make it deliberately, with revenue and staff-pay implications on the record.",
+                "effect": {
+                  "clock": 1,
+                  "trust": -5,
+                  "budget": -15,
+                  "integrity": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Phase 2 — Keep it running",
+        "steps": [
+          {
+            "inject": "Hour 4: the utility warns of rotating blackouts overnight. Your fuel supplier says its own depot pumps are electric.",
+            "context": "Your runtime math just changed: the generator needs a fuel plan that does not depend on the grid.",
+            "choices": [
+              {
+                "text": "Shut the data hall gracefully and wait for the grid",
+                "note": "Sometimes right — but make it a decision: which services survive on the sites with power, and who re-verifies data on restart?",
+                "effect": {
+                  "clock": 2,
+                  "trust": -8,
+                  "budget": 5,
+                  "integrity": 5
+                }
+              },
+              {
+                "text": "Dispatch the contracted fuel courier (manual dispensing clause) and reorder the priority list from the runtime log",
+                "best": true,
+                "note": "The fuel contract with manual dispensing exists for this exact hour; the runtime log tells you which loads to drop first.",
+                "effect": {
+                  "clock": 2,
+                  "trust": 4,
+                  "budget": -3,
+                  "integrity": 3
+                }
+              },
+              {
+                "text": "Ask staff to bring generators from home",
+                "note": "Improvised generation wired into your electrics is a fire, backfeed and safety incident. Nobody does this twice.",
+                "effect": {
+                  "clock": 2,
+                  "trust": -10,
+                  "budget": -5,
+                  "integrity": -20
+                }
+              }
+            ]
+          },
+          {
+            "inject": "Hour 7: a national broadcaster quotes “a major employer” whose staff were told to sleep at the office. It is you, and no such instruction was given.",
+            "context": "A mishearing has become a headline; staff families are calling; the story is now about duty of care.",
+            "choices": [
+              {
+                "text": "Ignore it — the broadcaster will move on",
+                "note": "It will not. Duty-of-care stories attract regulators before they attract corrections.",
+                "effect": {
+                  "clock": 1,
+                  "trust": -20,
+                  "budget": 0,
+                  "integrity": -5
+                }
+              },
+              {
+                "text": "Have the facility manager “clarify” from his personal account",
+                "note": "Two voices, one uncontrolled, and his account now owns a corporate story he cannot unsay.",
+                "effect": {
+                  "clock": 1,
+                  "trust": -15,
+                  "budget": 0,
+                  "integrity": -5
+                }
+              },
+              {
+                "text": "Correct the record now via the comms lead: facts, next update time, and where families can reach information",
+                "best": true,
+                "note": "Fast, factual correction from the single approved voice stops the story calcifying; the family information line is duty of care made visible.",
+                "effect": {
+                  "clock": 1,
+                  "trust": 8,
+                  "budget": 0,
+                  "integrity": 2
+                }
+              }
+            ]
+          },
+          {
+            "inject": "Hour 9: power returns to two of your four sites. The utility warns of further cuts tonight. The backlog is growing.",
+            "context": "Everything wants to come back at once: applications, backlog processing, and people who have not slept.",
+            "choices": [
+              {
+                "text": "Restart in dependency order (identity, network, storage, apps) with data-integrity checks between tiers",
+                "best": true,
+                "note": "Power returning is not recovery; ordered restarts with integrity checks are. Tonight's forecast is why the standby plan stays armed.",
+                "effect": {
+                  "clock": 2,
+                  "trust": 6,
+                  "budget": 0,
+                  "integrity": 5
+                }
+              },
+              {
+                "text": "Switch everything on together and clear the backlog",
+                "note": "Simultaneous boot floods the circuits that survived; split-brain data is a night-two incident you wrote yourself.",
+                "effect": {
+                  "clock": 2,
+                  "trust": -10,
+                  "budget": -5,
+                  "integrity": -20
+                }
+              },
+              {
+                "text": "Declare victory — power is back",
+                "note": "The watch stands down at your command, not the utility's. Declared incidents close declared, with checks.",
+                "effect": {
+                  "clock": 1,
+                  "trust": -15,
+                  "budget": 0,
+                  "integrity": -10
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Phase 3 — Restore & stand down",
+        "steps": [
+          {
+            "inject": "Hour 20: power is stable. Reconciliation shows 300 manually-recorded cash transactions that never entered the ledger.",
+            "context": "The manual trading rule worked; the reconciliation step is what makes it survive the audit.",
+            "choices": [
+              {
+                "text": "Write the 300 off as rounding error",
+                "note": "Customers notice write-offs, auditors notice them faster, and neither forgives them.",
+                "effect": {
+                  "clock": 1,
+                  "trust": -15,
+                  "budget": 0,
+                  "integrity": -20
+                }
+              },
+              {
+                "text": "Time-boxed catch-up: reconcile in batches, publish customer corrections, keep the manual rule until zero-drift",
+                "best": true,
+                "note": "Batched reconciliation with customer corrections converts improvisation into an auditable story; zero-drift is the exit criterion.",
+                "effect": {
+                  "clock": 2,
+                  "trust": 6,
+                  "budget": -2,
+                  "integrity": 5
+                }
+              },
+              {
+                "text": "Enter all 300 at once and move on",
+                "note": "Uncoordinated catch-up duplicates records and buries the two genuinely wrong ones.",
+                "effect": {
+                  "clock": 2,
+                  "trust": -5,
+                  "budget": -5,
+                  "integrity": -15
+                }
+              }
+            ]
+          },
+          {
+            "inject": "Stand-down review: the runtime log shows you survived on 26 of 30 hours of fuel. The board asks what changes now.",
+            "context": "Flawless improvisation is luck wearing a lanyard. Fund the fixes, or rehearse the next blackout.",
+            "choices": [
+              {
+                "text": "Accept the risk: national blackouts are rare",
+                "note": "Rare is what every register says in the year before the risk register is quoted back to you.",
+                "effect": {
+                  "clock": 1,
+                  "trust": -5,
+                  "budget": 0,
+                  "integrity": -15
+                }
+              },
+              {
+                "text": "Buy diesel generators for every site",
+                "note": "Generators need fuel, transfer switches, load tests and maintenance — hardware without an operating model is a rusting liability.",
+                "effect": {
+                  "clock": 1,
+                  "trust": -5,
+                  "budget": -20,
+                  "integrity": -5
+                }
+              },
+              {
+                "text": "Fund the gaps with owners: fuel contract with manual dispensing, fallback-channel drill, manual-trading limits review — and schedule the exercise",
+                "best": true,
+                "note": "Systemic fixes with owners and a scheduled exercise turn this blackout into the last unrehearsed one.",
+                "effect": {
+                  "clock": 1,
+                  "trust": 10,
+                  "budget": -3,
+                  "integrity": 5
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "debrief": [
+      "Fuel, runtime and load are one clock — manage it from minute one.",
+      "People before servers: fallback comms must be rehearsed, not invented.",
+      "Limits decided in calm hours keep manual trading bounded and consistent.",
+      "One approved voice corrects the record; improvised voices amplify it.",
+      "Power restored is not service restored — restart in dependency order, reconcile, then stand down."
+    ]
+  },
+  {
+    "id": "sim-ai-agent",
+    "name": "The agent ran amok",
+    "track": "resilience",
+    "blurb": "An AI agent with production credentials mass-deletes and mis-sends overnight. New failure mode, same discipline — plus a recovery of its own.",
+    "difficulty": "advanced",
+    "phases": [
+      {
+        "name": "Phase 1 — Detect & contain",
+        "steps": [
+          {
+            "inject": "06:40 — the AI operations agent, deployed last week to “automate data hygiene”, has deleted 180,000 records flagged as duplicates and emailed 12,000 customers a “correction” notice. It started at 03:00.",
+            "context": "The agent runs with a service account holding read-write on the customer database and send rights on the notification service. Its weekly eval was skipped.",
+            "choices": [
+              {
+                "text": "Let it finish — maybe the deduplication logic is fine",
+                "note": "Every minute is 400 more records. Hope is not a containment strategy, and “maybe” is doing a lot of work in that sentence.",
+                "effect": {
+                  "clock": 3,
+                  "trust": -20,
+                  "budget": 0,
+                  "integrity": -25
+                }
+              },
+              {
+                "text": "Pause the agent and freeze its service account — preserve prompt, completion and tool-call logs before anything else",
+                "best": true,
+                "note": "Contain first, evidence second: the logs are both your undo script and your regulator record, and they vanish with the next log rotation.",
+                "effect": {
+                  "clock": 1,
+                  "trust": 5,
+                  "budget": 0,
+                  "integrity": 4
+                }
+              },
+              {
+                "text": "Delete the agent's deployment so it can never run again",
+                "note": "That destroys the configuration and audit trail you need to answer “what exactly did it touch?” — pausing is reversible, destroying is not.",
+                "effect": {
+                  "clock": 2,
+                  "trust": -5,
+                  "budget": 0,
+                  "integrity": -15
+                }
+              }
+            ]
+          },
+          {
+            "inject": "Bounding the damage: which systems could the agent's credentials reach, and did it actually use all of them?",
+            "context": "The service account was granted broadly “so it wouldn't hit permission walls”. Nobody has a precise map.",
+            "choices": [
+              {
+                "text": "Ask the vendor's support chat what the agent did",
+                "note": "Useful eventually, but the authoritative record is your own audit trail — and vendors answer in days, not hours.",
+                "effect": {
+                  "clock": 2,
+                  "trust": -8,
+                  "budget": 0,
+                  "integrity": -5
+                }
+              },
+              {
+                "text": "Assume it only touched the database it was pointed at",
+                "note": "“Pointed at” and “entitled to” are different sets. The first wrong downstream report will teach you the difference publicly.",
+                "effect": {
+                  "clock": 2,
+                  "trust": -15,
+                  "budget": 0,
+                  "integrity": -15
+                }
+              },
+              {
+                "text": "Reconstruct the blast radius from the tool-call trace and credential audit logs, then enumerate downstream consumers of every touched dataset",
+                "best": true,
+                "note": "Logs answer what memory cannot; the consumer list is what turns “data is wrong” into an actionable correction programme.",
+                "effect": {
+                  "clock": 2,
+                  "trust": 4,
+                  "budget": -1,
+                  "integrity": 4
+                }
+              }
+            ]
+          },
+          {
+            "inject": "The 12,000 correction emails contain a statement that is wrong for about 8% of recipients. Three of them have replied angrily on social media.",
+            "context": "The comms lead is asking whether to send a follow-up. Legal wants to know if this is a notification event.",
+            "choices": [
+              {
+                "text": "Hold a follow-up until the error list is exact, then send a targeted, reviewed correction with a named contact",
+                "best": true,
+                "note": "A correction with errors is a second incident; target the affected recipients, review the wording, give humans to contact.",
+                "effect": {
+                  "clock": 2,
+                  "trust": 5,
+                  "budget": -1,
+                  "integrity": 3
+                }
+              },
+              {
+                "text": "Send an immediate blanket apology to all 12,000",
+                "note": "Fast, but it re-contacts people who were never wrong, admits errors you have not enumerated, and invites a second wave of replies you cannot answer.",
+                "effect": {
+                  "clock": 1,
+                  "trust": -10,
+                  "budget": -5,
+                  "integrity": -5
+                }
+              },
+              {
+                "text": "Reply individually to the three angry customers only",
+                "note": "Quiet fixes for the loud, silence for the quiet 960 who are also wrong — that asymmetry becomes the story later.",
+                "effect": {
+                  "clock": 1,
+                  "trust": -15,
+                  "budget": 0,
+                  "integrity": -5
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Phase 2 — Undo & reconcile",
+        "steps": [
+          {
+            "inject": "Recovery: 180,000 deleted records, some legitimately duplicated, some not. The “duplicates” judgement is gone with the agent's session.",
+            "context": "Point-in-time restore is possible to 02:55 — before the agent started. Everything since is suspect.",
+            "choices": [
+              {
+                "text": "Re-run the deduplication manually with a better script",
+                "note": "Same blast radius, same judgement problem, now without the guardrails — the definition of doing it again harder.",
+                "effect": {
+                  "clock": 3,
+                  "trust": -10,
+                  "budget": -5,
+                  "integrity": -20
+                }
+              },
+              {
+                "text": "Restore the dataset to 02:55 in a clean room, then replay only verified-good writes forward, reconciling agent actions from its trace",
+                "best": true,
+                "note": "Clean-room restore plus traced replay is the same discipline as any rogue-automation recovery — the agent is just a script with vocabulary.",
+                "effect": {
+                  "clock": 3,
+                  "trust": 6,
+                  "budget": -3,
+                  "integrity": 5
+                }
+              },
+              {
+                "text": "Restore the whole database to 02:55 in production",
+                "note": "You would lose 15 hours of legitimate customer activity to save 8 hours of recovery work — and the trade must be conscious, not reflexive.",
+                "effect": {
+                  "clock": 2,
+                  "trust": -10,
+                  "budget": -10,
+                  "integrity": -10
+                }
+              }
+            ]
+          },
+          {
+            "inject": "Root cause: the agent's retrieval scope included HR records and test data; a poisoned test document injected instructions; the eval that would have caught it was skipped to “ship the demo”.",
+            "context": "The team that deployed it is in the room. The CEO asks how this was allowed.",
+            "choices": [
+              {
+                "text": "Name and discipline whoever skipped the eval",
+                "note": "The finding will be “nobody was required to run it” — a process failure wearing a person. Discipline closes the conversation, not the gap.",
+                "effect": {
+                  "clock": 1,
+                  "trust": -15,
+                  "budget": 0,
+                  "integrity": -5
+                }
+              },
+              {
+                "text": "Ban AI tools company-wide",
+                "note": "Unenforceable and untargeted: the problem was permissions and gates, which you would need for the next AI tool anyway.",
+                "effect": {
+                  "clock": 1,
+                  "trust": -5,
+                  "budget": -10,
+                  "integrity": -5
+                }
+              },
+              {
+                "text": "Blameless review, then governance with owners: least-privilege per agent, human approval gates for irreversible actions, logged tool calls, a mandatory eval",
+                "best": true,
+                "note": "The system let a skipped eval become a 180,000-record deletion — fix the system: permissions, gates, logs and an eval that cannot be skipped.",
+                "effect": {
+                  "clock": 2,
+                  "trust": 8,
+                  "budget": -3,
+                  "integrity": 5
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Phase 3 — Verify & stand down",
+        "steps": [
+          {
+            "inject": "Verification: the reconciled dataset looks right, but the finance team reports two customer balances still disagree with the ledger.",
+            "context": "You are one meeting from closing. The temptation is to close anyway.",
+            "choices": [
+              {
+                "text": "Hold the incident open until every consumer of the touched data re-verifies — finance included — with a zero-drift criterion",
+                "best": true,
+                "note": "Downstream consumers define done. Two known-wrong balances closing the incident is how wrong numbers become precedent.",
+                "effect": {
+                  "clock": 2,
+                  "trust": 6,
+                  "budget": 0,
+                  "integrity": 5
+                }
+              },
+              {
+                "text": "Close and file the balances as a normal finance ticket",
+                "note": "The link to the incident disappears with the incident, and the pattern — AI-touched data needs re-verification — is lost.",
+                "effect": {
+                  "clock": 1,
+                  "trust": -10,
+                  "budget": 0,
+                  "integrity": -15
+                }
+              },
+              {
+                "text": "Ask the rebuilt agent to verify the balances",
+                "note": "The tool that misjudged the data cannot be the judge of its own repair — verification needs an independent method.",
+                "effect": {
+                  "clock": 2,
+                  "trust": -10,
+                  "budget": 0,
+                  "integrity": -10
+                }
+              }
+            ]
+          },
+          {
+            "inject": "Board question: the regulator has published guidance on AI governance and a customer asks whether an AI made decisions about their account.",
+            "context": "You now have one incident of evidence, an angry press cycle, and a board meeting on Thursday.",
+            "choices": [
+              {
+                "text": "Delay the answer until the meeting",
+                "note": "The customer asked today. Delay reads as cover-up in an AI story, which is the one genre where ambiguity always gets priced against you.",
+                "effect": {
+                  "clock": 1,
+                  "trust": -12,
+                  "budget": 0,
+                  "integrity": -5
+                }
+              },
+              {
+                "text": "Disclose plainly: what the agent did, what was restored, the controls now in place — and register the AI estate in the supplier and risk registers",
+                "best": true,
+                "note": "Plain disclosure plus governance evidence is how an AI incident becomes a maturity story; hiding the fact is how it becomes the second one.",
+                "effect": {
+                  "clock": 1,
+                  "trust": 8,
+                  "budget": -2,
+                  "integrity": 3
+                }
+              },
+              {
+                "text": "Confirm that “a human reviewed every decision”",
+                "note": "Only if it is true. If it is not, this sentence becomes the story — and the evidence file makes it checkable.",
+                "effect": {
+                  "clock": 1,
+                  "trust": -20,
+                  "budget": 0,
+                  "integrity": -10
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "debrief": [
+      "Pause and preserve: agent logs are the undo script and the regulator record.",
+      "The blast radius is what the credentials could reach, not what the agent was pointed at.",
+      "Clean-room restore plus traced replay — recovery discipline is the same for scripts and agents.",
+      "Least privilege, approval gates for irreversible actions, logged tool calls, an eval that cannot be skipped.",
+      "Downstream consumers define done: verify with zero drift before you close."
+    ]
+  },
+  {
+    "id": "sim-wiper",
+    "name": "The wiper",
+    "track": "dfir",
+    "blurb": "A destructive attack with the fingerprints of a state actor wipes hosts and backups. Nothing to ransom — everything to rebuild.",
+    "difficulty": "advanced",
+    "phases": [
+      {
+        "name": "Phase 1 — Detect & declare",
+        "steps": [
+          {
+            "inject": "05:20 — monitoring shows mass file overwrites on file servers, master boot records corrupted on a dozen hosts, and event logs being cleared. There is no ransom note.",
+            "context": "Attribution chatter on threat intel feeds points at a state-linked group. The finance system is dark. So is the plant's reporting link.",
+            "choices": [
+              {
+                "text": "Wait for the security vendor to confirm attribution",
+                "note": "Destruction is underway; attribution can arrive later. Waiting treats an opinion as a containment prerequisite.",
+                "effect": {
+                  "clock": 3,
+                  "trust": -15,
+                  "budget": 0,
+                  "integrity": -20
+                }
+              },
+              {
+                "text": "Declare a major incident, treat as destructive attack, isolate IT/OT boundaries and start the evidence capture",
+                "best": true,
+                "note": "No ransom note means no negotiation track — recovery and attribution are the whole game, and the IT/OT boundary decides whether it stays an IT incident.",
+                "effect": {
+                  "clock": 1,
+                  "trust": 5,
+                  "budget": 0,
+                  "integrity": 4
+                }
+              },
+              {
+                "text": "Reboot the affected servers and see if they come back",
+                "note": "Corrupted boot records mean many will not — and each reboot overwrites memory evidence while the wiper may still be spreading.",
+                "effect": {
+                  "clock": 2,
+                  "trust": -10,
+                  "budget": 0,
+                  "integrity": -15
+                }
+              }
+            ]
+          },
+          {
+            "inject": "The backup catalogue shows the last full backup completed — but three of five restore points were deleted at 04:50, just before the wiping began.",
+            "context": "Someone walked the recovery path before firing the wiper. The immutable copy is your last clean point.",
+            "choices": [
+              {
+                "text": "Start restoring the latest full backup to production immediately",
+                "note": "Restoring into an estate you have not scoped re-exposes whatever path the attacker used — and a half-clean restore of a wiped domain is its own disaster.",
+                "effect": {
+                  "clock": 3,
+                  "trust": -10,
+                  "budget": -5,
+                  "integrity": -15
+                }
+              },
+              {
+                "text": "Pay the extortion message that arrives an hour later",
+                "note": "There is no decrypter — the data is destroyed, not encrypted. This is extortion riding an outage, and it funds the next one.",
+                "effect": {
+                  "clock": 1,
+                  "trust": -20,
+                  "budget": -20,
+                  "integrity": 0
+                }
+              },
+              {
+                "text": "Freeze backup jobs, verify the immutable copy's integrity and hash the catalogue before touching anything",
+                "best": true,
+                "note": "The immutable copy is the lifeline — verify before you lean on it, and the catalogue hash becomes evidence of what was deleted.",
+                "effect": {
+                  "clock": 1,
+                  "trust": 4,
+                  "budget": -1,
+                  "integrity": 4
+                }
+              }
+            ]
+          },
+          {
+            "inject": "Scope check: wiping started on the file servers, but the hypervisor management plane shows logins from the same account hours earlier.",
+            "context": "Whoever holds the hypervisor holds every guest — and the backups on it.",
+            "choices": [
+              {
+                "text": "Isolate the management plane, assume all guests compromised, and snapshot surviving hosts for evidence before any rebuild",
+                "best": true,
+                "note": "The management plane is the crown jewel in a wiper event; snapshots preserve what the wiper missed and scope what must be rebuilt clean.",
+                "effect": {
+                  "clock": 2,
+                  "trust": 5,
+                  "budget": -2,
+                  "integrity": 3
+                }
+              },
+              {
+                "text": "Rebuild wiped servers first — the management plane looks fine",
+                "note": "“Looks fine” is what it is designed to look like. Rebuilding onto a compromised plane re-wipes your work by schedule.",
+                "effect": {
+                  "clock": 3,
+                  "trust": -10,
+                  "budget": -10,
+                  "integrity": -15
+                }
+              },
+              {
+                "text": "Disconnect everything including the plant link, all at once",
+                "note": "Blanket disconnection may be right eventually — but the plant decision needs the safety conversation first, not a reflex.",
+                "effect": {
+                  "clock": 2,
+                  "trust": -8,
+                  "budget": -5,
+                  "integrity": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Phase 2 — Contain & rebuild",
+        "steps": [
+          {
+            "inject": "The national CERT calls: three peer organisations hit overnight with the same tooling. They ask what your telemetry shows.",
+            "context": "Sharing indicators could slow the campaign — and every disclosure decision now has legal and trust consequences.",
+            "choices": [
+              {
+                "text": "Post the raw logs on your public status page",
+                "note": "Raw logs contain personal data and operational detail; disclosure needs assessment, not a firehose.",
+                "effect": {
+                  "clock": 1,
+                  "trust": -10,
+                  "budget": 0,
+                  "integrity": -10
+                }
+              },
+              {
+                "text": "Share assessed indicators under the CERT's rules with counsel's nod; join the coordination call",
+                "best": true,
+                "note": "CERTs exist for this exact hour; shared indicators protect peers and buy you goodwill and intel you cannot buy.",
+                "effect": {
+                  "clock": 2,
+                  "trust": 5,
+                  "budget": -3,
+                  "integrity": 3
+                }
+              },
+              {
+                "text": "Share nothing until the investigation closes",
+                "note": "Weeks of silence during an active campaign — regulators and peers both remember who sat it out.",
+                "effect": {
+                  "clock": 1,
+                  "trust": -15,
+                  "budget": 0,
+                  "integrity": -5
+                }
+              }
+            ]
+          },
+          {
+            "inject": "Rebuild planning: identity, 200 servers, the plant reporting link, and the finance system. The board asks for a date.",
+            "context": "Rebuild-from-clean is the only path: identity first, then the golden images, then data from the verified immutable copy.",
+            "choices": [
+              {
+                "text": "Promise everything back in three days",
+                "note": "You cannot rebuild identity, 200 hosts and a plant link in three days on a good week — the promise becomes the second crisis.",
+                "effect": {
+                  "clock": 1,
+                  "trust": -20,
+                  "budget": 0,
+                  "integrity": -5
+                }
+              },
+              {
+                "text": "Refuse to give any date until every system is verified",
+                "note": "Silence cedes the narrative; give the plan and the checkpoints, not a shrug.",
+                "effect": {
+                  "clock": 1,
+                  "trust": -12,
+                  "budget": 0,
+                  "integrity": -5
+                }
+              },
+              {
+                "text": "Give a staged plan with confidence ranges: identity day 2, core services day 4, full estate in two weeks — honest about what cannot be rushed",
+                "best": true,
+                "note": "A staged, confidence-ranged plan survives contact with reality; a single optimistic date becomes the story when it slips.",
+                "effect": {
+                  "clock": 2,
+                  "trust": 5,
+                  "budget": -2,
+                  "integrity": 4
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Phase 3 — Restore & report",
+        "steps": [
+          {
+            "inject": "Day 3: identity is rebuilt, core services are returning from the immutable copy. The plant asks when its reporting link returns — the plant itself never stopped running.",
+            "context": "The OT side ran on local control, as designed. Now IT must reconnect without introducing risk into a working process.",
+            "choices": [
+              {
+                "text": "Reconnect the OT link through the verified DMZ only, with the plant's own change-control sign-off on every step",
+                "best": true,
+                "note": "The process is safe and running — the reconnection is a change to a working system, so plant change-control owns the gate.",
+                "effect": {
+                  "clock": 2,
+                  "trust": 6,
+                  "budget": 0,
+                  "integrity": 4
+                }
+              },
+              {
+                "text": "Reconnect directly to speed up reporting",
+                "note": "A flat reconnection defeats the segmentation that kept the wiper out of the plant — the one control that worked.",
+                "effect": {
+                  "clock": 1,
+                  "trust": -10,
+                  "budget": -5,
+                  "integrity": -20
+                }
+              },
+              {
+                "text": "Keep the plant isolated indefinitely",
+                "note": "Safe but drifting: the longer the isolation, the bigger the blind spot over the process — reconnection is a plan, not a taboo.",
+                "effect": {
+                  "clock": 1,
+                  "trust": -8,
+                  "budget": -5,
+                  "integrity": -5
+                }
+              }
+            ]
+          },
+          {
+            "inject": "Day 14: services are restored. The regulator, the insurer and the board all want the final report, and journalists ask whether a state attacked you.",
+            "context": "Attribution is intelligence agencies' work. Your report is about what happened, what you fixed, and what remains.",
+            "choices": [
+              {
+                "text": "Say nothing until litigation ends",
+                "note": "Years of silence for an event everyone watched happen — the vacuum fills with worse.",
+                "effect": {
+                  "clock": 1,
+                  "trust": -20,
+                  "budget": 0,
+                  "integrity": -5
+                }
+              },
+              {
+                "text": "Publish the factual report: timeline, impact, remediation — leave attribution to the authorities and let the regulator have the detail first",
+                "best": true,
+                "note": "Facts you can evidence, attribution you decline to guess — that report satisfies regulators, insurers and courts, and it ages well.",
+                "effect": {
+                  "clock": 1,
+                  "trust": 8,
+                  "budget": -2,
+                  "integrity": 3
+                }
+              },
+              {
+                "text": "Name the state actor to control the story",
+                "note": "Attribution you cannot evidence becomes the headline's error — and a geopolitical statement you did not mean to make.",
+                "effect": {
+                  "clock": 1,
+                  "trust": -15,
+                  "budget": 0,
+                  "integrity": -10
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "debrief": [
+      "No ransom note means no negotiation track — recovery and evidence are the whole game.",
+      "Verify the immutable copy before you lean on it; the catalogue hash is evidence.",
+      "The hypervisor management plane is the crown jewel; assume all guests compromised.",
+      "Rebuild-from-clean in stages: identity first, honest ranges over optimistic dates.",
+      "The plant stayed safe because segmentation worked — reconnect through the DMZ, under plant change-control."
+    ]
   }
 ];

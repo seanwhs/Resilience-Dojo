@@ -42,7 +42,7 @@ export default function Home() {
           <Link to="/school/resilience" className="rounded-lg bg-amber-300 px-5 py-3 font-bold text-slate-900 hover:bg-amber-200">Start the Resilience school</Link>
           <Link to="/school/dfir" className="rounded-lg border border-white/70 px-5 py-3 font-bold hover:bg-white/10">Enter the DFIR school</Link>
           <Link to="/sim" className="rounded-lg border border-white/70 bg-black px-5 py-3 font-bold text-white hover:bg-slate-900">Crisis Command</Link>
-          <Link to="/tools/tabletop" className="rounded-lg border border-white/70 px-5 py-3 font-bold hover:bg-white/10">Run a crisis drill</Link>
+          <Link to="/drill" className="rounded-lg border border-white/70 px-5 py-3 font-bold hover:bg-white/10">Today's drill</Link>
         </div>
       </section>
 
@@ -52,11 +52,25 @@ export default function Home() {
           <div>
             <h2 id="sim-h" className="text-2xl font-bold">Crisis Command — playable incident simulations</h2>
             <p className="rd-muted mt-1 max-w-3xl text-sm">
-              Six multi-phase crises — ransomware, region loss, the 72-hour breach clock, supplier collapse, a bad update at global scale, and the quiet leaver. Every call moves the clock, trust, budget and data integrity; every run ends with the reference play.
+              Nine multi-phase crises — ransomware, region loss, the 72-hour breach clock, supplier collapse, a bad update at global scale, the quiet leaver, a national blackout, a rogue AI agent, and the wiper that leaves nothing to ransom. Every call moves the clock, trust, budget and data integrity; every run ends with the reference play.
             </p>
           </div>
           <Link to="/sim" className="rounded-lg bg-indigo-600 px-5 py-3 font-bold text-white hover:bg-indigo-500">Take command</Link>
         </div>
+      </section>
+
+      {/* Daily drill + Field manual strip */}
+      <section className="grid gap-4 md:grid-cols-2" aria-label="Daily practice">
+        <Link to="/drill" className="rd-panel block p-6 hover:border-indigo-400">
+          <h2 className="text-xl font-extrabold">Daily drill</h2>
+          <p className="rd-muted mt-2 text-sm">Five questions a day, the same set worldwide, drawn from all {TOTAL_QUIZ}. Bank the result, keep the streak, let the compounding do the rest.</p>
+          <p className="mt-3 text-sm font-semibold text-indigo-300">Open today's five →</p>
+        </Link>
+        <Link to="/field" className="rd-panel block p-6 hover:border-indigo-400">
+          <h2 className="text-xl font-extrabold">Field manual</h2>
+          <p className="rd-muted mt-2 text-sm">Sixteen printable crisis cards for 3 a.m.: the ransomware first hour, the breach clock, region failover, holding statements, the exercise-in-90-minutes.</p>
+          <p className="mt-3 text-sm font-semibold text-indigo-300">Read the cards →</p>
+        </Link>
       </section>
 
       {/* Continue-learning strip */}

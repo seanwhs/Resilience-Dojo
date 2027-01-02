@@ -8,6 +8,8 @@ const NAV: { to: string; label: string }[] = [
   { to: '/school/resilience', label: 'Resilience' },
   { to: '/school/dfir', label: 'DFIR' },
   { to: '/sim', label: 'Crisis Command' },
+  { to: '/drill', label: 'Daily' },
+  { to: '/field', label: 'Field manual' },
   { to: '/advanced', label: 'Katas' },
   { to: '/tools', label: 'Tools' },
   { to: '/quiz', label: 'Quiz' },

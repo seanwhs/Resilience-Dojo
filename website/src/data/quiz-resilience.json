@@ -1,6 +1,6 @@
 {
- "version": 1,
- "title": "Resilience problem bank",
+ "version": 3,
+ "title": "Resilience quiz bank v3.0",
  "items": [
   {
    "id": "rz-found-01",
@@ -1572,6 +1572,916 @@
    ],
    "answerIndex": 0,
    "rationale": "Rushed failback risks split-brain writes; planned windows with reconciliation make the second move safe."
+  },
+  {
+   "id": "rz-deep-51",
+   "track": "resilience",
+   "topic": "CrowdStrike outage",
+   "question": "In the July 2024 CrowdStrike outage, what made the bad update so hard to stop once published?",
+   "options": [
+    "The sensor loaded the content file at boot, so hosts crash-looped before they could fetch the fix",
+    "The update disabled Windows Update, so hosts could not patch",
+    "The file encrypted hosts like ransomware",
+    "Microsoft revoked the signing certificate for the sensor"
+   ],
+   "answerIndex": 0,
+   "rationale": "Channel File 291 loaded at boot: affected machines crash-looped, so the corrected file published 78 minutes later could not reach them automatically."
+  },
+  {
+   "id": "rz-deep-52",
+   "track": "resilience",
+   "topic": "CrowdStrike outage",
+   "question": "Roughly how many Windows devices did Microsoft estimate were affected?",
+   "options": [
+    "8.5 thousand devices in the UK only",
+    "8.5 million — under 1% of the Windows fleet",
+    "850,000 devices — mostly home users",
+    "85 million — a third of the Windows fleet"
+   ],
+   "answerIndex": 1,
+   "rationale": "Microsoft estimated ~8.5 million devices; small as a fleet share, huge as a concentration of airlines, hospitals and banks."
+  },
+  {
+   "id": "rz-deep-53",
+   "track": "resilience",
+   "topic": "CrowdStrike outage",
+   "question": "Why did recovery time dwarf the fix time?",
+   "options": [
+    "Windows refused to boot from any disk afterwards",
+    "CrowdStrike could not identify which file was bad for days",
+    "The known workaround needed hands on keyboards for machines without remote access",
+    "The fix required purchasing new licences"
+   ],
+   "answerIndex": 2,
+   "rationale": "Deleting the bad file often required safe mode or WinPE — physical or console access to exactly the endpoints hardest to reach."
+  },
+  {
+   "id": "rz-deep-54",
+   "track": "resilience",
+   "topic": "CrowdStrike outage",
+   "question": "Parametrix estimated Fortune 500 direct losses at $5.4B. What share was insured?",
+   "options": [
+    "About 90% — insurance worked as designed",
+    "None — cyber policies exclude all outages",
+    "Half — split evenly between property and cyber policies",
+    "About 10–20% ($540M–$1.08B)"
+   ],
+   "answerIndex": 3,
+   "rationale": "Non-damage business interruption and thin contingent-BI wordings left most losses uninsured; 10–20% recovery was the market's stress test."
+  },
+  {
+   "id": "rz-deep-55",
+   "track": "resilience",
+   "topic": "CrowdStrike outage",
+   "question": "Which control would have most reduced a customer's blast radius from a vendor content update?",
+   "options": [
+    "A staged deployment hold — pin or defer non-critical content waves for 24 hours",
+    "Buying more endpoint licences",
+    "Disabling all endpoint agents",
+    "Lowering the endpoint agent's privileges to user mode"
+   ],
+   "answerIndex": 0,
+   "rationale": "A deliberate hold on non-critical vendor content converts a fleet-wide simultaneous deployment into a slow roll you can abort."
+  },
+  {
+   "id": "rz-deep-56",
+   "track": "resilience",
+   "topic": "CrowdStrike outage",
+   "question": "The same day, Microsoft suffered an Azure outage that broke its own status page and incident tooling. The lesson for responders is:",
+   "options": [
+    "Only vendors need incident tooling",
+    "Your comms and tooling must not share a failure domain with the incident",
+    "Cloud outages always accompany endpoint outages",
+    "Status pages are unnecessary"
+   ],
+   "answerIndex": 1,
+   "rationale": "Out-of-band comms and independent tooling are a design requirement: the responder's responder can fail too."
+  },
+  {
+   "id": "rz-deep-57",
+   "track": "resilience",
+   "topic": "CrowdStrike outage",
+   "question": "Which exercise best prepares an organisation for this failure class?",
+   "options": [
+    "A penetration test",
+    "A tabletop about a single database failing",
+    "A 'many systems down at once' exercise including endpoints you cannot reach remotely",
+    "A fire drill"
+   ],
+   "answerIndex": 2,
+   "rationale": "The novel property was simultaneity and unreachability — exercises must include branch, kiosk and field devices that cannot be remediated centrally."
+  },
+  {
+   "id": "rz-deep-58",
+   "track": "resilience",
+   "topic": "CrowdStrike outage",
+   "question": "What was the actual defect in the published update?",
+   "options": [
+    "A buffer overflow in the signed driver binary",
+    "A stolen code-signing key",
+    "A DNS hijack of the update server",
+    "A malformed interprocess-communication template in the content file"
+   ],
+   "answerIndex": 3,
+   "rationale": "CrowdStrike's RCA: the content validator missed a bad IPC template instance — a data defect, not a vulnerability in the signed binary."
+  },
+  {
+   "id": "rz-deep-59",
+   "track": "resilience",
+   "topic": "OT & ICS",
+   "question": "How does the OT priority stack differ from classic IT?",
+   "options": [
+    "Safety first, then availability; confidentiality ranks below both",
+    "Confidentiality first, exactly as in IT",
+    "Cost first, then security",
+    "Patch speed first"
+   ],
+   "answerIndex": 0,
+   "rationale": "In industrial control, a failed safety function outranks every other concern; data confidentiality sits lowest of the three."
+  },
+  {
+   "id": "rz-deep-60",
+   "track": "resilience",
+   "topic": "OT & ICS",
+   "question": "Why can't OT estates simply patch like IT?",
+   "options": [
+    "OT has no network connections",
+    "Processes run continuously for years and downtime itself is the hazard",
+    "OT vendors prohibit security",
+    "There are no vulnerabilities in PLCs"
+   ],
+   "answerIndex": 1,
+   "rationale": "A blast furnace or water plant cannot reboot monthly; interventions are engineered events, so compensating controls replace patch cadence."
+  },
+  {
+   "id": "rz-deep-61",
+   "track": "resilience",
+   "topic": "OT & ICS",
+   "question": "What is the Purdue model's core resilience contribution?",
+   "options": [
+    "A protocol for encrypting SCADA",
+    "A staffing model for control rooms",
+    "Levels and conduits that segment enterprise from process so blast radios stop at boundaries",
+    "A patch scheduling standard"
+   ],
+   "answerIndex": 2,
+   "rationale": "Purdue levels (0–5) with controlled conduits are the architecture that keeps a corporate breach from becoming a process incident."
+  },
+  {
+   "id": "rz-deep-62",
+   "track": "resilience",
+   "topic": "OT & ICS",
+   "question": "Colonial Pipeline (2021) shut its pipeline even though ransomware hit only IT systems. The core lesson is:",
+   "options": [
+    "OT systems must never connect to IT",
+    "Ransomware only affects pipelines",
+    "Paying ransoms restores operations",
+    "The cyber plan must answer 'is it safe to run?' before the incident, because IT compromise can force an OT shutdown"
+   ],
+   "answerIndex": 3,
+   "rationale": "A compromised IT estate can force an OT stoppage as a safety precaution — the run/not-run decision needs an engineered answer in advance."
+  },
+  {
+   "id": "rz-deep-63",
+   "track": "resilience",
+   "topic": "OT & ICS",
+   "question": "What did TRITON (2017) target that made it a landmark?",
+   "options": [
+    "A safety-instrumented system (SIS) — the layer designed to prevent explosions",
+    "A corporate email server",
+    "A wind-farm billing system",
+    "A smartphone app for engineers"
+   ],
+   "answerIndex": 0,
+   "rationale": "Attacking the safety controllers themselves showed adversaries aim to remove the last line of defence, not just disrupt production."
+  },
+  {
+   "id": "rz-deep-64",
+   "track": "resilience",
+   "topic": "OT & ICS",
+   "question": "What does the Stuxnet case teach about operator dashboards?",
+   "options": [
+    "Operators should trust alarms over physics",
+    "A compromised sensor can report nominal values while the process is being destroyed",
+    "Dashboards are always accurate",
+    "Air gaps are unbreakable"
+   ],
+   "answerIndex": 1,
+   "rationale": "Stuxnet spoofed readings while centrifuges tore themselves apart — independent verification of critical readings is a control, not paranoia."
+  },
+  {
+   "id": "rz-deep-65",
+   "track": "resilience",
+   "topic": "OT & ICS",
+   "question": "In an OT BIA, what is the right unit of analysis?",
+   "options": [
+    "The annual revenue by product",
+    "The number of network switches",
+    "The process function and its safety envelope — loops, controllers and the minimum safe run state",
+    "The Windows server inventory"
+   ],
+   "answerIndex": 2,
+   "rationale": "OT tiers process functions, not boxes; MAO is a physical envelope (pressures, levels, temperatures), not a revenue figure."
+  },
+  {
+   "id": "rz-deep-66",
+   "track": "resilience",
+   "topic": "OT & ICS",
+   "question": "What is the OT equivalent of a backup?",
+   "options": [
+    "A printed org chart",
+    "A second internet connection",
+    "More JSON exports",
+    "Versioned controller configurations, golden images, offline engineering workstations and cold-spare hardware"
+   ],
+   "answerIndex": 3,
+   "rationale": "OT recovery is re-commissioning: configurations, spares and a rehearsed sequence with an authority who can say 'safe to resume'."
+  },
+  {
+   "id": "rz-deep-67",
+   "track": "resilience",
+   "topic": "OT & ICS",
+   "question": "Which regulation family explicitly pulls energy, water and transport operators into resilience duties?",
+   "options": [
+    "NIS2 in the EU (with IEC 62443 and NIST SP 800-82 as the technical references)",
+    "GDPR",
+    "SOX",
+    "PCI DSS"
+   ],
+   "answerIndex": 0,
+   "rationale": "NIS2 names energy, transport, water and health as essential entities; IEC 62443/NIST 800-82 provide the control language."
+  },
+  {
+   "id": "rz-deep-68",
+   "track": "resilience",
+   "topic": "Cyber insurance",
+   "question": "What was the central dispute in Merck v ACE American (NotPetya)?",
+   "options": [
+    "Whether the NJ courts had jurisdiction over insurers",
+    "Whether a 'hostile or warlike action' exclusion in a property policy applied to a state-attributed cyberattack",
+    "Whether Merck had paid its premium",
+    "Whether NotPetya was ransomware"
+   ],
+   "answerIndex": 1,
+   "rationale": "Insurers invoked war exclusions; courts read them as drafted for kinetic war, and Merck settled a $1.4B dispute in January 2024."
+  },
+  {
+   "id": "rz-deep-69",
+   "track": "resilience",
+   "topic": "Cyber insurance",
+   "question": "How did the insurance market respond to the war-exclusion uncertainty?",
+   "options": [
+    "All cyber cover became unlimited",
+    "States were required to insure companies",
+    "Lloyd's mandated state-orchestrated cyberattack exclusions in standalone policies from March 2023",
+    "War exclusions were banned"
+   ],
+   "answerIndex": 2,
+   "rationale": "Market bulletin Y5381 replaced litigation risk with explicit exclusion: devastating state-backed attacks are excluded, ordinary cybercrime covered."
+  },
+  {
+   "id": "rz-deep-70",
+   "track": "resilience",
+   "topic": "Cyber insurance",
+   "question": "In the CrowdStrike outage, why were insured losses so low relative to $5.4B direct losses?",
+   "options": [
+    "Insurers went insolvent",
+    "Companies forgot to claim",
+    "The outage was excluded as an act of war",
+    "Most losses were non-damage business interruption with no malicious act, and dependent-supplier cover was thin"
+   ],
+   "answerIndex": 3,
+   "rationale": "No attacker means no 'malicious act'; property policies needed physical damage; contingent BI rarely named the security vendor as a supplier."
+  },
+  {
+   "id": "rz-deep-71",
+   "track": "resilience",
+   "topic": "Cyber insurance",
+   "question": "What is a contingent (non-damage) BI cover?",
+   "options": [
+    "Business interruption cover for outages at dependent suppliers, named or any, often with a waiting period in hours",
+    "Cover for employee travel disruption",
+    "A discount for multi-year policies",
+    "Cover that pays regardless of cause"
+   ],
+   "answerIndex": 0,
+   "rationale": "It pays for supplier-caused downtime — but only within its wording (named vs any suppliers) and after its waiting-period deductible."
+  },
+  {
+   "id": "rz-deep-72",
+   "track": "resilience",
+   "topic": "Cyber insurance",
+   "question": "Why do ransomware extortion clauses usually require pre-approval of payments?",
+   "options": [
+    "To let the FBI trace bitcoin",
+    "To keep the payment legal (sanctions screening), documented and reimbursable",
+    "To give insurers time to negotiate discounts",
+    "Because paying is always illegal"
+   ],
+   "answerIndex": 1,
+   "rationale": "Sanctions and AML law make unauthorised payments a legal hazard; pre-approval keeps the insurer's reimbursement promise enforceable."
+  },
+  {
+   "id": "rz-deep-73",
+   "track": "resilience",
+   "topic": "Cyber insurance",
+   "question": "How does underwriting treat a tested restore-assurance programme?",
+   "options": [
+    "As a red flag suggesting poor backups",
+    "As a substitute for MFA",
+    "As evidence that lowers pricing and keeps the account insurable",
+    "As irrelevant — only firewalls count"
+   ],
+   "answerIndex": 2,
+   "rationale": "Modern underwriters ask for evidence — MFA, EDR, immutable backups with tested restores; a funded restore programme is premium leverage."
+  },
+  {
+   "id": "rz-deep-74",
+   "track": "resilience",
+   "topic": "Cyber insurance",
+   "question": "The deepest lesson of the war-exclusion cases for resilience planning is:",
+   "options": [
+    "Buy bigger limits and stop engineering",
+    "Insurance replaces incident response",
+    "War exclusions never apply to cyber",
+    "Treat insurance as a liquidity tool, and engineer for fast recovery because systemic and state scenarios may not pay"
+   ],
+   "answerIndex": 3,
+   "rationale": "For the biggest scenarios the policy answer is often 'no' — recovery capability is the control that always pays out."
+  },
+  {
+   "id": "rz-deep-75",
+   "track": "resilience",
+   "topic": "Chaos engineering",
+   "question": "What is a steady-state hypothesis in chaos engineering?",
+   "options": [
+    "A measurable definition of 'normal' (throughput, error rate, latency) that the experiment expects to hold",
+    "A hypothesis that chaos is safe",
+    "A load test at 2x traffic",
+    "The on-call rota"
+   ],
+   "answerIndex": 0,
+   "rationale": "Without a measurable steady state you cannot tell broken from normal — the hypothesis is the experiment's pass/fail condition."
+  },
+  {
+   "id": "rz-deep-76",
+   "track": "resilience",
+   "topic": "Chaos engineering",
+   "question": "Where did the discipline originate?",
+   "options": [
+    "A university research lab",
+    "Netflix, after a 2008 database corruption — Chaos Monkey killed production instances on purpose",
+    "NASA mission control",
+    "The banking industry after a trading outage"
+   ],
+   "answerIndex": 1,
+   "rationale": "Netflix's bet: assume everything fails all the time, and prove it during working hours with a controlled blast radius."
+  },
+  {
+   "id": "rz-deep-77",
+   "track": "resilience",
+   "topic": "Chaos engineering",
+   "question": "How does a chaos experiment differ from a BC tabletop?",
+   "options": [
+    "It only runs in staging",
+    "It requires regulators",
+    "It tests systems automatically against a steady-state hypothesis; tabletops test people and plans",
+    "It is cheaper and replaces exercises"
+   ],
+   "answerIndex": 2,
+   "rationale": "Chaos proves technical tolerances (does the replica take over?); exercises prove human tolerances (does the team declare in time?)."
+  },
+  {
+   "id": "rz-deep-78",
+   "track": "resilience",
+   "topic": "Chaos engineering",
+   "question": "What is the correct way to control blast radius?",
+   "options": [
+    "Run on the largest production region first",
+    "Disable monitoring to avoid noise",
+    "Run every experiment continuously at full scope",
+    "Start with one instance or a canary cohort, and scale only after the smaller radius taught you something"
+   ],
+   "answerIndex": 3,
+   "rationale": "Blast-radius discipline — one instance, one region, one cohort — plus a tested one-button abort is what separates engineering from sabotage."
+  },
+  {
+   "id": "rz-deep-79",
+   "track": "resilience",
+   "topic": "Chaos engineering",
+   "question": "When is chaos engineering NOT appropriate?",
+   "options": [
+    "When steady-state metrics, tested abort paths and on-call ownership do not exist",
+    "During business hours",
+    "In any system older than five years",
+    "When regulators are watching"
+   ],
+   "answerIndex": 0,
+   "rationale": "Fault injection without observability and abort paths is uncontrolled sabotage — build the prerequisites first; that is chaos work too."
+  },
+  {
+   "id": "rz-deep-80",
+   "track": "resilience",
+   "topic": "Chaos engineering",
+   "question": "What is a GameDay?",
+   "options": [
+    "A release-freeze day",
+    "A structured session that injects a chosen failure while the team predicts, observes and records where prediction met reality",
+    "A sports event for engineers",
+    "A quarterly sales meeting"
+   ],
+   "answerIndex": 1,
+   "rationale": "GameDays turn failure into a scheduled learning event; the output is bugs and architecture changes, not blame."
+  },
+  {
+   "id": "rz-deep-81",
+   "track": "resilience",
+   "topic": "Chaos engineering",
+   "question": "Why do chaos experiments complement the exercise year rather than replace it?",
+   "options": [
+    "Because regulators ban chaos",
+    "Because only tabletops find bugs",
+    "Exercises prove decision-making, comms and plan currency — things fault injection cannot test",
+    "Because chaos is too expensive to run often"
+   ],
+   "answerIndex": 2,
+   "rationale": "Impact tolerances need both kinds of evidence: systems that fail safely, and people who decide well when they don't."
+  },
+  {
+   "id": "rz-found-07",
+   "track": "resilience",
+   "topic": "Foundations",
+   "question": "Your CEO asks for 'the recovery time'. What is the professionally correct answer?",
+   "options": [
+    "A set of targets by service tier (RTO, RPO, MTPD), each with measured capability, not one number",
+    "Four hours",
+    "Whatever the backup vendor promises",
+    "It depends on the weather"
+   ],
+   "answerIndex": 0,
+   "rationale": "Recovery is a portfolio of tiered targets with evidence behind each; a single company-wide number is almost always fiction."
+  },
+  {
+   "id": "rz-found-08",
+   "track": "resilience",
+   "topic": "Foundations",
+   "question": "Which question distinguishes business continuity from disaster recovery most cleanly?",
+   "options": [
+    "Which vendor do we call first?",
+    "Can we keep serving customers while systems are down? (BC) vs can we restore the systems? (DR)",
+    "Who pays for the incident?",
+    "Is the incident cyber or physical?"
+   ],
+   "answerIndex": 1,
+   "rationale": "BC is about the service surviving disruption (workarounds, people, places); DR is about restoring the technology that supports it."
+  },
+  {
+   "id": "rz-found-09",
+   "track": "resilience",
+   "topic": "Foundations",
+   "question": "What is the 'buffer rule' connecting RTO, WRT and MTPD?",
+   "options": [
+    "WRT replaces MTPD for small outages",
+    "MTPD is always 24 hours",
+    "RTO + WRT must fit inside MTPD with margin — if recovery plus work recovery exceeds tolerance, the plan fails",
+    "RTO must equal RPO"
+   ],
+   "answerIndex": 2,
+   "rationale": "Recovery time plus the work-recovery backlog must sit inside maximum tolerance, or the service fails even when the systems return."
+  },
+  {
+   "id": "rz-bia-06",
+   "track": "resilience",
+   "topic": "BIA",
+   "question": "During a BIA interview, the process owner says 'we can survive a week'. Your best follow-up is:",
+   "options": [
+    "Accept the number and move on",
+    "Double it for safety",
+    "Ask the CFO instead",
+    "'Walk me through day three' — probe dependencies, workarounds, backlog and who decides what is acceptable"
+   ],
+   "answerIndex": 3,
+   "rationale": "Narrative probing surfaces hidden dependencies and the difference between aspirational and actual tolerance."
+  },
+  {
+   "id": "rz-bia-07",
+   "track": "resilience",
+   "topic": "BIA",
+   "question": "Why map dependencies during the BIA rather than after an incident?",
+   "options": [
+    "Because impact over time for one process is arithmetic that silently assumes its upstream services survive",
+    "Because auditors require Visio diagrams",
+    "Because dependencies only matter for cloud",
+    "To assign blame in advance"
+   ],
+   "answerIndex": 0,
+   "rationale": "Every impact timeline quietly presumes inputs keep flowing; unmapped dependencies make the tier a guess dressed as analysis."
+  },
+  {
+   "id": "rz-cont-06",
+   "track": "resilience",
+   "topic": "Continuity",
+   "question": "A workaround is only a control when…",
+   "options": [
+    "the vendor suggests it",
+    "it is pre-agreed, documented, trained and has an owner and entry criteria",
+    "someone once did it in an emergency",
+    "it is mentioned in an email thread"
+   ],
+   "answerIndex": 1,
+   "rationale": "Improvisation under pressure is not continuity; the workaround must exist before the incident with triggers and limits."
+  },
+  {
+   "id": "rz-cont-07",
+   "track": "resilience",
+   "topic": "Continuity",
+   "question": "What belongs in a continuity plan's trigger section?",
+   "options": [
+    "A full disaster-recovery runbook",
+    "Everyone's mobile numbers only",
+    "The pre-agreed conditions under which the plan activates, and who declares",
+    "The company's founding story"
+   ],
+   "answerIndex": 2,
+   "rationale": "Triggers convert an ambiguous situation into a decision: who sees what, who declares, and what happens in the first 15 minutes."
+  },
+  {
+   "id": "rz-rec-08",
+   "track": "resilience",
+   "topic": "Recovery",
+   "question": "What does the '1' in 3-2-1-1-0 represent?",
+   "options": [
+    "One restore per year minimum",
+    "One backup administrator",
+    "One cloud region",
+    "One copy offline, immutable or otherwise out of reach of stolen credentials"
+   ],
+   "answerIndex": 3,
+   "rationale": "The first 1 is the copy ransomware cannot delete — immutability or air gap; the second is zero errors in restore verification."
+  },
+  {
+   "id": "rz-rec-09",
+   "track": "resilience",
+   "topic": "Recovery",
+   "question": "A pilot-light DR pattern differs from warm standby because…",
+   "options": [
+    "only minimal core services run continuously; the rest is provisioned on declaration",
+    "it costs more than active-active",
+    "it replicates every write in real time",
+    "it requires no testing"
+   ],
+   "answerIndex": 0,
+   "rationale": "Pilot light keeps the igniter warm (data, identity, minimal core) and builds the rest when declared — cheaper, slower, still tested."
+  },
+  {
+   "id": "rz-rec-10",
+   "track": "resilience",
+   "topic": "Recovery",
+   "question": "During failback, the most common data-loss mistake is:",
+   "options": [
+    "using the same DNS provider",
+    "failing back before reconciling writes that accumulated on the standby",
+    "running the failback at night",
+    "notifying customers"
+   ],
+   "answerIndex": 1,
+   "rationale": "Split-brain reconciliation before failback is the discipline; rushing back to the primary is how lost writes become permanent."
+  },
+  {
+   "id": "rz-cloud-05",
+   "track": "resilience",
+   "topic": "Cloud",
+   "question": "What does 'shared responsibility' mean for YOUR resilience in SaaS?",
+   "options": [
+    "You own the provider's data centre power",
+    "Nothing — SaaS needs no plans",
+    "The provider runs the platform; availability, data exports, access controls and exit plans remain your problem",
+    "The provider owns all resilience outcomes"
+   ],
+   "answerIndex": 2,
+   "rationale": "The provider keeps the lights on; your continuity (workarounds, exports, dependency mapping) is never included in the subscription."
+  },
+  {
+   "id": "rz-cloud-06",
+   "track": "resilience",
+   "topic": "Cloud",
+   "question": "Multi-region replication is NOT a backup because…",
+   "options": [
+    "replication is slower than backup",
+    "backups cannot exist in the cloud",
+    "regions are immutable",
+    "replication faithfully copies corruption and deletion to every replica"
+   ],
+   "answerIndex": 3,
+   "rationale": "Replication solves availability, not recoverability — only point-in-time, immutable copies let you go back before the mistake."
+  },
+  {
+   "id": "rz-cloud-07",
+   "track": "resilience",
+   "topic": "Cloud",
+   "question": "What is the value of a chaos experiment against your cloud DR design?",
+   "options": [
+    "It proves the failover actually works and the standby actually holds, before production finds out",
+    "It reduces your cloud bill",
+    "It replaces the DR runbook",
+    "It satisfies no requirement"
+   ],
+   "answerIndex": 0,
+   "rationale": "Untested failover is a diagram. Injection (kill an instance, drain a zone) is how the design earns the claim."
+  },
+  {
+   "id": "rz-cyber-06",
+   "track": "resilience",
+   "topic": "Cyber",
+   "question": "Why must ransomware restores go to a clean room rather than straight to production?",
+   "options": [
+    "Insurers require it as marketing",
+    "Backups and the network may still hold the intruder; clean-room restore and scanning prevents re-encryption",
+    "Clean rooms are faster",
+    "Production disks are full"
+   ],
+   "answerIndex": 1,
+   "rationale": "The clean-room rule is evidence-led: restore, scan, verify integrity and only then reconnect — re-encryption during restore is a known failure."
+  },
+  {
+   "id": "rz-cyber-07",
+   "track": "resilience",
+   "topic": "Cyber",
+   "question": "During a cyber incident, what does the BC/DR side own that IR does not?",
+   "options": [
+    "Negotiating with the attacker",
+    "Writing the malware report",
+    "Keeping the business running: workarounds, manual processes, customer commitments and backlog plans",
+    "Attribution of the attacker"
+   ],
+   "answerIndex": 2,
+   "rationale": "IR contains and investigates; continuity keeps the service alive around the incident — two disciplines, one bridge, distinct skills."
+  },
+  {
+   "id": "rz-sup-04",
+   "track": "resilience",
+   "topic": "Supply chain",
+   "question": "What makes a 'fourth party' assessment worth doing?",
+   "options": [
+    "Fourth parties are legally liable to you",
+    "It is aBox-ticking exercise",
+    "Only regulators require it",
+    "Your supplier's supplier is invisible in contracts but inherits your incidents — concentration hides there"
+   ],
+   "answerIndex": 3,
+   "rationale": "DORA's register pushes subcontracting visibility to the fourth party because chains, not vendors, carry systemic risk."
+  },
+  {
+   "id": "rz-sup-05",
+   "track": "resilience",
+   "topic": "Supply chain",
+   "question": "An exit plan for a critical SaaS supplier must include…",
+   "options": [
+    "data export formats and cadence, alternate provider, integration re-work effort and a named owner",
+    "the salesperson's contact details",
+    "a promise never to leave",
+    "nothing — exit is theoretical"
+   ],
+   "answerIndex": 0,
+   "rationale": "Exit plans are rehearsed artefacts: exports you have actually restored elsewhere, and an effort estimate someone owns."
+  },
+  {
+   "id": "rz-sup-06",
+   "track": "resilience",
+   "topic": "Supply chain",
+   "question": "A supplier refuses to share recovery evidence after their outage. Your strongest contractual lever is usually:",
+   "options": [
+    "hoping their next uptime post is accurate",
+    "incident-notification and audit clauses negotiated at signature — invoked now, not at renewal",
+    "a bad review",
+    "withholding coffee privileges"
+   ],
+   "answerIndex": 1,
+   "rationale": "The audit/notification rights you negotiated are the mechanism; 'trust us' is not evidence of recovery."
+  },
+  {
+   "id": "rz-test-05",
+   "track": "resilience",
+   "topic": "Testing",
+   "question": "What distinguishes a full-interruption test from a parallel test?",
+   "options": [
+    "Parallel tests are illegal",
+    "There is no difference",
+    "Full interruption actually moves production to the alternate path; parallel runs both without switching",
+    "Full interruption is only theoretical"
+   ],
+   "answerIndex": 2,
+   "rationale": "The ladder climbs from walkthrough to structured walkthrough to simulation to parallel to full interruption — risk and realism rising together."
+  },
+  {
+   "id": "rz-test-06",
+   "track": "resilience",
+   "topic": "Testing",
+   "question": "The most valuable output of an exercise is…",
+   "options": [
+    "a 60-page report",
+    "a photo for the intranet",
+    "a passing score",
+    "a short list of owned, dated plan changes"
+   ],
+   "answerIndex": 3,
+   "rationale": "Exercises exist to change plans; five owned actions beat a shelf-report that nobody reads."
+  },
+  {
+   "id": "rz-test-07",
+   "track": "resilience",
+   "topic": "Testing",
+   "question": "Why keep exercises blameless?",
+   "options": [
+    "Because people report honestly only when the plan, not the person, is on trial",
+    "Because HR requires it",
+    "To avoid overtime payments",
+    "Because blame improves memory"
+   ],
+   "answerIndex": 0,
+   "rationale": "Blame ends information flow; the second incident is always caused by the thing nobody reported in the first one."
+  },
+  {
+   "id": "rz-metrics-05",
+   "track": "resilience",
+   "topic": "Metrics",
+   "question": "Which metric pair best indicates real resilience (rather than plan quality)?",
+   "options": [
+    "Training hours completed",
+    "Measured restore success rate and time-to-restore from actual tests",
+    "Number of pages in the plan",
+    "Number of tools purchased"
+   ],
+   "answerIndex": 1,
+   "rationale": "Behaviour-changing metrics measure what the organisation can do, not what it owns; test results are the honest signal."
+  },
+  {
+   "id": "rz-metrics-06",
+   "track": "resilience",
+   "topic": "Metrics",
+   "question": "Reporting to the board, what does an honest resilience dashboard include?",
+   "options": [
+    "Only incidents that made the news",
+    "Vendor SLA percentages",
+    "Target vs measured capability per tier, gaps with owners, and the exercises that found them",
+    "A green RAG for everything"
+   ],
+   "answerIndex": 2,
+   "rationale": "Boards need the delta between claimed and measured — plus who owns closing it — or the dashboard becomes theatre."
+  },
+  {
+   "id": "rz-reg-07",
+   "track": "resilience",
+   "topic": "Regulation",
+   "question": "Impact tolerances (as used in UK operational resilience) require firms to…",
+   "options": [
+    "report all incidents within 24 hours regardless of severity",
+    "keep data for seven years",
+    "hire a resilience officer only",
+    "set maximum tolerable disruption for important business services and show they can stay within them in severe-but-plausible scenarios"
+   ],
+   "answerIndex": 3,
+   "rationale": "Tolerances make resilience testable: define the tolerance, map vulnerabilities, test to the scenario, remediate to the standard."
+  },
+  {
+   "id": "rz-reg-08",
+   "track": "resilience",
+   "topic": "Regulation",
+   "question": "Which statement about ISO 22301 is most accurate?",
+   "options": [
+    "It certifies a management system for business continuity — evidence of process, not of outcome",
+    "It guarantees recovery in 4 hours",
+    "It is legally binding in the EU",
+    "It replaces incident response"
+   ],
+   "answerIndex": 0,
+   "rationale": "ISO 22301 shows the BC management system exists and operates; it does not certify that any specific recovery will succeed."
+  },
+  {
+   "id": "rz-reg-09",
+   "track": "resilience",
+   "topic": "Regulation",
+   "question": "NIS2's most consequential change for management boards is:",
+   "options": [
+    "a single EU-wide fine cap",
+    "personal accountability of management bodies for risk-management measures and training",
+    "a ban on outsourcing",
+    "mandatory bug bounties"
+   ],
+   "answerIndex": 1,
+   "rationale": "NIS2 makes governance personally accountable — training obligations and approval of measures sit with the board itself."
+  },
+  {
+   "id": "rz-people-04",
+   "track": "resilience",
+   "topic": "People",
+   "question": "During a prolonged incident, what protects the response team most?",
+   "options": [
+    "Letting volunteers work unbounded",
+    "Removing all documentation duties",
+    "Enforced shift rotation with handovers and a battle rhythm, so decisions stay sharp",
+    "Free pizza"
+   ],
+   "answerIndex": 2,
+   "rationale": "Fatigue is a safety and quality hazard; rota, handover and rhythm are the controls that keep hour 20 as disciplined as hour 2."
+  },
+  {
+   "id": "rz-people-05",
+   "track": "resilience",
+   "topic": "People",
+   "question": "A key engineer resigns mid-year. Which control limits the knowledge loss?",
+   "options": [
+    "Counter-offers for everyone",
+    "Banning resignations",
+    "Recording all meetings",
+    "Bus-factor tracking per Tier-1 system with a handover gate in the leaver process"
+   ],
+   "answerIndex": 3,
+   "rationale": "The gate — runbook exists, deputy did a supervised run — converts knowledge from personal to organisational before the last day."
+  },
+  {
+   "id": "rz-case-05",
+   "track": "resilience",
+   "topic": "Cases",
+   "question": "What made the 2024 CrowdStrike event a concentration-risk case rather than a normal outage?",
+   "options": [
+    "One vendor's content pipeline reached thousands of organisations simultaneously, with recovery bounded by physical access",
+    "It was the largest DDoS ever",
+    "It only affected banks",
+    "It was caused by a state actor"
+   ],
+   "answerIndex": 0,
+   "rationale": "The arithmetic of concentration: low per-vendor failure probability × enormous shared blast radius when the concentrated one fails."
+  },
+  {
+   "id": "rz-case-06",
+   "track": "resilience",
+   "topic": "Cases",
+   "question": "The OVHcloud 2021 fire taught which backup lesson?",
+   "options": [
+    "Backups in the same data centre are fine",
+    "Sites burn: keep recovery copies in a different failure domain, with offers of help that were actually testable",
+    "Fire suppression always works",
+    "Cloud is unsafe and must be avoided"
+   ],
+   "answerIndex": 1,
+   "rationale": "Customers who kept backups in the same facility lost both at once — failure-domain separation is the control, not brand trust."
+  },
+  {
+   "id": "rz-report-07",
+   "track": "resilience",
+   "topic": "Incident reporting",
+   "question": "The GDPR 72-hour clock starts when…",
+   "options": [
+    "the board approves",
+    "the forensic report is complete",
+    "the organisation becomes aware of a suspected personal-data breach — not at confirmation",
+    "the attacker is identified"
+   ],
+   "answerIndex": 2,
+   "rationale": "Awareness starts the clock; initial notification may be partial and staged, which is why the assessment starts immediately with counsel."
+  },
+  {
+   "id": "rz-report-08",
+   "track": "resilience",
+   "topic": "Incident reporting",
+   "question": "Under DORA, classification of an ICT incident must happen…",
+   "options": [
+    "only after the incident closes",
+    "only for ransomware",
+    "annually in aggregate",
+    "at defined thresholds with staged reporting — initial, intermediate, final — to the competent authority"
+   ],
+   "answerIndex": 3,
+   "rationale": "DORA's cadence is staged and threshold-driven; classification criteria must exist before the incident and be exercised."
+  },
+  {
+   "id": "rz-reg-10",
+   "track": "resilience",
+   "topic": "DORA",
+   "question": "Which entities does DORA's third-party pillar reach beyond EU financial entities?",
+   "options": [
+    "Nobody outside banking",
+    "ICT third-party providers serving EU financial entities, wherever they are located",
+    "Only EU-domiciled companies",
+    "Only cloud providers over €1B revenue"
+   ],
+   "answerIndex": 1,
+   "rationale": "Contractual audit rights, incident notification and possible EU oversight extend to critical providers globally."
+  },
+  {
+   "id": "rz-reg-11",
+   "track": "resilience",
+   "topic": "DORA",
+   "question": "What is the register of information's practical purpose?",
+   "options": [
+    "A HR register",
+    "An optional annex never inspected",
+    "A reconcilable map of all ICT contractual arrangements — including subcontracting chains — that supervisors can aggregate system-wide",
+    "A marketing list of ICT vendors"
+   ],
+   "answerIndex": 2,
+   "rationale": "It is the systemic dependency map: if yours cannot answer 'which critical services stand on this provider?', the pillar cannot be evidenced."
   }
  ]
 }

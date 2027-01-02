@@ -5,9 +5,11 @@ import { TRACKS, TRACK_IDS } from '../data/tracks';
 import { BELTS, SENSEI_XP, beltFor } from '../data/belts';
 import { TOOLS } from '../data/tools';
 import { SCENARIOS } from '../data/tabletop';
+import { SIMS } from '../data/sims';
 import glossary from '../data/glossary.json';
 import { useProgress } from '../state/progress';
 import { topicStats } from '../lib/stats';
+import { dayKey, streakFrom, lastNDays } from '../lib/drill';
 import { Badge, BeltBadge, Button, Card, Progress, SectionTitle, Stat } from '../components/ui';
 
 /** Belt dashboard: XP, per-school completion, quiz mastery, exports. */
@@ -20,6 +22,7 @@ export default function ProgressPage() {
   const quizAnswered = Object.keys(state.quiz).length;
   const quizCorrect = Object.values(state.quiz).filter((q) => q.correct).length;
   const knownCards = Object.keys(state.flash).length;
+  const streak = streakFrom(state.daily, dayKey(new Date()));
 
   const exportJson = () => {
     const payload = JSON.stringify({ ...state, exportedAt: new Date().toISOString() }, null, 2);
@@ -75,12 +78,36 @@ export default function ProgressPage() {
         </ol>
       </Card>
 
-      <div className="mb-6 grid gap-3 sm:grid-cols-4">
+      <div className="mb-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
         <Stat value={`${Object.keys(state.lessons).length}/${totalLessons}`} label="lessons complete" />
         <Stat value={`${quizCorrect}/${ALL_QUESTIONS.length}`} label="quiz correct (first try tracked)" />
-        <Stat value={`${Object.keys(state.drills).length}/${SCENARIOS.length}`} label="drills run" />
+        <Stat value={`${Object.keys(state.drills).length}/${SCENARIOS.length + SIMS.length}`} label="drills & sims run" />
         <Stat value={`${knownCards}/${glossary.terms.length}`} label="flashcards known" />
       </div>
+
+      <Card className="mb-6">
+        <div className="flex flex-wrap items-center gap-6">
+          <div>
+            <p className="rd-muted text-xs uppercase tracking-wide">Daily drill</p>
+            <p className="text-2xl font-extrabold">
+              {streak.count}-day streak {streak.best > 0 && <span className="rd-muted text-sm font-normal">(best {streak.best})</span>}
+            </p>
+            <p className="rd-muted mt-1 text-xs">{Object.keys(state.daily).length} daily drills banked all-time</p>
+          </div>
+          <div className="flex gap-1" aria-hidden="true">
+            {lastNDays(state.daily, 14).map((d) => (
+              <span
+                key={d.key}
+                title={`${d.key}${d.done ? `: ${d.done.score}/${d.done.total}` : ' — no drill'}`}
+                className={`h-6 w-6 rounded ${d.done ? 'bg-emerald-600' : 'border border-[color:var(--rd-line)]'}`}
+              />
+            ))}
+          </div>
+          <Link to="/drill" className="ml-auto rounded-lg border border-[color:var(--rd-line)] px-4 py-2 text-sm font-semibold hover:border-indigo-400">
+            {state.daily[dayKey(new Date())] ? 'Review today' : 'Run today’s drill'}
+          </Link>
+        </div>
+      </Card>
 
       <div className="grid gap-4 lg:grid-cols-2">
         {TRACK_IDS.map((t) => {

@@ -34,12 +34,14 @@ export interface DojoState {
   flash: Record<string, string>;
   /** tool id -> first deliberate use */
   tools: Record<string, string>;
+  /** day key (YYYY-MM-DD) -> daily drill result; powers the streak */
+  daily: Record<string, { score: number; total: number }>;
   readiness: { at: string; score: number } | null;
   updatedAt: string;
 }
 
 export function emptyState(): DojoState {
-  return { version: 2, xp: 0, lessons: {}, quiz: {}, topics: {}, drills: {}, flash: {}, tools: {}, readiness: null, updatedAt: new Date(0).toISOString() };
+  return { version: 2, xp: 0, lessons: {}, quiz: {}, topics: {}, drills: {}, flash: {}, tools: {}, daily: {}, readiness: null, updatedAt: new Date(0).toISOString() };
 }
 
 const now = () => new Date().toISOString();
@@ -59,6 +61,7 @@ function load(): DojoState {
           drills: p.drills ?? {},
           flash: p.flash ?? {},
           tools: p.tools ?? {},
+          daily: validateDaily(p.daily),
           readiness: p.readiness ?? null,
           updatedAt: p.updatedAt ?? now(),
         };
@@ -100,6 +103,26 @@ function migrateLegacy(): DojoState {
   return state;
 }
 
+/**
+ * Shape-validate the daily drill map: every value must be {score, total}
+ * numbers. A malformed stored value (old save, hand-edited, corrupted) must
+ * never crash a second visit — it is dropped, not trusted.
+ */
+function validateDaily(raw: unknown): Record<string, { score: number; total: number }> {
+  const out: Record<string, { score: number; total: number }> = {};
+  if (raw && typeof raw === 'object') {
+    for (const [k, v] of Object.entries(raw as Record<string, unknown>)) {
+      if (v && typeof v === 'object') {
+        const r = v as { score?: unknown; total?: unknown };
+        if (typeof r.score === 'number' && Number.isFinite(r.score) && typeof r.total === 'number' && Number.isFinite(r.total)) {
+          out[k] = { score: r.score, total: r.total };
+        }
+      }
+    }
+  }
+  return out;
+}
+
 function persist(state: DojoState): DojoState {
   const next = { ...state, updatedAt: now() };
   try {
@@ -120,6 +143,7 @@ interface Ctx {
   awardDrill: (id: string, poor: number) => void;
   awardFlash: (term: string) => void;
   awardTool: (id: string) => void;
+  awardDaily: (dayKey: string, score: number, total: number) => void;
   submitReadiness: (answers: number[]) => void;
   reset: () => void;
   theme: 'dark' | 'light';
@@ -211,6 +235,11 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
         award(XP.tool, 'tool used', (s) => {
           if (mark(s, 'tools', id) === null) return null;
           return { ...s, tools: { ...s.tools, [id]: now() } };
+        }),
+      awardDaily: (dayKey, score, total) =>
+        award(XP.daily, `daily drill ${score}/${total}`, (s) => {
+          if (mark(s, 'daily', dayKey) === null) return null;
+          return { ...s, daily: { ...s.daily, [dayKey]: { score, total } } };
         }),
       submitReadiness: (answers) =>
         award(XP.readiness, 'readiness check', (s) => ({

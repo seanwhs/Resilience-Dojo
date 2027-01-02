@@ -21,7 +21,7 @@ export const BELTS: Belt[] = [
 /** Honorary rank once XP approaches the practical ceiling of the curriculum. */
 export const SENSEI_XP = 3200;
 
-/** XP awarded once per achievement. Budget below sums to ~3.3k across the site. */
+/** XP awarded once per achievement. Budget below sums to ~3.6k across the site. */
 export const XP = {
   lesson: 30,        // mark a lesson complete
   quizCorrect: 15,   // first correct answer per question
@@ -30,6 +30,7 @@ export const XP = {
   readiness: 30,     // submit the readiness check
   flashKnown: 5,     // mark a flashcard as known
   tool: 10,          // first deliberate use of a tool
+  daily: 25,         // finish the Daily Drill (once per day)
 } as const;
 
 export function beltFor(xp: number): { belt: Belt; index: number; next: Belt | null; progress: number } {

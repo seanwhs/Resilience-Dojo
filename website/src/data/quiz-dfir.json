@@ -1,6 +1,6 @@
 {
- "version": 1,
- "title": "DFIR problem bank",
+ "version": 3,
+ "title": "DFIR quiz bank v3.0",
  "items": [
   {
    "id": "q-m01-1",
@@ -1653,6 +1653,874 @@
    ],
    "answerIndex": 1,
    "rationale": "Coverage is a practice, not a purchase: every source of findings feeds tuned detections."
+  },
+  {
+   "id": "q-m01-4",
+   "track": "dfir",
+   "topic": "Module 01",
+   "question": "Which evidence source most reliably ties a human to keyboard actions on a shared workstation?",
+   "options": [
+    "Interactive logon events correlated with process-creation artifacts and shellbags",
+    "The workstation's purchase invoice",
+    "Antivirus quarantine timestamps alone",
+    "The user's calendar entries"
+   ],
+   "answerIndex": 0,
+   "rationale": "Logons alone prove presence; correlating 4624 with 4688/Prefetch and shellbag folder activity is what ties identity to action."
+  },
+  {
+   "id": "q-m01-5",
+   "track": "dfir",
+   "topic": "Module 01",
+   "question": "A stakeholder asks why you keep both a forensics image AND the original disk. The best justification is:",
+   "options": [
+    "Duplicate storage doubles insurance claims",
+    "The original is the evidence; the image is the working copy — verification depends on comparing against the source",
+    "Images corrupt after 30 days",
+    "The original must stay in the server rack for performance"
+   ],
+   "answerIndex": 1,
+   "rationale": "Evidence discipline: hash the original, work on the image, and the comparison is what makes the analysis verifiable."
+  },
+  {
+   "id": "q-m02-4",
+   "track": "dfir",
+   "topic": "Module 02",
+   "question": "A file's size on disk is 0 bytes but its content is recoverable. Where is the data most likely?",
+   "options": [
+    "In the MFT only — content never survives deletion",
+    "In the Windows event log",
+    "In unallocated clusters after deletion, findable by carving",
+    "In the file's cloud version history"
+   ],
+   "answerIndex": 2,
+   "rationale": "Deletion marks MFT entries free but often leaves cluster content untouched — carving recovers it."
+  },
+  {
+   "id": "q-m02-5",
+   "track": "dfir",
+   "topic": "Module 02",
+   "question": "Which filesystem feature records small file data inside the MFT record itself?",
+   "options": [
+    "FAT12 root directory",
+    "ext4 inode tables",
+    "The Windows recycle bin",
+    "NTFS resident data (MFT-record attributes for tiny files)"
+   ],
+   "answerIndex": 3,
+   "rationale": "Resident NTFS attributes keep tiny files wholly inside $MFT — a favourite hiding-and-recovery spot."
+  },
+  {
+   "id": "q-m03-4",
+   "track": "dfir",
+   "topic": "Module 03",
+   "question": "Why image a drive with a hardware write blocker where possible?",
+   "options": [
+    "It guarantees the source is never mutated, which software blocking alone cannot prove in court",
+    "It doubles transfer speed always",
+    "It encrypts the image",
+    "It converts the disk to read-only permanently"
+   ],
+   "answerIndex": 0,
+   "rationale": "The blocker is the hardware guarantee that no write reached the source — the cleanest answer to chain-of-custody challenges."
+  },
+  {
+   "id": "q-m03-5",
+   "track": "dfir",
+   "topic": "Module 03",
+   "question": "Order of volatility: which comes FIRST when you arrive at a live compromised server?",
+   "options": [
+    "Copy the whole disk with robocopy",
+    "Capture RAM (and cloud/SaaS audit logs where applicable)",
+    "Pull the power cord",
+    "Run chkdsk"
+   ],
+   "answerIndex": 1,
+   "rationale": "Volatile order: memory first, then network state, then disk. Pulling power destroys the richest evidence and risks corruption."
+  },
+  {
+   "id": "q-m04-4",
+   "track": "dfir",
+   "topic": "Module 04",
+   "question": "Which Windows artifact best indicates that a program was actually EXECUTED (not merely present)?",
+   "options": [
+    "A shortcut (.lnk) on the desktop",
+    "A stale installer log",
+    "Prefetch / AmCache execution artifacts for that binary",
+    "The binary existing in Program Files"
+   ],
+   "answerIndex": 2,
+   "rationale": "Prefetch records executions; presence alone proves nothing. AmCache corroborates with install/run traces."
+  },
+  {
+   "id": "q-m04-5",
+   "track": "dfir",
+   "topic": "Module 04",
+   "question": "A suspect's shellbags show deep navigation into an unusual folder weeks before the incident. Shellbags record:",
+   "options": [
+    "File contents",
+    "Registry hive backups",
+    "Network packet metadata",
+    "Folder browsing activity and view settings — evidence of knowledge of the path"
+   ],
+   "answerIndex": 3,
+   "rationale": "Shellbags prove a user browsed into folders (even deleted ones) — knowledge of a location, not content."
+  },
+  {
+   "id": "q-m05-4",
+   "track": "dfir",
+   "topic": "Module 05",
+   "question": "Anti-forensics: an attacker sets a file's Modified time to 2010 but the MFT entry's FN created time is 2026. This mismatch is:",
+   "options": [
+    "Timestomping evidence — SI vs FN comparison is the classic detection",
+    "Proof the file is legitimate",
+    "A timezone conversion issue",
+    "Normal NTFS behaviour"
+   ],
+   "answerIndex": 0,
+   "rationale": "$STANDARD_INFORMATION vs $FILE_NAME mismatch exposes timestomping (T1070.006); NTFS keeps both clocks."
+  },
+  {
+   "id": "q-m05-5",
+   "track": "dfir",
+   "topic": "Module 05",
+   "question": "File carving succeeds on unallocated space because:",
+   "options": [
+    "The MFT retains everything",
+    "Signatures (magic bytes) mark file starts/ends even after index structures are gone",
+    "Unallocated space is compressed",
+    "Deleted files are encrypted"
+   ],
+   "answerIndex": 1,
+   "rationale": "Carving reads raw clusters and reassembles by header/footer signatures — no filesystem metadata required."
+  },
+  {
+   "id": "q-m06-4",
+   "track": "dfir",
+   "topic": "Module 06",
+   "question": "In Autopsy, ingest modules run in sequence. The right first module for an unknown pendrive image is:",
+   "options": [
+    "Timeline only",
+    "Photo carving exclusively",
+    "Recent activity + file type identification (triage) before keyword and hash-artefact modules",
+    "The reporting module"
+   ],
+   "answerIndex": 2,
+   "rationale": "Triage modules map what exists; targeted modules (keywords, hashes) then run against a known estate."
+  },
+  {
+   "id": "q-m06-5",
+   "track": "dfir",
+   "topic": "Module 06",
+   "question": "A hash-set hit in Autopsy tells you a file:",
+   "options": [
+    "Contains malware",
+    "Was modified recently",
+    "Is encrypted",
+    "Matches a known reference set (known-bad or known-good) exactly"
+   ],
+   "answerIndex": 3,
+   "rationale": "Hash sets are exact-match lookups against curated known-bad/known-good collections — corroboration, not verdict."
+  },
+  {
+   "id": "q-m07-4",
+   "track": "dfir",
+   "topic": "Module 07",
+   "question": "Why is RAM imaging done BEFORE pulling the disk in most incidents?",
+   "options": [
+    "Memory holds running processes, injected code, encryption keys and network state that exist nowhere on disk",
+    "RAM is cheaper to store",
+    "Disks are always encrypted",
+    "Legal rules forbid disk images"
+   ],
+   "answerIndex": 0,
+   "rationale": "Volatility 3 analysis of a capture finds injection, hooks and live connections — evidence unavailable after power-off."
+  },
+  {
+   "id": "q-m07-5",
+   "track": "dfir",
+   "topic": "Module 07",
+   "question": "Volatility's malfind plugin flags:",
+   "options": [
+    "Browser history gaps",
+    "Injected code in process memory (unbacked executable regions)",
+    "Large files on disk",
+    "Corrupt MFT entries"
+   ],
+   "answerIndex": 1,
+   "rationale": "malfind highlights VAD regions with execute permissions lacking file backing — a classic injection signal."
+  },
+  {
+   "id": "q-m08-4",
+   "track": "dfir",
+   "topic": "Module 08",
+   "question": "Network forensics: NetFlow records give you:",
+   "options": [
+    "File contents of transfers",
+    "Endpoint process names",
+    "Who talked to whom, when, how much — without packet contents",
+    "Full TLS decryption"
+   ],
+   "answerIndex": 2,
+   "rationale": "Flow metadata maps conversations and volumes; content needs PCAP or proxy logs."
+  },
+  {
+   "id": "q-m08-5",
+   "track": "dfir",
+   "topic": "Module 08",
+   "question": "A TLS-encrypted C2 channel is best correlated with:",
+   "options": [
+    "Reading plaintext payloads directly",
+    "The victim's wallpaper",
+    "DHCP lease logs alone",
+    "JA3/TLS fingerprints, SNI names, and beacon timing regularity in flow data"
+   ],
+   "answerIndex": 3,
+   "rationale": "You cannot read the payload, but handshake fingerprints, SNI and periodic beacons identify the channel."
+  },
+  {
+   "id": "q-m09-4",
+   "track": "dfir",
+   "topic": "Module 09",
+   "question": "MITRE ATT&CK's main value to a DFIR team is:",
+   "options": [
+    "A shared language mapping observed behaviours to techniques for scoping and detection",
+    "A malware zoo with hashes",
+    "A legal framework",
+    "A substitute for evidence"
+   ],
+   "answerIndex": 0,
+   "rationale": "ATT&CK turns artifacts into technique coverage — how you brief, scope and build detections."
+  },
+  {
+   "id": "q-m09-5",
+   "track": "dfir",
+   "topic": "Module 09",
+   "question": "Which artifact pair most strongly evidences lateral movement via SMB?",
+   "options": [
+    "Wi-Fi association logs",
+    "4624 type-3 logons with 5140/5145 share access on the target",
+    "Browser downloads",
+    "USB insertion events"
+   ],
+   "answerIndex": 1,
+   "rationale": "Type-3 network logons plus share-access events are the SMB fingerprint; match source workstations and accounts."
+  },
+  {
+   "id": "q-m10-4",
+   "track": "dfir",
+   "topic": "Module 10",
+   "question": "A phishing email's most reliable technical indicators are:",
+   "options": [
+    "The font of the logo",
+    "The recipient's job title",
+    "Authentication results (SPF/DKIM/DMARC), sending infrastructure and the true link target",
+    "The subject line's urgency"
+   ],
+   "answerIndex": 2,
+   "rationale": "Headers are evidence: authentication failures, first-seen domains and displayed-vs-actual URLs carry the case."
+  },
+  {
+   "id": "q-m10-5",
+   "track": "dfir",
+   "topic": "Module 10",
+   "question": "For a seized Android phone, the FIRST acquisition decision is:",
+   "options": [
+    "Install a screen recorder",
+    "Root the phone immediately",
+    "Call the carrier",
+    "Choose the acquisition level (logical/backup/file-system/physical) against lock state and risk of remote wipe"
+   ],
+   "answerIndex": 3,
+   "rationale": "Acquisition level determines everything downstream; airplane mode/Faraday handling comes before choice of method."
+  },
+  {
+   "id": "q-m11-4",
+   "track": "dfir",
+   "topic": "Module 11",
+   "question": "EDR telemetry's biggest forensic advantage over AV is:",
+   "options": [
+    "It records process trees, script blocks and network context — the behaviour, not just the verdict",
+    "It never generates false positives",
+    "It replaces disk forensics entirely",
+    "It works without any agent"
+   ],
+   "answerIndex": 0,
+   "rationale": "Telemetry gives sequence and context (who spawned what, which script block ran) — the story AV summaries lack."
+  },
+  {
+   "id": "q-m11-5",
+   "track": "dfir",
+   "topic": "Module 11",
+   "question": "A custom detection rule should be promoted to production only after:",
+   "options": [
+    "The vendor ships it",
+    "Validation against historical telemetry and a canary deployment with measured false-positive rate",
+    "One engineer approves it",
+    "It fires at least once"
+   ],
+   "answerIndex": 1,
+   "rationale": "Detection engineering is software engineering: backtest, canary, measure FP rate, then fleet."
+  },
+  {
+   "id": "q-m12-4",
+   "track": "dfir",
+   "topic": "Module 12",
+   "question": "The 'attacker at the help desk' cases of 2025 showed which control matters most for privileged resets?",
+   "options": [
+    "More antivirus",
+    "Faster ticket resolution targets",
+    "Out-of-band identity verification and a cooling-off rule for privileged access changes",
+    "Longer passwords"
+   ],
+   "answerIndex": 2,
+   "rationale": "Scattered Spider defeats urgency with procedure: separate-channel verification plus a mandatory delay beats every phish script."
+  },
+  {
+   "id": "q-m12-5",
+   "track": "dfir",
+   "topic": "Module 12",
+   "question": "A DFIR report written for legal proceedings must above all:",
+   "options": [
+    "Be as short as possible",
+    "Name the attacker's nationality",
+    "Include the analyst's opinion of the client",
+    "Separate observed fact from interpretation, with evidence trails for every claim"
+   ],
+   "answerIndex": 3,
+   "rationale": "Findings survive scrutiny when facts, methods and interpretations are explicitly separated and reproducible."
+  },
+  {
+   "id": "q-x11-1",
+   "track": "dfir",
+   "topic": "Deep: Ransomware",
+   "question": "Ransomware attackers typically delete Volume Shadow Copies using:",
+   "options": [
+    "vssadmin delete shadows /all — visible in USN Journal and Sysmon even if Security logs are cleared",
+    "Windows Disk Management",
+    "A normal reboot",
+    "Renaming the C: drive"
+   ],
+   "answerIndex": 0,
+   "rationale": "T1490 Inhibit System Recovery: the command leaves traces in USN/EDB and Sysmon 1 events that survive log clearing."
+  },
+  {
+   "id": "q-x11-2",
+   "track": "dfir",
+   "topic": "Deep: Ransomware",
+   "question": "Before encryption, modern double-extortion operators usually:",
+   "options": [
+    "Change all user passwords",
+    "Exfiltrate data for leverage — staged archives, rclone or direct cloud uploads in flow logs",
+    "Email the CEO an apology",
+    "Reboot all servers"
+   ],
+   "answerIndex": 1,
+   "rationale": "Exfiltration precedes encryption because the data's value dies once you know; look for multi-GB flows to novel ASNs."
+  },
+  {
+   "id": "q-x11-3",
+   "track": "dfir",
+   "topic": "Deep: Ransomware",
+   "question": "A $MFT analysis shows tens of thousands of renames to a new extension within 20 minutes. This indicates:",
+   "options": [
+    "Defragmentation",
+    "User file copying",
+    "The encryption event — use its bounds to define the pre-encryption investigation window",
+    "A Windows update"
+   ],
+   "answerIndex": 2,
+   "rationale": "Bulk rename bursts are the filesystem's receipt of encryption; everything BEFORE the burst is the real investigation."
+  },
+  {
+   "id": "q-x11-4",
+   "track": "dfir",
+   "topic": "Deep: Ransomware",
+   "question": "Which log pair best evidences hands-on-keyboard credential dumping on a domain controller?",
+   "options": [
+    "DNS query logs",
+    "Browser history",
+    "Print spooler events",
+    "Sysmon 10 (LSASS access) plus 4662/4769 anomalies for replication abuse"
+   ],
+   "answerIndex": 3,
+   "rationale": "LSASS handle requests (Sysmon EID 10) with dsrtk/dcsync-style directory-replication activity is the dumping signature."
+  },
+  {
+   "id": "q-x11-5",
+   "track": "dfir",
+   "topic": "Deep: Ransomware",
+   "question": "The safest containment choice when encryption is actively spreading is:",
+   "options": [
+    "Network-isolate affected hosts while keeping them powered to preserve memory evidence",
+    "Immediate power-off of the whole estate",
+    "Restart into safe mode",
+    "Unplug the backup server"
+   ],
+   "answerIndex": 0,
+   "rationale": "Isolation stops spread; powering off destroys RAM evidence and risks mid-write corruption of databases."
+  },
+  {
+   "id": "q-x11-6",
+   "track": "dfir",
+   "topic": "Deep: Ransomware",
+   "question": "Which artifact most reliably reveals the INITIAL ACCESS vector weeks earlier?",
+   "options": [
+    "Recent USB insertions",
+    "Mail trace plus browser/proxy history around the first anomalous successful sign-in",
+    "The ransom note's language",
+    "The wallpaper image"
+   ],
+   "answerIndex": 1,
+   "rationale": "Walk back from the first anomalous sign-in: mail traces, proxy logs and sign-in events usually expose the entry path."
+  },
+  {
+   "id": "q-x11-7",
+   "track": "dfir",
+   "topic": "Deep: Ransomware",
+   "question": "Ransom notes dropped in directories are useful primarily as:",
+   "options": [
+    "Encryption keys",
+    "Antivirus signatures",
+    "Timeline anchors and group attribution hints — never as the sole identification",
+    "Legal proof of payment obligation"
+   ],
+   "answerIndex": 2,
+   "rationale": "Notes anchor the encryption start time and hint at the brand; attribution needs behavioural corroboration."
+  },
+  {
+   "id": "q-x11-8",
+   "track": "dfir",
+   "topic": "Deep: Ransomware",
+   "question": "Why should responders snapshot hypervisors before rebuilding guests?",
+   "options": [
+    "Snapshots are cheaper than backups",
+    "Guests refuse to rebuild without them",
+    "Insurers mandate snapshots",
+    "The management plane controls every guest and its state is evidence of the intrusion path"
+   ],
+   "answerIndex": 3,
+   "rationale": "Hypervisor compromise (as in the 2025 retail wave) is the crown-jewel event; snapshot before you touch anything."
+  },
+  {
+   "id": "q-x11-9",
+   "track": "dfir",
+   "topic": "Deep: Ransomware",
+   "question": "Which control defeats shadow-copy deletion and backup targeting?",
+   "options": [
+    "Immutable, off-domain backups with restoration tested under a separate credential set",
+    "Faster CPUs",
+    "A second antivirus",
+    "Disabling Sysmon"
+   ],
+   "answerIndex": 0,
+   "rationale": "The 3-2-1-1-0 answer: attackers target the recovery path first; immutability plus separation is the counter."
+  },
+  {
+   "id": "q-x11-10",
+   "track": "dfir",
+   "topic": "Deep: Ransomware",
+   "question": "Post-incident, timestomped files are detected by:",
+   "options": [
+    "Checking the recycle bin",
+    "Comparing $STANDARD_INFORMATION with $FILE_NAME timestamps in the MFT",
+    "Running chkdsk",
+    "Sorting files by size"
+   ],
+   "answerIndex": 1,
+   "rationale": "SI is user-settable, FN is kernel-maintained; divergence is the timestomping tell."
+  },
+  {
+   "id": "q-x11-11",
+   "track": "dfir",
+   "topic": "Deep: Ransomware",
+   "question": "Extortion messages after a destructive wiper event are typically:",
+   "options": [
+    "Government notices",
+    "Insurance requirements",
+    "Fraud riding the outage — no decrypter can exist because data was destroyed, not encrypted",
+    "Legitimate decryption offers"
+   ],
+   "answerIndex": 2,
+   "rationale": "Wipers destroy; there is nothing to decrypt. Payment funds the next attack and recovers nothing."
+  },
+  {
+   "id": "q-x11-12",
+   "track": "dfir",
+   "topic": "Deep: Ransomware",
+   "question": "The strongest scoping artifact for 'did data leave?' is:",
+   "options": [
+    "The ransom note's claims",
+    "The encrypted file count",
+    "The attacker's press leak",
+    "Proxy/firewall flow volumes to novel infrastructure, matched against staging-archive creation times"
+   ],
+   "answerIndex": 3,
+   "rationale": "Correlate exfil-capable flows with the staging timeline — attacker claims are marketing, flows are evidence."
+  },
+  {
+   "id": "q-x12-1",
+   "track": "dfir",
+   "topic": "Deep: Mobile",
+   "question": "Mobile 'logical acquisition' extracts:",
+   "options": [
+    "Data via device APIs (backups, app databases accessible without raw storage access)",
+    "Raw encrypted flash blocks",
+    "The SIM PIN",
+    "Baseband firmware"
+   ],
+   "answerIndex": 0,
+   "rationale": "Logical = what the OS will share: backups and accessible app data — fast, safe, incomplete."
+  },
+  {
+   "id": "q-x12-2",
+   "track": "dfir",
+   "topic": "Deep: Mobile",
+   "question": "Physical acquisition of modern iPhones is generally:",
+   "options": [
+    "Identical to Android physical acquisition",
+    "Infeasible or highly restricted due to hardware encryption and secure boot",
+    "A routine ADB command",
+    "Done over Wi-Fi"
+   ],
+   "answerIndex": 1,
+   "rationale": "FileVault-class hardware encryption and secure enclaves make full physical acquisition of modern iOS a specialist's game."
+  },
+  {
+   "id": "q-x12-3",
+   "track": "dfir",
+   "topic": "Deep: Mobile",
+   "question": "Android physical acquisition typically requires:",
+   "options": [
+    "A factory reset first",
+    "The Google account password",
+    "Root/custom recovery (or exploits) to read raw /data partitions",
+    "Only a USB cable"
+   ],
+   "answerIndex": 2,
+   "rationale": "Raw /data is permission-protected; root, recovery modes or bootloader exploits unlock it — with evidence-risk tradeoffs."
+  },
+  {
+   "id": "q-x12-4",
+   "track": "dfir",
+   "topic": "Deep: Mobile",
+   "question": "Which iOS artifact best evidences the user's locations over time?",
+   "options": [
+    "The lock screen wallpaper",
+    "Battery logs",
+    "Ringtones",
+    "Significant locations / location services caches (where legally obtainable), plus app-specific location data"
+   ],
+   "answerIndex": 3,
+   "rationale": "iOS caches location history under system services; access is gated and must be handled within legal authority."
+  },
+  {
+   "id": "q-x12-5",
+   "track": "dfir",
+   "topic": "Deep: Mobile",
+   "question": "Message evidence on WhatsApp differs from SMS because:",
+   "options": [
+    "WhatsApp stores message databases locally with E2E encryption in transit; backups may hold more than the device shows",
+    "WhatsApp leaves no local artifacts",
+    "SMS is end-to-end encrypted",
+    "Both are identical"
+   ],
+   "answerIndex": 0,
+   "rationale": "Cloud backups (Google/iCloud) can contain message history beyond what remains on device — and are a separate legal target."
+  },
+  {
+   "id": "q-x12-6",
+   "track": "dfir",
+   "topic": "Deep: Mobile",
+   "question": "A Faraday bag is used during mobile seizure to:",
+   "options": [
+    "Block fingerprint readers",
+    "Prevent remote wipe, lockout or data changes over the network",
+    "Keep the phone warm",
+    "Charge it safely"
+   ],
+   "answerIndex": 1,
+   "rationale": "Isolation first: a live phone can be wiped remotely; isolation preserves the state you found."
+  },
+  {
+   "id": "q-x12-7",
+   "track": "dfir",
+   "topic": "Deep: Mobile",
+   "question": "Deleted photos often survive on mobile devices because:",
+   "options": [
+    "The camera writes twice",
+    "Deletion is impossible on iOS",
+    "Storage marking is logical; content persists until overwritten and databases keep traces",
+    "Photos are backed up by default everywhere"
+   ],
+   "answerIndex": 2,
+   "rationale": "Mobile filesystems and media databases retain freed content — carving and database recovery both apply."
+  },
+  {
+   "id": "q-x12-8",
+   "track": "dfir",
+   "topic": "Deep: Mobile",
+   "question": "Which evidence best places a phone's OWNER at a location (not just the phone)?",
+   "options": [
+    "The phone's serial number",
+    "The case colour",
+    "Signal strength alone",
+    "Correlation of device location data with authentication events, app usage and biometric unlock records"
+   ],
+   "answerIndex": 3,
+   "rationale": "Device-location ties the handset to a place; linking to the person needs usage and unlock correlation."
+  },
+  {
+   "id": "q-x12-9",
+   "track": "dfir",
+   "topic": "Deep: Mobile",
+   "question": "iOS file-system acquisition via checkm8-class exploits is limited to:",
+   "options": [
+    "Specific vulnerable chip generations — newer devices need different (or no) raw-access paths",
+    "All iPhones equally",
+    "Only iPads",
+    "Only jailbroken devices bought used"
+   ],
+   "answerIndex": 0,
+   "rationale": "BootROM vulnerabilities affect defined chip sets; Apple patches forward — device model determines the method."
+  },
+  {
+   "id": "q-x12-10",
+   "track": "dfir",
+   "topic": "Deep: Mobile",
+   "question": "Chain of custody for mobile devices adds which consideration beyond disks?",
+   "options": [
+    "Cases must be photographed",
+    "Live devices change state (sync, battery, remote wipe) — every interaction must be logged and minimised",
+    "Phones cannot be hashed",
+    "SIMs are illegal to seize"
+   ],
+   "answerIndex": 1,
+   "rationale": "Evidence volatility applies twice over: the device is alive and self-modifying, so handling discipline is stricter."
+  },
+  {
+   "id": "q-x01-11",
+   "track": "dfir",
+   "topic": "Deep: Evidence",
+   "question": "An investigator notices the $LogFile shows an incomplete transaction. $LogFile's forensic value is:",
+   "options": [
+    "Browser passwords",
+    "Only error codes",
+    "Journaling metadata that can reveal writes/deletes around an event, including brief content fragments",
+    "User documents"
+   ],
+   "answerIndex": 2,
+   "rationale": "NTFS journaling records metadata transactions; fragments can corroborate file activity around a moment in time."
+  },
+  {
+   "id": "q-x01-12",
+   "track": "dfir",
+   "topic": "Deep: Evidence",
+   "question": "Evidence of a USB device previously attached is most strongly found in:",
+   "options": [
+    "The desktop wallpaper",
+    "The MFT alone",
+    "Prefetch of explorer.exe",
+    "Registry USBSTOR entries plus setupapi.dev.log and EDR device events"
+   ],
+   "answerIndex": 3,
+   "rationale": "USBSTOR serials, setupapi install logs and modern device-control telemetry are the standard USB provenance trio."
+  },
+  {
+   "id": "q-x01-13",
+   "track": "dfir",
+   "topic": "Deep: Evidence",
+   "question": "The best defence of your acquisition process in court is:",
+   "options": [
+    "Documented tooling, hashes at every transfer, and a complete chain-of-custody record",
+    "A confident demeanour",
+    "The vendor's brochure",
+    "A verbal assurance"
+   ],
+   "answerIndex": 0,
+   "rationale": "Admissibility rides on process: reproducible tools, verifiable hashes, unbroken custody."
+  },
+  {
+   "id": "q-x01-14",
+   "track": "dfir",
+   "topic": "Deep: Evidence",
+   "question": "Which cloud-source evidence most often contradicts a suspect's alibi?",
+   "options": [
+    "Calendar colours",
+    "Sign-in and token-grant logs with IP/ASN and device fingerprints",
+    "The suspect's social media likes",
+    "The weather"
+   ],
+   "answerIndex": 1,
+   "rationale": "Identity-provider logs are the cloud's event log: where, when, from what device — signed by the provider."
+  },
+  {
+   "id": "q-x02-11",
+   "track": "dfir",
+   "topic": "Deep: Cloud",
+   "question": "A SaaS tenant's 'audit log' is best treated as:",
+   "options": [
+    "A substitute for warrants",
+    "Immutable forever",
+    "Provider-signed evidence with limited retention — export early, verify scope, and keep the export hashed",
+    "Marketing material"
+   ],
+   "answerIndex": 2,
+   "rationale": "Retention windows and scope limits make early export a rule, not a preference."
+  },
+  {
+   "id": "q-x02-12",
+   "track": "dfir",
+   "topic": "Deep: Cloud",
+   "question": "Serverless/container forensics differs from VM forensics because:",
+   "options": [
+    "There is never any evidence",
+    "Only the vendor may investigate",
+    "File systems are permanent",
+    "Instances are ephemeral and orchestration state matters — capture logs, snapshots and control-plane records fast"
+   ],
+   "answerIndex": 3,
+   "rationale": "Ephemerality shifts emphasis to control-plane logs and scheduled snapshots before reaping deletes the crime scene."
+  },
+  {
+   "id": "q-x02-13",
+   "track": "dfir",
+   "topic": "Deep: Cloud",
+   "question": "Cross-region evidence requests to a provider are shaped primarily by:",
+   "options": [
+    "The provider's legal-process requirements and data-residency rules — plan timing into the investigation",
+    "Your local disk speed",
+    "The provider's logo",
+    "Nothing — data arrives instantly"
+   ],
+   "answerIndex": 0,
+   "rationale": "Legal process and residency govern access; investigations must budget for provider timelines."
+  },
+  {
+   "id": "q-x03-11",
+   "track": "dfir",
+   "topic": "Deep: Memory",
+   "question": "A memory capture shows a process with an executable region not backed by any file. This suggests:",
+   "options": [
+    "Insufficient RAM",
+    "Code injection (shellcode or reflective loading)",
+    "A healthy idle process",
+    "A disk error"
+   ],
+   "answerIndex": 1,
+   "rationale": "Unbacked executable VAD regions are the injection signature malfind surfaces."
+  },
+  {
+   "id": "q-x03-12",
+   "track": "dfir",
+   "topic": "Deep: Memory",
+   "question": "Which memory artifact best survives a wiper that wiped the disk?",
+   "options": [
+    "The recycle bin",
+    "The pagefile only",
+    "The RAM capture taken while hosts were still powered",
+    "The MFT copy"
+   ],
+   "answerIndex": 2,
+   "rationale": "Memory is the last witness on wiped systems: process, network and key material exist only there."
+  },
+  {
+   "id": "q-x03-13",
+   "track": "dfir",
+   "topic": "Deep: Memory",
+   "question": "Volatility 3's plugin model means analysts should:",
+   "options": [
+    "Trust a single plugin's verdict",
+    "Avoid version control",
+    "Skip symbol tables",
+    "Run a layered triage (processes, handles, network, injection) rather than one plugin"
+   ],
+   "answerIndex": 3,
+   "rationale": "Memory analysis is corroboration across plugins; single-plugin conclusions are fragile."
+  },
+  {
+   "id": "q-x04-11",
+   "track": "dfir",
+   "topic": "Deep: Identity",
+   "question": "Passkeys change phishing economics because:",
+   "options": [
+    "They are bound to origin — a lookalike domain cannot harvest a usable credential",
+    "They are easier to guess",
+    "They work over SMS",
+    "They remove MFA"
+   ],
+   "answerIndex": 0,
+   "rationale": "Origin binding makes credential-phishing the wrong attack; adversaries pivot to session theft and help-desk fraud."
+  },
+  {
+   "id": "q-x04-12",
+   "track": "dfir",
+   "topic": "Deep: Identity",
+   "question": "An AiTM phishing kit defeats classic MFA by:",
+   "options": [
+    "Calling the user's manager",
+    "Proxying the real login and stealing the session cookie after MFA completes",
+    "Guessing passwords faster",
+    "Breaking the TLS protocol"
+   ],
+   "answerIndex": 1,
+   "rationale": "The adversary-in-the-middle relay completes real MFA and captures the session — token theft, not factor theft."
+  },
+  {
+   "id": "q-x04-13",
+   "track": "dfir",
+   "topic": "Deep: Identity",
+   "question": "The strongest response to AiTM session theft is:",
+   "options": [
+    "Monthly password rotation",
+    "Security-awareness posters",
+    "Phishing-resistant factors (FIDO2/passkeys) plus token-binding and session-revocation tooling",
+    "Longer SMS codes"
+   ],
+   "answerIndex": 2,
+   "rationale": "You cannot phish a passkey for a different origin; session controls close the relay's harvest."
+  },
+  {
+   "id": "q-x05-13",
+   "track": "dfir",
+   "topic": "Deep: ATT&CK",
+   "question": "Mapping an incident to ATT&CK techniques primarily helps you:",
+   "options": [
+    "Prosecute the attacker",
+    "Skip evidence collection",
+    "Name the malware author",
+    "Scope the intrusion, brief stakeholders and target detections with a shared vocabulary"
+   ],
+   "answerIndex": 3,
+   "rationale": "Technique coverage is communication and detection engineering, not attribution."
+  },
+  {
+   "id": "q-x05-14",
+   "track": "dfir",
+   "topic": "Deep: ATT&CK",
+   "question": "T1078 (Valid Accounts) appears in most modern intrusions because:",
+   "options": [
+    "Operators prefer legitimate credentials over exploits — they are quieter and harder to distinguish",
+    "It is a malware family",
+    "Firewalls block T1078 by default",
+    "Valid accounts log themselves"
+   ],
+   "answerIndex": 0,
+   "rationale": "Bought or phished credentials behave like their owners; behavioural baselines matter more than signature matching."
+  },
+  {
+   "id": "q-x05-15",
+   "track": "dfir",
+   "topic": "Deep: ATT&CK",
+   "question": "Which ATT&CK data source pairs best with detection of Lateral Movement (T1021)?",
+   "options": [
+    "Keyboard layout",
+    "Authentication logs correlated with process and network-connection telemetry",
+    "Wallpaper images",
+    "CPU temperature"
+   ],
+   "answerIndex": 1,
+   "rationale": "Movement leaves a cross-host trail: logons, spawned services and connections — three sources, one story."
   }
  ]
 }

@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 
 export interface SearchEntry {
-  type: 'lesson' | 'glossary' | 'tool' | 'quiz';
+  type: 'lesson' | 'glossary' | 'tool' | 'quiz' | 'sim' | 'field';
   track?: string;
   slug?: string;
   path: string;

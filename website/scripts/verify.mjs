@@ -24,9 +24,11 @@ const banks = [
   ['dfir', path.join(root, 'src', 'data', 'quiz-dfir.json')],
 ];
 const ids = new Set();
+let quizTotal = 0;
 for (const [name, p] of banks) {
   const bank = loadJson(p);
   if (!Array.isArray(bank.items) || bank.items.length === 0) fail(`${name}: empty bank`);
+  quizTotal += bank.items.length;
   for (const q of bank.items) {
     if (!q.id || ids.has(q.id)) fail(`${name}: missing/duplicate id ${q.id}`);
     ids.add(q.id);
@@ -37,6 +39,8 @@ for (const [name, p] of banks) {
   }
   ok(`${name}: ${bank.items.length} items valid`);
 }
+if (quizTotal < 360) fail(`quiz bank: expected ≥360 merged questions, found ${quizTotal}`);
+else ok(`quiz bank: ${quizTotal} merged questions ≥ 360 gate`);
 
 // ---------- glossary ----------
 section('Glossary');
@@ -47,7 +51,35 @@ for (const t of glossary.terms) {
   if (gterms.has(t.term.toLowerCase())) fail(`glossary: duplicate term ${t.term}`);
   gterms.add(t.term.toLowerCase());
 }
-ok(`glossary: ${glossary.terms.length} unique terms`);
+if (glossary.terms.length < 170) fail(`glossary: expected ≥170 terms, found ${glossary.terms.length}`);
+else ok(`glossary: ${glossary.terms.length} unique terms ≥ 170 gate`);
+
+// ---------- field manual cards ----------
+section('Field manual');
+const fieldDir = path.join(root, 'public', 'content', 'field');
+if (!fs.existsSync(fieldDir)) {
+  fail('field manual: public/content/field missing');
+} else {
+  const cards = fs.readdirSync(fieldDir).filter((f) => f.endsWith('.md'));
+  if (cards.length < 16) fail(`field manual: expected ≥16 cards, found ${cards.length}`);
+  else ok(`field manual: ${cards.length} cards ≥ 16 gate`);
+  for (const f of cards) {
+    const md = fs.readFileSync(path.join(fieldDir, f), 'utf8');
+    if (!/^#\s+Field card/.test(md)) fail(`field manual: ${f} missing "Field card" H1`);
+    if (md.length < 800) fail(`field manual: ${f} too thin`);
+  }
+  ok('field manual: every card titled and substantial');
+}
+
+// ---------- katas ----------
+section('Advanced katas');
+const katas = loadJson(path.join(root, 'src', 'data', 'advanced.json'));
+if (!Array.isArray(katas) || katas.length < 14) fail(`katas: expected ≥14, found ${katas?.length}`);
+else ok(`katas: ${katas.length} ≥ 14 gate`);
+for (const k of katas) {
+  if (!Array.isArray(k.options) || k.options.length < 2) fail(`kata "${k.title}": needs ≥2 options`);
+  if (!Array.isArray(k.drill) || k.drill.length < 3) fail(`kata "${k.title}": needs ≥3 drill steps`);
+}
 
 // ---------- content ↔ curriculum integrity ----------
 section('Content ↔ curriculum');
@@ -83,7 +115,7 @@ ok(`curriculum extras: ${extrasOk}/${extraSlugs.length} markdown files resolved`
 const simsSrc = fs.readFileSync(path.join(root, 'src', 'data', 'sims.ts'), 'utf8');
 const simIds = [...simsSrc.matchAll(/"id":\s*"(sim-[^"]+)"/g)].map((m) => m[1]);
 if (new Set(simIds).size !== simIds.length) fail('sims: duplicate ids');
-if (simIds.length < 4) fail('sims: expected at least 4 simulations');
+if (simIds.length < 9) fail(`sims: expected at least 9 simulations, found ${simIds.length}`);
 const bestMarks = (simsSrc.match(/"best":\s*true/g) ?? []).length;
 const stepCount = (simsSrc.match(/"inject":/g) ?? []).length;
 if (bestMarks !== stepCount) fail(`sims: ${stepCount} steps but ${bestMarks} best-call marks — every step needs exactly one`);

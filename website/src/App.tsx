@@ -28,6 +28,8 @@ import { StrategyTool } from './tools/Strategy';
 import { IocTool } from './tools/Ioc';
 import { CustodyTool } from './tools/Custody';
 import SimPage from './pages/Sim';
+import Drill from './pages/Drill';
+import Field, { FieldCardPage } from './pages/Field';
 
 export default function App() {
   return (
@@ -39,6 +41,9 @@ export default function App() {
           <Route path="/school/dfir" element={<Track track="dfir" />} />
           <Route path="/learn/:track/*" element={<Lesson />} />
           <Route path="/sim" element={<SimPage />} />
+          <Route path="/drill" element={<Drill />} />
+          <Route path="/field" element={<Field />} />
+          <Route path="/field/:slug" element={<FieldCardPage />} />
           <Route path="/tools" element={<Tools />} />
           <Route path="/tools/timeline" element={<TimelineTool />} />
           <Route path="/tools/bia-tool" element={<BiaTool />} />

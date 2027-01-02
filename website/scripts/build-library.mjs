@@ -107,7 +107,18 @@ try {
 }
 for (const t of glossary.terms) addEntry('glossary', t.track, t.term, '/glossary', t.term, t.def);
 addEntry('tool', 'both', 'advanced', '/advanced', 'Advanced katas', 'advanced expert correlated failure identity recovery impact tolerance integrity forensics incident command');
+addEntry('tool', 'both', 'drill', '/drill', 'Daily drill', 'daily drill five questions streak daily practice deterministic');
+addEntry('tool', 'both', 'field', '/field', 'Field manual', 'field manual crisis cards printable one-pager ransomware first hour breach clock failover holding statement exercise');
 for (const t of toolsDefs) addEntry('tool', t.track, t.id, t.path, t.title, t.blurb);
+// Field manual cards — indexed from their markdown so titles and bodies are searchable.
+const fieldDir = path.join(contentDir, 'field');
+if (fs.existsSync(fieldDir)) {
+  for (const f of fs.readdirSync(fieldDir).filter((f) => f.endsWith('.md')).sort()) {
+    const slug = f.replace(/\.md$/, '');
+    const md = readMd(path.join(fieldDir, f));
+    addEntry('field', 'both', slug, `/field/${slug}`, firstH1(md).replace(/^Field card — /, ''), md.slice(0, 3000));
+  }
+}
 for (const q of [...quizRes.items, ...quizDfir.items]) addEntry('quiz', q.track, q.id, '/quiz', q.question.slice(0, 80), q.topic);
 
 fs.writeFileSync(path.join(contentDir, 'search-index.json'), JSON.stringify(search) + '\n');

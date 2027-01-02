@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-31T10:10:47.396Z",
+ "generatedAt": "2027-01-02T13:10:14.699Z",
  "tracks": {
   "resilience": [
    {
@@ -55,6 +55,12 @@
     "title": "Modern operational resilience",
     "words": 591,
     "minutes": 3
+   },
+   {
+    "slug": "ot-ics",
+    "title": "OT, ICS & physical process",
+    "words": 949,
+    "minutes": 5
    },
    {
     "slug": "playbooks",
@@ -251,16 +257,40 @@
     "minutes": 4
    },
    {
+    "slug": "resilience-deep/chaos-engineering",
+    "title": "Deep dive — Chaos engineering: testing resilience the way SRE does",
+    "words": 978,
+    "minutes": 5
+   },
+   {
     "slug": "resilience-deep/concentration",
     "title": "Deep dive — Concentration risk",
     "words": 637,
     "minutes": 3
    },
    {
+    "slug": "resilience-deep/crowdstrike-outage",
+    "title": "Deep dive — The CrowdStrike outage: anatomy of the day the world rebooted",
+    "words": 1013,
+    "minutes": 5
+   },
+   {
+    "slug": "resilience-deep/cyber-insurance",
+    "title": "Deep dive — Cyber insurance and the war-exclusion problem",
+    "words": 965,
+    "minutes": 5
+   },
+   {
     "slug": "resilience-deep/dora",
     "title": "Deep dive — DORA in depth",
     "words": 782,
     "minutes": 4
+   },
+   {
+    "slug": "resilience-deep/ot-ics",
+    "title": "Deep dive — OT, ICS and the resilience of physical process",
+    "words": 1040,
+    "minutes": 5
    },
    {
     "slug": "resilience-deep/ransomware-economics",
@@ -293,6 +323,12 @@
     "title": "Deep dive — Memory forensics in practice",
     "words": 497,
     "minutes": 2
+   },
+   {
+    "slug": "dfir-deep/ransomware-anatomy",
+    "title": "Deep dive — Anatomy of a ransomware intrusion, told by its artifacts",
+    "words": 1058,
+    "minutes": 5
    },
    {
     "slug": "dfir-deep/scattered-spider",

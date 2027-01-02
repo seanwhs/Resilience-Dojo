@@ -509,6 +509,366 @@
    "term": "Threat hunting",
    "def": "Hypothesis-driven search for hidden compromise in telemetry, before alerts fire. Hunts feed detections; detections feed hunts.",
    "track": "dfir"
+  },
+  {
+   "term": "Purdue model",
+   "def": "The reference architecture segmenting industrial estates into levels 0-5, with controlled conduits between enterprise and process.",
+   "track": "resilience"
+  },
+  {
+   "term": "IEC 62443",
+   "def": "The standards family for industrial control security — zones, conduits, security levels and component requirements.",
+   "track": "resilience"
+  },
+  {
+   "term": "NIST SP 800-82",
+   "def": "NIST's guide to operational technology security — the practical OT counterpart to SP 800-53.",
+   "track": "resilience"
+  },
+  {
+   "term": "Safety-instrumented system",
+   "def": "The independent control layer designed to take a process to a safe state when normal controls fail; the layer TRITON targeted.",
+   "track": "resilience"
+  },
+  {
+   "term": "Data diode",
+   "def": "A hardware device that permits one-way data flow out of a process network — no remote command path, ever.",
+   "track": "resilience"
+  },
+  {
+   "term": "Historian",
+   "def": "The OT data collector that archives process values for reporting; its conduit to the enterprise is the classic segmentation challenge.",
+   "track": "resilience"
+  },
+  {
+   "term": "Blast radius",
+   "def": "How much of the organisation one failure can reach — measured, mapped and deliberately bounded in good designs.",
+   "track": "resilience"
+  },
+  {
+   "term": "Bus factor",
+   "def": "The number of people who understand a critical system. One is an incident waiting for a calendar conflict.",
+   "track": "resilience"
+  },
+  {
+   "term": "Steady-state hypothesis",
+   "def": "A measurable definition of 'normal' for a system — the pass/fail condition of a chaos experiment.",
+   "track": "resilience"
+  },
+  {
+   "term": "Game day",
+   "def": "A scheduled failure-injection session: the team predicts system behaviour, the failure is injected, prediction meets reality.",
+   "track": "resilience"
+  },
+  {
+   "term": "Graceful degradation",
+   "def": "Designing services to lose capability in order — checkout survives by pausing recommendations — instead of failing whole.",
+   "track": "resilience"
+  },
+  {
+   "term": "Circuit breaker",
+   "def": "A pattern that stops calls to a failing dependency and fails fast locally, preventing cascading overload.",
+   "track": "resilience"
+  },
+  {
+   "term": "Bulkhead",
+   "def": "Isolating resource pools (connections, threads, tenants) so one flooded compartment cannot sink the ship.",
+   "track": "resilience"
+  },
+  {
+   "term": "Backpressure",
+   "def": "Signalling upstream consumers to slow down instead of silently queueing toward collapse.",
+   "track": "resilience"
+  },
+  {
+   "term": "Idempotency",
+   "def": "Designing operations so repeating them is safe — the property that makes retry logic a resilience feature, not a hazard.",
+   "track": "resilience"
+  },
+  {
+   "term": "Canary release",
+   "def": "Shipping a change to a tiny cohort first; the blast-radius control for your own deploys.",
+   "track": "resilience"
+  },
+  {
+   "term": "Kill switch",
+   "def": "A pre-built, tested mechanism to stop a feature, pipeline or agent instantly — designed in calm hours, used in bad ones.",
+   "track": "resilience"
+  },
+  {
+   "term": "War room",
+   "def": "The physical or virtual room where the crisis bridge runs: decision log on the wall, one voice to the business.",
+   "track": "resilience"
+  },
+  {
+   "term": "Stakeholder map",
+   "def": "Pre-incident record of who must hear what, when, through whom — regulators, customers, staff, partners, insurers.",
+   "track": "resilience"
+  },
+  {
+   "term": "MSEL",
+   "def": "Master scenario events list — the scripted inject schedule that keeps an exercise moving instead of drifting.",
+   "track": "resilience"
+  },
+  {
+   "term": "Walkthrough",
+   "def": "The gentlest rung of the exercise ladder: talk through the plan with the people who would use it.",
+   "track": "resilience"
+  },
+  {
+   "term": "Parallel test",
+   "def": "Running recovery in a live-like environment without switching production — proving the systems before risking the service.",
+   "track": "resilience"
+  },
+  {
+   "term": "Full interruption test",
+   "def": "Actually cutting over to alternate systems under a declared scenario; the most realistic and most expensive exercise.",
+   "track": "resilience"
+  },
+  {
+   "term": "Hot site",
+   "def": "A fully equipped alternate facility, replicated and near-instant — the expensive end of the site-recovery ladder.",
+   "track": "resilience"
+  },
+  {
+   "term": "Cold site",
+   "def": "An empty alternate facility with power and connectivity; cheap until the day you need it provisioned in hours.",
+   "track": "resilience"
+  },
+  {
+   "term": "Parametric insurance",
+   "def": "Cover that pays on a measurable trigger (e.g. provider outage >8h) rather than adjusted losses — fast, bounded, gap-prone.",
+   "track": "resilience"
+  },
+  {
+   "term": "Captive insurer",
+   "def": "An insurer owned by the group itself, used to retain and price risks the market excludes.",
+   "track": "resilience"
+  },
+  {
+   "term": "Sub-limit",
+   "def": "A lower cap inside a policy for a specific cover (e.g. contingent BI capped below the headline limit).",
+   "track": "resilience"
+  },
+  {
+   "term": "Waiting period",
+   "def": "Hours of downtime that must pass before contingent-BI cover engages — the deductible that decides which claims are worth making.",
+   "track": "resilience"
+  },
+  {
+   "term": "Contingent BI",
+   "def": "Business-interruption cover for outages at dependent suppliers; worthless unless the wording names 'any' or your actual suppliers.",
+   "track": "resilience"
+  },
+  {
+   "term": "War exclusion",
+   "def": "The policy clause excluding 'hostile or warlike action' — the Merck and Lloyd's saga made it the most-read clause in cyber.",
+   "track": "resilience"
+  },
+  {
+   "term": "Systemic event",
+   "def": "A failure hitting many insureds at once (hyperscaler outage, vendor bad update) — usually excluded or sub-limited since 2022.",
+   "track": "resilience"
+  },
+  {
+   "term": "Sanctions screening",
+   "def": "The legal check before any ransom or payment decision: is the recipient on a sanctioned list?",
+   "track": "resilience"
+  },
+  {
+   "term": "Evidence pack",
+   "def": "The curated bundle — logs, timelines, statements, hashes — you would hand a regulator, insurer or court.",
+   "track": "resilience"
+  },
+  {
+   "term": "Reconciliation",
+   "def": "Cross-checking two independent records until they agree; the control that catches silent corruption.",
+   "track": "resilience"
+  },
+  {
+   "term": "Data lineage",
+   "def": "The traced path of data from source to report — what makes 'which numbers are wrong?' answerable.",
+   "track": "resilience"
+  },
+  {
+   "term": "Integrity invariant",
+   "def": "A coded rule (checksums, balance equations) that turns silent corruption into an alarm.",
+   "track": "resilience"
+  },
+  {
+   "term": "Append-only ledger",
+   "def": "An immutable, sequential record of transactions — the design that makes tampering evident and replay possible.",
+   "track": "resilience"
+  },
+  {
+   "term": "Cold spare",
+   "def": "Shelf spare hardware, firmware and configuration kept ready — lead time is the RTO killer in industrial settings.",
+   "track": "resilience"
+  },
+  {
+   "term": "Golden image",
+   "def": "A versioned, verified system image used as the recovery source for servers, controllers and engineering workstations.",
+   "track": "resilience"
+  },
+  {
+   "term": "Re-commissioning",
+   "def": "The staged, validated process of bringing industrial equipment back into service — the OT version of 'restore and verify'.",
+   "track": "resilience"
+  },
+  {
+   "term": "Manual trading rule",
+   "def": "Pre-approved manual business operations with limits, so branches serve customers consistently during system loss.",
+   "track": "resilience"
+  },
+  {
+   "term": "Duty of care",
+   "def": "The organisation's legal and moral obligations to its people during an incident — housing, pay, safety, information.",
+   "track": "resilience"
+  },
+  {
+   "term": "SBOM",
+   "def": "Software bill of materials — the ingredient list of a build; the map that turns 'which of us uses xz?' into a query.",
+   "track": "dfir"
+  },
+  {
+   "term": "YARA",
+   "def": "A pattern-matching language for describing and hunting malware families across files and memory.",
+   "track": "dfir"
+  },
+  {
+   "term": "Sigma rule",
+   "def": "An open standard for describing log-based detections that ports across SIEM products.",
+   "track": "dfir"
+  },
+  {
+   "term": "CVE",
+   "def": "Common Vulnerabilities and Exposures — the identifier system for published vulnerabilities (CVE-2024-3400).",
+   "track": "dfir"
+  },
+  {
+   "term": "CVSS",
+   "def": "Common Vulnerability Scoring System — the 0-10 severity score; useful, but context (exposure, exploitability) outranks it.",
+   "track": "dfir"
+  },
+  {
+   "term": "KEV",
+   "def": "CISA's Known Exploited Vulnerabilities catalogue — vulnerabilities with confirmed in-the-wild exploitation; patch these first.",
+   "track": "dfir"
+  },
+  {
+   "term": "Shellcode",
+   "def": "Compact injected machine code — the payload that lands after an exploit and calls home.",
+   "track": "dfir"
+  },
+  {
+   "term": "Reflective loading",
+   "def": "Loading a library straight into memory without touching disk — the technique that makes RAM capture essential.",
+   "track": "dfir"
+  },
+  {
+   "term": "Beacon",
+   "def": "The periodic callback of an implant to its C2 — regular timing that flow data betrays even under TLS.",
+   "track": "dfir"
+  },
+  {
+   "term": "Callback domain",
+   "def": "The attacker-controlled domain an implant calls out to; often newly registered, which is itself a signal.",
+   "track": "dfir"
+  },
+  {
+   "term": "Living off the land",
+   "def": "Attacking with built-in tools (PowerShell, WMI, certutil) — execution without payloads for AV to catch.",
+   "track": "dfir"
+  },
+  {
+   "term": "Triage image",
+   "def": "A fast, targeted acquisition (memory + key artifacts + logs) taken first when full imaging would take hours.",
+   "track": "dfir"
+  },
+  {
+   "term": "Ransomware",
+   "def": "Extortion malware that encrypts (or exfiltrates then encrypts) data and demands payment — the double-extortion era pairs locks with leaks.",
+   "track": "dfir"
+  },
+  {
+   "term": "Wiper",
+   "def": "Destructive malware that erases data and boot records with no ransom intent — the state-adjacent worst case for recovery planning.",
+   "track": "dfir"
+  },
+  {
+   "term": "Extortion",
+   "def": "The demand riding an incident ('pay or we publish/destroy') — including fake demands after wiper events, where no decrypter can exist.",
+   "track": "dfir"
+  },
+  {
+   "term": "Steganography",
+   "def": "Hiding data inside images, audio or video — an anti-forensics technique detectable by entropy and structural analysis.",
+   "track": "dfir"
+  },
+  {
+   "term": "Entropy",
+   "def": "Randomness measurement; high entropy in the wrong file suggests encryption, packing or steganography.",
+   "track": "dfir"
+  },
+  {
+   "term": "Packer",
+   "def": "Software that compresses or encrypts an executable to hide its content from analysis until runtime.",
+   "track": "dfir"
+  },
+  {
+   "term": "Autopsy",
+   "def": "The open-source disk-analysis platform built on The Sleuth Kit — ingest modules, keyword hunts and timelines.",
+   "track": "dfir"
+  },
+  {
+   "term": "Strings",
+   "def": "The tool that extracts readable text from binaries and memory — crude, fast, and still the first pass over unknown data.",
+   "track": "dfir"
+  },
+  {
+   "term": "Hex dump",
+   "def": "The raw byte view of data — where file signatures, slack content and carved artefacts are read.",
+   "track": "dfir"
+  },
+  {
+   "term": "False positive rate",
+   "def": "How often a detection fires on benign activity; the number that decides whether analysts trust the rule.",
+   "track": "dfir"
+  },
+  {
+   "term": "Detection engineering",
+   "def": "Building, testing and maintaining detection rules as software — versioned, backtested, canaried, measured.",
+   "track": "dfir"
+  },
+  {
+   "term": "Canary token",
+   "def": "A planted marker (file, credential, URL) that alerts when touched — the tripwire that turns browsing into an alert.",
+   "track": "dfir"
+  },
+  {
+   "term": "Honeypot",
+   "def": "A decoy system designed to be attacked, generating high-fidelity alerts and adversary behaviour data.",
+   "track": "dfir"
+  },
+  {
+   "term": "Red team",
+   "def": "Adversaries in-house: emulate real threats to test detection and response end to end.",
+   "track": "dfir"
+  },
+  {
+   "term": "Blue team",
+   "def": "The defenders: detection, investigation and response — the team DFIR analysts sit inside or beside.",
+   "track": "dfir"
+  },
+  {
+   "term": "Threat intelligence",
+   "def": "Curated knowledge about adversaries — indicators, TTPs and context — that turns artefacts into attributions and hunts.",
+   "track": "dfir"
+  },
+  {
+   "term": "Adversary emulation",
+   "def": "Replaying known adversary TTPs (often via ATT&CK plans like CISA's) to validate defences against reality.",
+   "track": "dfir"
   }
  ]
 }

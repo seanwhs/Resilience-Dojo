@@ -27,7 +27,7 @@ test('every quiz item carries id, track, topic, options, answer and rationale', 
 
 test('merged bank has at least 200 questions across both schools', () => {
   const total = banks.reduce((a, b) => a + b.items.length, 0);
-  assert.ok(total >= 200, `only ${total} questions`);
+  assert.ok(total >= 360, `only ${total} questions — v3.0 gate is 360`);
 });
 
 test('no question reveals the answer in its options position order', () => {

@@ -16,7 +16,7 @@ test('every sim has 3 phases, >=6 steps, exactly one best call per step', () => 
     }
   }
   assert.equal(new Set(SIMS.map((s) => s.id)).size, SIMS.length, 'unique sim ids');
-  assert.ok(SIMS.length >= 4, 'at least 4 simulations');
+  assert.ok(SIMS.length >= 9, 'at least 9 simulations — the Crisis Command v3.0 gate');
 });
 
 test('best calls are not always the first option', () => {
